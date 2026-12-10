@@ -15,7 +15,7 @@ import java.math.BigDecimal;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DocumentoTransporteCover", propOrder =
-        {"identificacaoDocumentoTransporte", "tipoDocumentoTransporte", "dataEmissaoDocumentoTransporte", "dadosVeiculoConferem", "dadosUnidadeTransporteConferem", "dadosConteinerConferem", "dadosEmbalagemConferem", "pesoAferido", "motivoNaoPesagem"
+        {"identificacaoDocumentoTransporte", "tipoDocumentoTransporte", "dataEmissaoDocumentoTransporte", "numeroRUT", "dadosVeiculoConferem", "dadosUnidadeTransporteConferem", "dadosConteinerConferem", "dadosEmbalagemConferem", "pesoAferido", "motivoNaoPesagem"
         })
 
 @XmlRootElement(name = "DocumentoTransporteCover")
@@ -25,26 +25,33 @@ import java.math.BigDecimal;
 @ApiModel(description = "Dados dos documentos de transporte")
 public class DocumentoTransporteCover {
 
-    @XmlElement(name = "identificacaoDocumentoTransporte", required = true)
-    @ApiModelProperty(example = "16BR0008093", required = true, value = "Identificação do documento de transporte<br>Tamanho mínimo: 5<br>Tamanho Máximo: 15<br>Formato: AAAAAAAAAAAAAAA")
+    @XmlElement(name = "identificacaoDocumentoTransporte")
+    @ApiModelProperty(example = "16BR0008093", value = "Identificação do documento de transporte<br>Tamanho mínimo: 5<br>Tamanho Máximo: 15<br>Formato: AAAAAAAAAAAAAAA<br>Obrigatório quando o <code>numeroRUT</code> não for informado. Não deve ser informado junto com o <code>numeroRUT</code>.")
     /**
-     * Identificação do documento de transporte<br>Tamanho mínimo: 5<br>Tamanho Máximo: 15<br>Formato: AAAAAAAAAAAAAAA
+     * Identificação do documento de transporte<br>Tamanho mínimo: 5<br>Tamanho Máximo: 15<br>Formato: AAAAAAAAAAAAAAA<br>Obrigatório quando o <code>numeroRUT</code> não for informado. Não deve ser informado junto com o <code>numeroRUT</code>.
      **/
     private String identificacaoDocumentoTransporte = null;
 
-    @XmlElement(name = "tipoDocumentoTransporte", required = true)
-    @ApiModelProperty(example = "1", required = true, value = "Tipo do documento de transporte<br>Tamanho: 2<br>Domínio<br>01 - MIC/DTA<br>02 - TIF/DTA<br>03 - DTAI<br>04 - Outros")
+    @XmlElement(name = "tipoDocumentoTransporte")
+    @ApiModelProperty(example = "1", value = "Tipo do documento de transporte<br>Tamanho: 2<br>Domínio<br>01 - MIC/DTA<br>02 - TIF/DTA<br>03 - DTAI<br>04 - Outros<br>Obrigatório quando o <code>numeroRUT</code> não for informado. Não deve ser informado junto com o <code>numeroRUT</code>.")
     /**
-     * Tipo do documento de transporte<br>Tamanho: 2<br>Domínio<br>01 - MIC/DTA<br>02 - TIF/DTA<br>03 - DTAI<br>04 - Outros
+     * Tipo do documento de transporte<br>Tamanho: 2<br>Domínio<br>01 - MIC/DTA<br>02 - TIF/DTA<br>03 - DTAI<br>04 - Outros<br>Obrigatório quando o <code>numeroRUT</code> não for informado. Não deve ser informado junto com o <code>numeroRUT</code>.
      **/
     private Integer tipoDocumentoTransporte = null;
 
-    @XmlElement(name = "dataEmissaoDocumentoTransporte", required = true)
-    @ApiModelProperty(example = "2018-04-01", required = true, value = "Data de emissão do documento de transporte<br>Formato: AAAA-MM-DD")
+    @XmlElement(name = "dataEmissaoDocumentoTransporte")
+    @ApiModelProperty(example = "2018-04-01", value = "Data de emissão do documento de transporte<br>Formato: AAAA-MM-DD<br>Obrigatório quando o <code>numeroRUT</code> não for informado. Não deve ser informado junto com o <code>numeroRUT</code>.")
     /**
-     * Data de emissão do documento de transporte<br>Formato: AAAA-MM-DD
+     * Data de emissão do documento de transporte<br>Formato: AAAA-MM-DD<br>Obrigatório quando o <code>numeroRUT</code> não for informado. Não deve ser informado junto com o <code>numeroRUT</code>.
      **/
     private String dataEmissaoDocumentoTransporte = null;
+
+    @XmlElement(name = "numeroRUT")
+    @ApiModelProperty(example = "24BR000060R", value = "Número do RUT vinculado ao MIC/DTA<br>Tamanho: 11<br>Formato: AAAAAAAAAAA (letras minúsculas são convertidas para maiúsculas)<br>Pode ser informado no lugar de <code>identificacaoDocumentoTransporte</code>, <code>tipoDocumentoTransporte</code> e <code>dataEmissaoDocumentoTransporte</code>. O sistema localiza o MIC/DTA vinculado ao RUT e a operação segue sobre esse documento, com as mesmas validações. Se não houver MIC/DTA vinculado ao RUT, retorna a mensagem CCTR-ER2012.")
+    /**
+     * Número do RUT vinculado ao MIC/DTA<br>Tamanho: 11<br>Formato: AAAAAAAAAAA (letras minúsculas são convertidas para maiúsculas)<br>Pode ser informado no lugar de <code>identificacaoDocumentoTransporte</code>, <code>tipoDocumentoTransporte</code> e <code>dataEmissaoDocumentoTransporte</code>. O sistema localiza o MIC/DTA vinculado ao RUT e a operação segue sobre esse documento, com as mesmas validações. Se não houver MIC/DTA vinculado ao RUT, retorna a mensagem CCTR-ER2012.
+     **/
+    private String numeroRUT = null;
 
     @XmlElement(name = "dadosVeiculoConferem", required = true)
     @ApiModelProperty(example = "N", required = true, value = "Indicador de conferência dos dados do veículo com os dados informados na entrega<br>Domínio: S = Sim, N = Não e NA = Não se aplica")
@@ -90,12 +97,11 @@ public class DocumentoTransporteCover {
     private String motivoNaoPesagem = null;
 
     /**
-     * Identificação do documento de transporte&lt;br&gt;Tamanho mínimo: 5&lt;br&gt;Tamanho Máximo: 15&lt;br&gt;Formato: AAAAAAAAAAAAAAA
+     * Identificação do documento de transporte&lt;br&gt;Tamanho mínimo: 5&lt;br&gt;Tamanho Máximo: 15&lt;br&gt;Formato: AAAAAAAAAAAAAAA&lt;br&gt;Obrigatório quando o &lt;code&gt;numeroRUT&lt;/code&gt; não for informado. Não deve ser informado junto com o &lt;code&gt;numeroRUT&lt;/code&gt;.
      *
      * @return identificacaoDocumentoTransporte
      **/
     @JsonProperty("identificacaoDocumentoTransporte")
-    @NotNull
     public String getIdentificacaoDocumentoTransporte() {
         return identificacaoDocumentoTransporte;
     }
@@ -110,12 +116,11 @@ public class DocumentoTransporteCover {
     }
 
     /**
-     * Tipo do documento de transporte&lt;br&gt;Tamanho: 2&lt;br&gt;Domínio&lt;br&gt;01 - MIC/DTA&lt;br&gt;02 - TIF/DTA&lt;br&gt;03 - DTAI&lt;br&gt;04 - Outros
+     * Tipo do documento de transporte&lt;br&gt;Tamanho: 2&lt;br&gt;Domínio&lt;br&gt;01 - MIC/DTA&lt;br&gt;02 - TIF/DTA&lt;br&gt;03 - DTAI&lt;br&gt;04 - Outros&lt;br&gt;Obrigatório quando o &lt;code&gt;numeroRUT&lt;/code&gt; não for informado. Não deve ser informado junto com o &lt;code&gt;numeroRUT&lt;/code&gt;.
      *
      * @return tipoDocumentoTransporte
      **/
     @JsonProperty("tipoDocumentoTransporte")
-    @NotNull
     public Integer getTipoDocumentoTransporte() {
         return tipoDocumentoTransporte;
     }
@@ -130,12 +135,11 @@ public class DocumentoTransporteCover {
     }
 
     /**
-     * Data de emissão do documento de transporte&lt;br&gt;Formato: AAAA-MM-DD
+     * Data de emissão do documento de transporte&lt;br&gt;Formato: AAAA-MM-DD&lt;br&gt;Obrigatório quando o &lt;code&gt;numeroRUT&lt;/code&gt; não for informado. Não deve ser informado junto com o &lt;code&gt;numeroRUT&lt;/code&gt;.
      *
      * @return dataEmissaoDocumentoTransporte
      **/
     @JsonProperty("dataEmissaoDocumentoTransporte")
-    @NotNull
     public String getDataEmissaoDocumentoTransporte() {
         return dataEmissaoDocumentoTransporte;
     }
@@ -146,6 +150,25 @@ public class DocumentoTransporteCover {
 
     public DocumentoTransporteCover dataEmissaoDocumentoTransporte(String dataEmissaoDocumentoTransporte) {
         this.dataEmissaoDocumentoTransporte = dataEmissaoDocumentoTransporte;
+        return this;
+    }
+
+    /**
+     * Número do RUT vinculado ao MIC/DTA&lt;br&gt;Tamanho: 11&lt;br&gt;Formato: AAAAAAAAAAA (letras minúsculas são convertidas para maiúsculas)&lt;br&gt;Pode ser informado no lugar de &lt;code&gt;identificacaoDocumentoTransporte&lt;/code&gt;, &lt;code&gt;tipoDocumentoTransporte&lt;/code&gt; e &lt;code&gt;dataEmissaoDocumentoTransporte&lt;/code&gt;. O sistema localiza o MIC/DTA vinculado ao RUT e a operação segue sobre esse documento, com as mesmas validações. Se não houver MIC/DTA vinculado ao RUT, retorna a mensagem CCTR-ER2012.
+     *
+     * @return numeroRUT
+     **/
+    @JsonProperty("numeroRUT")
+    public String getNumeroRUT() {
+        return numeroRUT;
+    }
+
+    public void setNumeroRUT(String numeroRUT) {
+        this.numeroRUT = numeroRUT;
+    }
+
+    public DocumentoTransporteCover numeroRUT(String numeroRUT) {
+        this.numeroRUT = numeroRUT;
         return this;
     }
 
@@ -250,6 +273,7 @@ public class DocumentoTransporteCover {
 
     /**
      * Motivo da não realização da pesagem&lt;br&gt;Tamanho: 250&lt;br&gt;Deve ser informado somente quando não há informação de pesagem. Neste caso, é obrigatório.
+     *
      * @return motivoNaoPesagem
      **/
     @JsonProperty("motivoNaoPesagem")
@@ -274,6 +298,7 @@ public class DocumentoTransporteCover {
                 "    identificacaoDocumentoTransporte: " + toIndentedString(identificacaoDocumentoTransporte) + "\n" +
                 "    tipoDocumentoTransporte: " + toIndentedString(tipoDocumentoTransporte) + "\n" +
                 "    dataEmissaoDocumentoTransporte: " + toIndentedString(dataEmissaoDocumentoTransporte) + "\n" +
+                "    numeroRUT: " + toIndentedString(numeroRUT) + "\n" +
                 "    dadosVeiculoConferem: " + toIndentedString(dadosVeiculoConferem) + "\n" +
                 "    dadosUnidadeTransporteConferem: " + toIndentedString(dadosUnidadeTransporteConferem) + "\n" +
                 "    dadosConteinerConferem: " + toIndentedString(dadosConteinerConferem) + "\n" +

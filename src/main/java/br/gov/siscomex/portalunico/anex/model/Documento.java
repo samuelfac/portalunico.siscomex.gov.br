@@ -36,51 +36,12 @@ public class Documento {
      **/
     private Boolean acessivelSetorPrivado = null;
 
-
-    @XmlType(name = "AnexadoPorEnum")
-    @XmlEnum(String.class)
-    public enum AnexadoPorEnum {
-
-        @XmlEnumValue("Representante Legal")
-        @JsonProperty("Representante Legal")
-        REPRESENTANTE_LEGAL("Representante Legal"),
-
-        @XmlEnumValue("Administração Pública")
-        @JsonProperty("Administração Pública")
-        ADMINISTRA_O_P_BLICA("Administração Pública");
-
-
-        private final String value;
-
-        AnexadoPorEnum(String v) {
-            value = v;
-        }
-
-        public String value() {
-            return value;
-        }
-
-        @Override
-        public String toString() {
-            return String.valueOf(value);
-        }
-
-        public static AnexadoPorEnum fromValue(String v) {
-            for (AnexadoPorEnum b : AnexadoPorEnum.values()) {
-                if (String.valueOf(b.value).equals(v)) {
-                    return b;
-                }
-            }
-            throw new IllegalArgumentException("Unexpected value '" + v + "' to AnexadoPorEnum");
-        }
-    }
-
     @XmlElement(name = "anexadoPor", required = true)
-    @ApiModelProperty(example = "Representante Legal", required = true, value = "Tipo de usuário/órgão que anexou o documento.<br/>Tamanho máximo: 30")
+    @ApiModelProperty(example = "Representante Legal", required = true, value = "Tipo de usuário/órgão que anexou o documento.<br/>Tamanho máximo: 30<br/>Pode assumir um dos seguintes valores:<br/>'Representante Legal', 'Administração Pública' ou a sigla de um órgão (ex: 'RECEITA').<br/><br/>As siglas válidas dos órgãos anuentes podem ser obtidas nos serviços:<ul><li>/api/ext/tipos-documentos-dossie/{numeroDossie}</li><li>/api/ext/tipos-documentos-operacao/{tipoOperacao}</li></ul>")
     /**
-     * Tipo de usuário/órgão que anexou o documento.<br/>Tamanho máximo: 30
+     * Tipo de usuário/órgão que anexou o documento.<br/>Tamanho máximo: 30<br/>Pode assumir um dos seguintes valores:<br/>'Representante Legal', 'Administração Pública' ou a sigla de um órgão (ex: 'RECEITA').<br/><br/>As siglas válidas dos órgãos anuentes podem ser obtidas nos serviços:<ul><li>/api/ext/tipos-documentos-dossie/{numeroDossie}</li><li>/api/ext/tipos-documentos-operacao/{tipoOperacao}</li></ul>
      **/
-    private AnexadoPorEnum anexadoPor = null;
+    private String anexadoPor = null;
 
     @XmlElement(name = "cpfAnexacao")
     @ApiModelProperty(example = "77777777777", value = "CPF do usuário da anexação sem formatação.<br/>Tamanho: 11")
@@ -117,9 +78,9 @@ public class Documento {
     private List<DocumentoPalavraChave> documentoPalavrasChave = new ArrayList<>();
 
     @XmlElement(name = "id", required = true)
-    @ApiModelProperty(example = "4456487453", required = true, value = "Id do documento.<br/>Valor mínimo: 1<br/>Valor máximo: Integer.MAX_VALUE")
+    @ApiModelProperty(example = "4456487453", required = true, value = "Id do documento.<br/>Valor mínimo: 1<br/>Valor máximo: 9223372036854775807")
     /**
-     * Id do documento.<br/>Valor mínimo: 1<br/>Valor máximo: Integer.MAX_VALUE
+     * Id do documento.<br/>Valor mínimo: 1<br/>Valor máximo: 9223372036854775807
      **/
     private Long id = null;
 
@@ -177,7 +138,7 @@ public class Documento {
 
         public Integer value() {
             return value;
-    }
+        }
 
         @Override
         public String toString() {
@@ -221,24 +182,21 @@ public class Documento {
     }
 
     /**
-     * Tipo de usuário/órgão que anexou o documento.&lt;br/&gt;Tamanho máximo: 30
+     * Tipo de usuário/órgão que anexou o documento.&lt;br/&gt;Tamanho máximo: 30&lt;br/&gt;Pode assumir um dos seguintes valores:&lt;br/&gt;&#39;Representante Legal&#39;, &#39;Administração Pública&#39; ou a sigla de um órgão (ex: &#39;RECEITA&#39;).&lt;br/&gt;&lt;br/&gt;As siglas válidas dos órgãos anuentes podem ser obtidas nos serviços:&lt;ul&gt;&lt;li&gt;/api/ext/tipos-documentos-dossie/{numeroDossie}&lt;/li&gt;&lt;li&gt;/api/ext/tipos-documentos-operacao/{tipoOperacao}&lt;/li&gt;&lt;/ul&gt;
      *
      * @return anexadoPor
      **/
     @JsonProperty("anexadoPor")
     @NotNull
     public String getAnexadoPor() {
-        if (anexadoPor == null) {
-            return null;
-        }
-        return anexadoPor.value();
+        return anexadoPor;
     }
 
-    public void setAnexadoPor(AnexadoPorEnum anexadoPor) {
+    public void setAnexadoPor(String anexadoPor) {
         this.anexadoPor = anexadoPor;
     }
 
-    public Documento anexadoPor(AnexadoPorEnum anexadoPor) {
+    public Documento anexadoPor(String anexadoPor) {
         this.anexadoPor = anexadoPor;
         return this;
     }
@@ -352,7 +310,8 @@ public class Documento {
     }
 
     /**
-     * Id do documento.&lt;br/&gt;Valor mínimo: 1&lt;br/&gt;Valor máximo: Integer.MAX_VALUE
+     * Id do documento.&lt;br/&gt;Valor mínimo: 1&lt;br/&gt;Valor máximo: 9223372036854775807
+     *
      * @return id
      **/
     @JsonProperty("id")
@@ -392,6 +351,7 @@ public class Documento {
 
     /**
      * Nome do arquivo&lt;br/&gt;Tamanho máximo: 255
+     *
      * @return nomeArquivo
      **/
     @JsonProperty("nomeArquivo")
@@ -502,5 +462,5 @@ public class Documento {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

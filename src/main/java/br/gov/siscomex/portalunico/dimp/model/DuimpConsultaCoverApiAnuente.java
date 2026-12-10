@@ -14,7 +14,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DuimpConsultaCoverApiAnuente", propOrder =
-        {"identificacao", "situacao", "equipesTrabalho", "resultadoAnaliseRisco", "carga", "documentos", "adicoes", "tributos", "pagamentos", "tratamentoAdministrativo", "quantidadeItens", "itens"
+        {"utilizacaoProcesso", "identificacao", "situacao", "equipesTrabalho", "resultadoAnaliseRisco", "carga", "documentos", "adicoes", "tributos", "pagamentos", "dataBaseMultaMora", "tratamentoAdministrativo", "quantidadeItens", "itens", "dadosAutorizacaoEntregaAntecipada"
         })
 
 @XmlRootElement(name = "DuimpConsultaCoverApiAnuente")
@@ -23,6 +23,11 @@ import java.util.List;
  **/
 @ApiModel(description = "Dados gerais de uma Duimp")
 public class DuimpConsultaCoverApiAnuente {
+
+    @XmlElement(name = "utilizacaoProcesso")
+    @ApiModelProperty(value = "")
+    @Valid
+    private UtilizacaoProcessoConsultaCover utilizacaoProcesso = null;
 
     @XmlElement(name = "identificacao")
     @ApiModelProperty(value = "")
@@ -75,6 +80,13 @@ public class DuimpConsultaCoverApiAnuente {
      **/
     private List<PagamentoDuimpConsultaCover> pagamentos = null;
 
+    @XmlElement(name = "dataBaseMultaMora")
+    @ApiModelProperty(example = "2021-05-25T15:53:18-0300", value = "Data base para cálculo de multa de mora (comum a todos os pagamentos).<br>Formato: 'yyyy-MM-dd'T'HH:mm:ssZ'")
+    /**
+     * Data base para cálculo de multa de mora (comum a todos os pagamentos).<br>Formato: 'yyyy-MM-dd'T'HH:mm:ssZ'
+     **/
+    private String dataBaseMultaMora = null;
+
     @XmlElement(name = "tratamentoAdministrativo")
     @ApiModelProperty(value = "")
     @Valid
@@ -94,6 +106,30 @@ public class DuimpConsultaCoverApiAnuente {
      * Lista contendo os links para os itens da Duimp
      **/
     private List<ItemConsultaDuimpCover> itens = null;
+
+    @XmlElement(name = "dadosAutorizacaoEntregaAntecipada")
+    @ApiModelProperty(value = "")
+    @Valid
+    private DadosAutorizacaoEntregaAntecipadaCover dadosAutorizacaoEntregaAntecipada = null;
+
+    /**
+     * Get utilizacaoProcesso
+     *
+     * @return utilizacaoProcesso
+     **/
+    @JsonProperty("utilizacaoProcesso")
+    public UtilizacaoProcessoConsultaCover getUtilizacaoProcesso() {
+        return utilizacaoProcesso;
+    }
+
+    public void setUtilizacaoProcesso(UtilizacaoProcessoConsultaCover utilizacaoProcesso) {
+        this.utilizacaoProcesso = utilizacaoProcesso;
+    }
+
+    public DuimpConsultaCoverApiAnuente utilizacaoProcesso(UtilizacaoProcessoConsultaCover utilizacaoProcesso) {
+        this.utilizacaoProcesso = utilizacaoProcesso;
+        return this;
+    }
 
     /**
      * Get identificacao
@@ -282,6 +318,25 @@ public class DuimpConsultaCoverApiAnuente {
     }
 
     /**
+     * Data base para cálculo de multa de mora (comum a todos os pagamentos).&lt;br&gt;Formato: &#39;yyyy-MM-dd&#39;T&#39;HH:mm:ssZ&#39;
+     *
+     * @return dataBaseMultaMora
+     **/
+    @JsonProperty("dataBaseMultaMora")
+    public String getDataBaseMultaMora() {
+        return dataBaseMultaMora;
+    }
+
+    public void setDataBaseMultaMora(String dataBaseMultaMora) {
+        this.dataBaseMultaMora = dataBaseMultaMora;
+    }
+
+    public DuimpConsultaCoverApiAnuente dataBaseMultaMora(String dataBaseMultaMora) {
+        this.dataBaseMultaMora = dataBaseMultaMora;
+        return this;
+    }
+
+    /**
      * Get tratamentoAdministrativo
      *
      * @return tratamentoAdministrativo
@@ -302,6 +357,7 @@ public class DuimpConsultaCoverApiAnuente {
 
     /**
      * Quantidade total de Itens da Duimp.&lt;br&gt;Tamanho mínimo: 1&lt;br&gt;Tamanho máximo: 5
+     *
      * @return quantidadeItens
      **/
     @JsonProperty("quantidadeItens")
@@ -320,6 +376,7 @@ public class DuimpConsultaCoverApiAnuente {
 
     /**
      * Lista contendo os links para os itens da Duimp
+     *
      * @return itens
      **/
     @JsonProperty("itens")
@@ -341,11 +398,31 @@ public class DuimpConsultaCoverApiAnuente {
         return this;
     }
 
+    /**
+     * Get dadosAutorizacaoEntregaAntecipada
+     *
+     * @return dadosAutorizacaoEntregaAntecipada
+     **/
+    @JsonProperty("dadosAutorizacaoEntregaAntecipada")
+    public DadosAutorizacaoEntregaAntecipadaCover getDadosAutorizacaoEntregaAntecipada() {
+        return dadosAutorizacaoEntregaAntecipada;
+    }
+
+    public void setDadosAutorizacaoEntregaAntecipada(DadosAutorizacaoEntregaAntecipadaCover dadosAutorizacaoEntregaAntecipada) {
+        this.dadosAutorizacaoEntregaAntecipada = dadosAutorizacaoEntregaAntecipada;
+    }
+
+    public DuimpConsultaCoverApiAnuente dadosAutorizacaoEntregaAntecipada(DadosAutorizacaoEntregaAntecipadaCover dadosAutorizacaoEntregaAntecipada) {
+        this.dadosAutorizacaoEntregaAntecipada = dadosAutorizacaoEntregaAntecipada;
+        return this;
+    }
+
 
     @Override
     public String toString() {
 
         String sb = "class DuimpConsultaCoverApiAnuente {\n" +
+                "    utilizacaoProcesso: " + toIndentedString(utilizacaoProcesso) + "\n" +
                 "    identificacao: " + toIndentedString(identificacao) + "\n" +
                 "    situacao: " + toIndentedString(situacao) + "\n" +
                 "    equipesTrabalho: " + toIndentedString(equipesTrabalho) + "\n" +
@@ -355,9 +432,11 @@ public class DuimpConsultaCoverApiAnuente {
                 "    adicoes: " + toIndentedString(adicoes) + "\n" +
                 "    tributos: " + toIndentedString(tributos) + "\n" +
                 "    pagamentos: " + toIndentedString(pagamentos) + "\n" +
+                "    dataBaseMultaMora: " + toIndentedString(dataBaseMultaMora) + "\n" +
                 "    tratamentoAdministrativo: " + toIndentedString(tratamentoAdministrativo) + "\n" +
                 "    quantidadeItens: " + toIndentedString(quantidadeItens) + "\n" +
                 "    itens: " + toIndentedString(itens) + "\n" +
+                "    dadosAutorizacaoEntregaAntecipada: " + toIndentedString(dadosAutorizacaoEntregaAntecipada) + "\n" +
                 "}";
         return sb;
     }

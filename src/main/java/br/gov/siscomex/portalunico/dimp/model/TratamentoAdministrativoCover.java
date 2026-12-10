@@ -1,7 +1,6 @@
 package br.gov.siscomex.portalunico.dimp.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
 import javax.validation.Valid;
@@ -14,42 +13,43 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "TratamentoAdministrativoCover", propOrder =
-        {"resultadoProcessamentoTA", "itensTratamentoAdministrativo"
+        {"identificacao", "itensTratamentoAdministrativo", "resultadoProcessamentoTA"
         })
 
 @XmlRootElement(name = "TratamentoAdministrativoCover")
-/**
- * Processo do diagnóstico do tratamento administrativo.
- **/
-@ApiModel(description = "Processo do diagnóstico do tratamento administrativo.")
 public class TratamentoAdministrativoCover {
 
-    @XmlElement(name = "resultadoProcessamentoTA")
+    @XmlElement(name = "identificacao")
     @ApiModelProperty(value = "")
     @Valid
-    private ResultadoProcessamentoTACover resultadoProcessamentoTA = null;
+    private IdentificadorDuimpCover identificacao = null;
 
     @XmlElement(name = "itensTratamentoAdministrativo")
     @ApiModelProperty(value = "")
     @Valid
     private List<ItemTratamentoAdministrativoCover> itensTratamentoAdministrativo = null;
 
+    @XmlElement(name = "resultadoProcessamentoTA")
+    @ApiModelProperty(value = "")
+    @Valid
+    private ResultadoProcessamentoTACover resultadoProcessamentoTA = null;
+
     /**
-     * Get resultadoProcessamentoTA
+     * Get identificacao
      *
-     * @return resultadoProcessamentoTA
+     * @return identificacao
      **/
-    @JsonProperty("resultadoProcessamentoTA")
-    public ResultadoProcessamentoTACover getResultadoProcessamentoTA() {
-        return resultadoProcessamentoTA;
+    @JsonProperty("identificacao")
+    public IdentificadorDuimpCover getIdentificacao() {
+        return identificacao;
     }
 
-    public void setResultadoProcessamentoTA(ResultadoProcessamentoTACover resultadoProcessamentoTA) {
-        this.resultadoProcessamentoTA = resultadoProcessamentoTA;
+    public void setIdentificacao(IdentificadorDuimpCover identificacao) {
+        this.identificacao = identificacao;
     }
 
-    public TratamentoAdministrativoCover resultadoProcessamentoTA(ResultadoProcessamentoTACover resultadoProcessamentoTA) {
-        this.resultadoProcessamentoTA = resultadoProcessamentoTA;
+    public TratamentoAdministrativoCover identificacao(IdentificadorDuimpCover identificacao) {
+        this.identificacao = identificacao;
         return this;
     }
 
@@ -77,13 +77,33 @@ public class TratamentoAdministrativoCover {
         return this;
     }
 
+    /**
+     * Get resultadoProcessamentoTA
+     *
+     * @return resultadoProcessamentoTA
+     **/
+    @JsonProperty("resultadoProcessamentoTA")
+    public ResultadoProcessamentoTACover getResultadoProcessamentoTA() {
+        return resultadoProcessamentoTA;
+    }
+
+    public void setResultadoProcessamentoTA(ResultadoProcessamentoTACover resultadoProcessamentoTA) {
+        this.resultadoProcessamentoTA = resultadoProcessamentoTA;
+    }
+
+    public TratamentoAdministrativoCover resultadoProcessamentoTA(ResultadoProcessamentoTACover resultadoProcessamentoTA) {
+        this.resultadoProcessamentoTA = resultadoProcessamentoTA;
+        return this;
+    }
+
 
     @Override
     public String toString() {
 
         String sb = "class TratamentoAdministrativoCover {\n" +
-                "    resultadoProcessamentoTA: " + toIndentedString(resultadoProcessamentoTA) + "\n" +
+                "    identificacao: " + toIndentedString(identificacao) + "\n" +
                 "    itensTratamentoAdministrativo: " + toIndentedString(itensTratamentoAdministrativo) + "\n" +
+                "    resultadoProcessamentoTA: " + toIndentedString(resultadoProcessamentoTA) + "\n" +
                 "}";
         return sb;
     }

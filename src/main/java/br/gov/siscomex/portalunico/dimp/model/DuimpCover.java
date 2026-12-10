@@ -14,7 +14,7 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DuimpCover", propOrder =
-        {"identificacao", "carga", "documentos"
+        {"identificacao", "carga", "documentos", "utilizacaoProcesso"
         })
 
 @XmlRootElement(name = "DuimpCover")
@@ -38,6 +38,11 @@ public class DuimpCover {
     @ApiModelProperty(required = true, value = "")
     @Valid
     private DocumentosCover documentos = null;
+
+    @XmlElement(name = "utilizacaoProcesso")
+    @ApiModelProperty(value = "")
+    @Valid
+    private UtilizacaoProcessoCover utilizacaoProcesso = null;
 
     /**
      * Get identificacao
@@ -99,6 +104,25 @@ public class DuimpCover {
         return this;
     }
 
+    /**
+     * Get utilizacaoProcesso
+     *
+     * @return utilizacaoProcesso
+     **/
+    @JsonProperty("utilizacaoProcesso")
+    public UtilizacaoProcessoCover getUtilizacaoProcesso() {
+        return utilizacaoProcesso;
+    }
+
+    public void setUtilizacaoProcesso(UtilizacaoProcessoCover utilizacaoProcesso) {
+        this.utilizacaoProcesso = utilizacaoProcesso;
+    }
+
+    public DuimpCover utilizacaoProcesso(UtilizacaoProcessoCover utilizacaoProcesso) {
+        this.utilizacaoProcesso = utilizacaoProcesso;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -107,6 +131,7 @@ public class DuimpCover {
                 "    identificacao: " + toIndentedString(identificacao) + "\n" +
                 "    carga: " + toIndentedString(carga) + "\n" +
                 "    documentos: " + toIndentedString(documentos) + "\n" +
+                "    utilizacaoProcesso: " + toIndentedString(utilizacaoProcesso) + "\n" +
                 "}";
         return sb;
     }

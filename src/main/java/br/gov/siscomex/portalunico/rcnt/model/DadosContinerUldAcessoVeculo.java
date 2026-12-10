@@ -117,9 +117,9 @@ public class DadosContinerUldAcessoVeculo {
     private List<DadosClienteConteinerOuULD> listaCliente = null;
 
     @XmlElement(name = "cnpjEstabelecimentoEstufagem")
-    @ApiModelProperty(example = "44444444444444", value = "CNPJ do estabelecimento onde a carga foi estufada.<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'")
+    @ApiModelProperty(example = "A1B2C3D456EF90", value = "CNPJ do estabelecimento onde a carga foi estufada.<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'")
     /**
-     * CNPJ do estabelecimento onde a carga foi estufada.<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'
+     * CNPJ do estabelecimento onde a carga foi estufada.<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'
      **/
     private String cnpjEstabelecimentoEstufagem = null;
 
@@ -290,6 +290,7 @@ public class DadosContinerUldAcessoVeculo {
 
     /**
      * Avaria.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return avaria
      **/
     @JsonProperty("avaria")
@@ -356,6 +357,7 @@ public class DadosContinerUldAcessoVeculo {
 
     /**
      * Lista de navios.
+     *
      * @return listaNavio
      **/
     @JsonProperty("listaNavio")
@@ -379,6 +381,7 @@ public class DadosContinerUldAcessoVeculo {
 
     /**
      * Lista de clientes.
+     *
      * @return listaCliente
      **/
     @JsonProperty("listaCliente")
@@ -401,7 +404,7 @@ public class DadosContinerUldAcessoVeculo {
     }
 
     /**
-     * CNPJ do estabelecimento onde a carga foi estufada.&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;NNNNNNNNNNNNNN&#39;
+     * CNPJ do estabelecimento onde a carga foi estufada.&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;AAAAAAAAAAAANN&#39;
      *
      * @return cnpjEstabelecimentoEstufagem
      **/
@@ -421,6 +424,7 @@ public class DadosContinerUldAcessoVeculo {
 
     /**
      * Nome do estabelecimento onde a carga foi estufada.&lt;br/&gt;Tamanho: 200
+     *
      * @return nomeEstabelecimentoEstufagem
      **/
     @JsonProperty("nomeEstabelecimentoEstufagem")
@@ -466,9 +470,9 @@ public class DadosContinerUldAcessoVeculo {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

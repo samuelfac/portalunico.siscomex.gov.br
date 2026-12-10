@@ -396,9 +396,9 @@ public class DadosAcessoVeculo {
     private List<DadosContinerUldAcessoVeculo> listaConteineresUld = null;
 
     @XmlElement(name = "cnpjTransportador")
-    @ApiModelProperty(example = "44444444444444", value = "CNPJ da empresa transportadora.<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'")
+    @ApiModelProperty(example = "A1B2C3D456EF90", value = "CNPJ da empresa transportadora.<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'")
     /**
-     * CNPJ da empresa transportadora.<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'
+     * CNPJ da empresa transportadora.<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'
      **/
     private String cnpjTransportador = null;
 
@@ -672,6 +672,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Código Siscomex do recinto onde ocorreu o evento a ser transmitido.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -737,6 +738,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Protocolo do Evento de Agendamento que foi recebido quando do envio do evento.&lt;br/&gt;Tamanho: 36
+     *
      * @return protocoloAgenda
      **/
     @JsonProperty("protocoloAgenda")
@@ -755,6 +757,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Data e Hora agendada. Deve-se enviar, junto da data, o fuso horário no qual tal data e hora foi gerada.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;dataHoraAgenda&#39; quando o atributo &#39;operacao&#39; for informado com valor &#39;G&#39;.&lt;br/&gt;Formato: &#39;yyyy-MM-ddTHH:mm:ss.SSSZ&#39;
+     *
      * @return dataHoraAgenda
      **/
     @JsonProperty("dataHoraAgenda")
@@ -773,6 +776,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Lista de manifestos.
+     *
      * @return listaManifestos
      **/
     @JsonProperty("listaManifestos")
@@ -820,6 +824,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Lista de chaves das NFE que amparam o transporte.
+     *
      * @return listaNfe
      **/
     @JsonProperty("listaNfe")
@@ -843,6 +848,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Lista com as malas postais. Utilizar apenas para remessa postal internacional.
+     *
      * @return listaMalas
      **/
     @JsonProperty("listaMalas")
@@ -888,6 +894,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Lista de Chassis. Informar todos os chassis das mercadorias, inclusive o tipo meios próprios (Impo/Expo ônibus, cavalo-trator, semirreboque...).&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;listaChassi.chassi&#39; quando o atributo &#39;placa&#39; não for informado.&lt;br/&gt;Tamanho: 50
+     *
      * @return listaChassi
      **/
     @JsonProperty("listaChassi")
@@ -911,6 +918,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Placa do veículo (Cavalo-trator/truck/automóvel/locomotiva).&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;placa&#39; quando o atributo &#39;lista.Chassi.chassi&#39; não for informado. Pode ser nulo quando o evento for de exclusão.&lt;br/&gt;Tamanho: 50
+     *
      * @return placa
      **/
     @JsonProperty("placa")
@@ -929,6 +937,7 @@ public class DadosAcessoVeculo {
 
     /**
      * UF Emplacamento.&lt;br/&gt;Informar apenas no caso de trânsito terrestre cuja chegada da carga no país ocorreu via aeroporto&lt;br/&gt;Tamanho: 2
+     *
      * @return ufEmplacamento
      **/
     @JsonProperty("ufEmplacamento")
@@ -947,6 +956,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Captura automática da placa. Indica se a placa foi obtida via OCR (Optical Character Recognition)&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;ocrPlaca&#39; quando o atributo &#39;operacao&#39; for informado com valor &#39;C&#39;.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return ocrPlaca
      **/
     @JsonProperty("ocrPlaca")
@@ -965,6 +975,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Dimensões que impeçam a entrada/saída OOG (Out of Gauge) pelo gate padrão ou a pesagem ou a passagem pelo scanner.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;oogDimensao&#39; quando o atributo &#39;operacao&#39; for informado com valor &#39;C&#39;.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return oogDimensao
      **/
     @JsonProperty("oogDimensao")
@@ -983,6 +994,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Peso que impeça a entrada/saída OOG (Out of Gauge) pelo gate padrão, a pesagem ou a passagem pelo scanner. &lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;oogPeso&#39; quando o atributo &#39;operacao&#39; for informado com  valor &#39;C&#39;.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return oogPeso
      **/
     @JsonProperty("oogPeso")
@@ -1001,6 +1013,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Lista de semirreboques ou vagões. No caso de caminhão truck utilizar essa estrutura repetindo a identificação da placa do veículo.
+     *
      * @return listaSemirreboque
      **/
     @JsonProperty("listaSemirreboque")
@@ -1024,6 +1037,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Lista de contêineres ou ULD (Unit Load Device – Aéreo).
+     *
      * @return listaConteineresUld
      **/
     @JsonProperty("listaConteineresUld")
@@ -1046,7 +1060,8 @@ public class DadosAcessoVeculo {
     }
 
     /**
-     * CNPJ da empresa transportadora.&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;NNNNNNNNNNNNNN&#39;
+     * CNPJ da empresa transportadora.&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;AAAAAAAAAAAANN&#39;
+     *
      * @return cnpjTransportador
      **/
     @JsonProperty("cnpjTransportador")
@@ -1065,6 +1080,7 @@ public class DadosAcessoVeculo {
 
     /**
      * CPF do transportador, aplicável quando for transportador autônomo sem empresa.&lt;br/&gt;Tamanho: 11&lt;br/&gt;Formato: &#39;NNNNNNNNNNN&#39;
+     *
      * @return cpfTransportador
      **/
     @JsonProperty("cpfTransportador")
@@ -1083,6 +1099,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Identificação fiscal de empresa estrangeira responsável pelo transporte. Por exemplo: TIN - Trade Identification Number (Número de Identificação do Operador)&lt;br/&gt;Tamanho: 50
+     *
      * @return transportadorEstrangeiro
      **/
     @JsonProperty("transportadorEstrangeiro")
@@ -1101,6 +1118,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Nome da empresa transportadora.&lt;br/&gt;Tamanho: 100
+     *
      * @return nomeTransportador
      **/
     @JsonProperty("nomeTransportador")
@@ -1138,6 +1156,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Código Siscomex do recinto de destino. Informar apenas no caso de saída do recinto em regime de trânsito.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecintoDestino
      **/
     @JsonProperty("codigoRecintoDestino")
@@ -1156,6 +1175,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Código Siscomex do recinto de origem. Informar apenas no caso de chegada em recinto em regime de trânsito.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecintoOrigem
      **/
     @JsonProperty("codigoRecintoOrigem")
@@ -1174,6 +1194,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Informar data e hora de partida do veículo da origem sob regime de trânsito.&lt;br/&gt;Formato: &#39;yyyy-MM-ddTHH:mm:ss.SSSZ&#39;
+     *
      * @return dataHoraPartidaOrigem
      **/
     @JsonProperty("dataHoraPartidaOrigem")
@@ -1192,6 +1213,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Modal. Forma como a carga chegou/saiu do recinto, transporte rodoviário ou transporte ferroviário. Conforme tabela domínio.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;modal&#39; quando o atributo &#39;operacao&#39; for informado com valor &#39;C&#39;. &lt;br/&gt; &lt;br/&gt;Domínio:&lt;br/&gt;R - Rodoviário&lt;br/&gt;F - Ferroviário
+     *
      * @return modal
      **/
     @JsonProperty("modal")
@@ -1213,6 +1235,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Identificação do Gate.&lt;br/&gt;Usar o protocolo do evento de georreferenciamento relativo ao ponto de acesso utilizado.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;gate&#39; quando o atributo &#39;operacao&#39; for informado com valor &#39;C&#39;.&lt;br/&gt;Tamanho: 36
+     *
      * @return gate
      **/
     @JsonProperty("gate")
@@ -1231,6 +1254,7 @@ public class DadosAcessoVeculo {
 
     /**
      * Lista de identificação das câmeras. Usar o protocolo do evento de georreferenciamento para indicar, nesta lista, todas as câmeras que cobrem o Gate por onde o veículo ingressou/saiu.
+     *
      * @return listaCameras
      **/
     @JsonProperty("listaCameras")
@@ -1301,11 +1325,11 @@ public class DadosAcessoVeculo {
     /**
      * Convert the given object to string with each line indented by 4 spaces
      * (except the first line).
-   */
-  private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+     */
+    private static String toIndentedString(java.lang.Object o) {
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

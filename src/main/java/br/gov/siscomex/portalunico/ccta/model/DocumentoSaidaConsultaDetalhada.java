@@ -15,7 +15,7 @@ import java.math.BigDecimal;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DocumentoSaidaConsultaDetalhada", propOrder =
-        {"canalDuimp", "dataConclusaoDta", "dataHoraVinculacao", "numero", "raDestinoDta", "situacaoDuimp", "tipo", "uaDestinoDta", "valorTotalMercadoriaLocalDescarga", "versaoDuimp"
+        {"canalDuimp", "dataConclusaoDta", "dataHoraVinculacao", "drawbackRecof", "numero", "observacao", "pesoLiquidoTotal", "quantidadeTotalItens", "raDestinoDta", "situacaoDuimp", "tipo", "uaDestinoDta", "valorTotalMercadoriaLocalDescarga", "versaoDuimp"
         })
 
 @XmlRootElement(name = "DocumentoSaidaConsultaDetalhada")
@@ -42,12 +42,39 @@ public class DocumentoSaidaConsultaDetalhada {
      **/
     private String dataHoraVinculacao = null;
 
+    @XmlElement(name = "drawbackRecof")
+    @ApiModelProperty(value = "")
+    @Valid
+    private DrawbackRecofExtRepresentation drawbackRecof = null;
+
     @XmlElement(name = "numero")
     @ApiModelProperty(example = "5490178901", value = "Número de documento de saída<br/>Tamanho mínimo: 1<br/>Tamanho máximo:17<br/> Formato: NNNNNNNNNNNNNNNNN")
     /**
      * Número de documento de saída<br/>Tamanho mínimo: 1<br/>Tamanho máximo:17<br/> Formato: NNNNNNNNNNNNNNNNN
      **/
     private String numero = null;
+
+    @XmlElement(name = "observacao")
+    @ApiModelProperty(example = "Regime Especial de Entreposto Aduaneiro", value = "Descrição de observação para Duimp")
+    /**
+     * Descrição de observação para Duimp
+     **/
+    private String observacao = null;
+
+    @XmlElement(name = "pesoLiquidoTotal")
+    @ApiModelProperty(example = "105.478", value = "Peso líquido total dos itens")
+    @Valid
+    /**
+     * Peso líquido total dos itens
+     **/
+    private BigDecimal pesoLiquidoTotal = null;
+
+    @XmlElement(name = "quantidadeTotalItens")
+    @ApiModelProperty(example = "5", value = "Quantidade total de itens")
+    /**
+     * Quantidade total de itens
+     **/
+    private Integer quantidadeTotalItens = null;
 
     @XmlElement(name = "raDestinoDta")
     @ApiModelProperty(example = "7911101", value = "Recinto Aduaneiro de destino da DTA.")
@@ -265,6 +292,25 @@ public class DocumentoSaidaConsultaDetalhada {
     }
 
     /**
+     * Get drawbackRecof
+     *
+     * @return drawbackRecof
+     **/
+    @JsonProperty("drawbackRecof")
+    public DrawbackRecofExtRepresentation getDrawbackRecof() {
+        return drawbackRecof;
+    }
+
+    public void setDrawbackRecof(DrawbackRecofExtRepresentation drawbackRecof) {
+        this.drawbackRecof = drawbackRecof;
+    }
+
+    public DocumentoSaidaConsultaDetalhada drawbackRecof(DrawbackRecofExtRepresentation drawbackRecof) {
+        this.drawbackRecof = drawbackRecof;
+        return this;
+    }
+
+    /**
      * Número de documento de saída&lt;br/&gt;Tamanho mínimo: 1&lt;br/&gt;Tamanho máximo:17&lt;br/&gt; Formato: NNNNNNNNNNNNNNNNN
      *
      * @return numero
@@ -280,6 +326,63 @@ public class DocumentoSaidaConsultaDetalhada {
 
     public DocumentoSaidaConsultaDetalhada numero(String numero) {
         this.numero = numero;
+        return this;
+    }
+
+    /**
+     * Descrição de observação para Duimp
+     *
+     * @return observacao
+     **/
+    @JsonProperty("observacao")
+    public String getObservacao() {
+        return observacao;
+    }
+
+    public void setObservacao(String observacao) {
+        this.observacao = observacao;
+    }
+
+    public DocumentoSaidaConsultaDetalhada observacao(String observacao) {
+        this.observacao = observacao;
+        return this;
+    }
+
+    /**
+     * Peso líquido total dos itens
+     *
+     * @return pesoLiquidoTotal
+     **/
+    @JsonProperty("pesoLiquidoTotal")
+    public BigDecimal getPesoLiquidoTotal() {
+        return pesoLiquidoTotal;
+    }
+
+    public void setPesoLiquidoTotal(BigDecimal pesoLiquidoTotal) {
+        this.pesoLiquidoTotal = pesoLiquidoTotal;
+    }
+
+    public DocumentoSaidaConsultaDetalhada pesoLiquidoTotal(BigDecimal pesoLiquidoTotal) {
+        this.pesoLiquidoTotal = pesoLiquidoTotal;
+        return this;
+    }
+
+    /**
+     * Quantidade total de itens
+     *
+     * @return quantidadeTotalItens
+     **/
+    @JsonProperty("quantidadeTotalItens")
+    public Integer getQuantidadeTotalItens() {
+        return quantidadeTotalItens;
+    }
+
+    public void setQuantidadeTotalItens(Integer quantidadeTotalItens) {
+        this.quantidadeTotalItens = quantidadeTotalItens;
+    }
+
+    public DocumentoSaidaConsultaDetalhada quantidadeTotalItens(Integer quantidadeTotalItens) {
+        this.quantidadeTotalItens = quantidadeTotalItens;
         return this;
     }
 
@@ -383,6 +486,7 @@ public class DocumentoSaidaConsultaDetalhada {
 
     /**
      * Versão da Duimp
+     *
      * @return versaoDuimp
      **/
     @JsonProperty("versaoDuimp")
@@ -407,7 +511,11 @@ public class DocumentoSaidaConsultaDetalhada {
                 "    canalDuimp: " + toIndentedString(canalDuimp) + "\n" +
                 "    dataConclusaoDta: " + toIndentedString(dataConclusaoDta) + "\n" +
                 "    dataHoraVinculacao: " + toIndentedString(dataHoraVinculacao) + "\n" +
+                "    drawbackRecof: " + toIndentedString(drawbackRecof) + "\n" +
                 "    numero: " + toIndentedString(numero) + "\n" +
+                "    observacao: " + toIndentedString(observacao) + "\n" +
+                "    pesoLiquidoTotal: " + toIndentedString(pesoLiquidoTotal) + "\n" +
+                "    quantidadeTotalItens: " + toIndentedString(quantidadeTotalItens) + "\n" +
                 "    raDestinoDta: " + toIndentedString(raDestinoDta) + "\n" +
                 "    situacaoDuimp: " + toIndentedString(situacaoDuimp) + "\n" +
                 "    tipo: " + toIndentedString(tipo) + "\n" +

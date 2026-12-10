@@ -16,7 +16,7 @@ import java.time.OffsetDateTime;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DeclaracaoVinculadaCoverConsulta", propOrder =
-        {"tipo", "numeroDeclaracaoVinculada", "versaoDeclaracaoVinculada", "dataRegistro", "numeroDeclaracaoOriginal", "versaoDeclaracaoOriginal", "numeroItemDeclaracaoOriginal", "item"
+        {"tipo", "numeroDeclaracaoVinculada", "versaoDeclaracaoVinculada", "dataRegistro", "numeroDeclaracaoOriginal", "versaoDeclaracaoOriginal", "numeroItemDeclaracaoOriginal", "item", "atributosEspecificosDI"
         })
 
 @XmlRootElement(name = "DeclaracaoVinculadaCoverConsulta")
@@ -126,6 +126,11 @@ public class DeclaracaoVinculadaCoverConsulta {
     @ApiModelProperty(value = "")
     @Valid
     private ItemDeclaracaoVinculadaCover item = null;
+
+    @XmlElement(name = "atributosEspecificosDI")
+    @ApiModelProperty(value = "")
+    @Valid
+    private AtributosDiDeclaracaoVinculadaCover atributosEspecificosDI = null;
 
     /**
      * Tipo de declaração vinculada.&lt;br&gt;Domínio:
@@ -265,6 +270,7 @@ public class DeclaracaoVinculadaCoverConsulta {
 
     /**
      * Get item
+     *
      * @return item
      **/
     @JsonProperty("item")
@@ -281,6 +287,25 @@ public class DeclaracaoVinculadaCoverConsulta {
         return this;
     }
 
+    /**
+     * Get atributosEspecificosDI
+     *
+     * @return atributosEspecificosDI
+     **/
+    @JsonProperty("atributosEspecificosDI")
+    public AtributosDiDeclaracaoVinculadaCover getAtributosEspecificosDI() {
+        return atributosEspecificosDI;
+    }
+
+    public void setAtributosEspecificosDI(AtributosDiDeclaracaoVinculadaCover atributosEspecificosDI) {
+        this.atributosEspecificosDI = atributosEspecificosDI;
+    }
+
+    public DeclaracaoVinculadaCoverConsulta atributosEspecificosDI(AtributosDiDeclaracaoVinculadaCover atributosEspecificosDI) {
+        this.atributosEspecificosDI = atributosEspecificosDI;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -294,6 +319,7 @@ public class DeclaracaoVinculadaCoverConsulta {
                 "    versaoDeclaracaoOriginal: " + toIndentedString(versaoDeclaracaoOriginal) + "\n" +
                 "    numeroItemDeclaracaoOriginal: " + toIndentedString(numeroItemDeclaracaoOriginal) + "\n" +
                 "    item: " + toIndentedString(item) + "\n" +
+                "    atributosEspecificosDI: " + toIndentedString(atributosEspecificosDI) + "\n" +
                 "}";
         return sb;
     }

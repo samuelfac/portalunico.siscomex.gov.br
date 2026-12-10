@@ -16,7 +16,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ItemConsultaCoverApiAnuente", propOrder =
-        {"status", "identificacao", "produto", "caracterizacaoImportacao", "indicadorExportadorFabricante", "fabricante", "exportador", "indicadorCompradorVendedor", "mercadoria", "condicaoVenda", "lpcos", "certificadoMercosul", "declaracoesVinculadas", "dadosCambiais", "atributosDuimp", "atributosFundamentoLegalDuimp", "tributos", "dadosInsumoDrawbackIsencao"
+        {"status", "identificacao", "produto", "caracterizacaoImportacao", "indicadorExportadorFabricante", "fabricante", "exportador", "indicadorCompradorVendedor", "mercadoria", "condicaoVenda", "lpcos", "certificadoMercosul", "declaracoesVinculadas", "dadosCambiais", "atributosDuimp", "atributosFundamentoLegalDuimp", "tributos", "dadosInsumoDrawbackIsencao", "utilizacaoProcesso", "localConsumo"
         })
 
 @XmlRootElement(name = "ItemConsultaCoverApiAnuente")
@@ -156,6 +156,16 @@ public class ItemConsultaCoverApiAnuente {
     @ApiModelProperty(value = "")
     @Valid
     private DrawbackConsultaItemCover dadosInsumoDrawbackIsencao = null;
+
+    @XmlElement(name = "utilizacaoProcesso")
+    @ApiModelProperty(value = "")
+    @Valid
+    private UtilizacaoProcessoItemCover utilizacaoProcesso = null;
+
+    @XmlElement(name = "localConsumo")
+    @ApiModelProperty(value = "")
+    @Valid
+    private LocalConsumoItemCover localConsumo = null;
 
     /**
      * Indicador da situação do item associado à versão da Duimp consultada (ativo ou inativo).&lt;br&gt;Domínio:
@@ -314,6 +324,7 @@ public class ItemConsultaCoverApiAnuente {
 
     /**
      * Get mercadoria
+     *
      * @return mercadoria
      **/
     @JsonProperty("mercadoria")
@@ -351,6 +362,7 @@ public class ItemConsultaCoverApiAnuente {
 
     /**
      * Get lpcos
+     *
      * @return lpcos
      **/
     @JsonProperty("lpcos")
@@ -422,6 +434,7 @@ public class ItemConsultaCoverApiAnuente {
 
     /**
      * Get dadosCambiais
+     *
      * @return dadosCambiais
      **/
     @JsonProperty("dadosCambiais")
@@ -440,6 +453,7 @@ public class ItemConsultaCoverApiAnuente {
 
     /**
      * Get atributosDuimp
+     *
      * @return atributosDuimp
      **/
     @JsonProperty("atributosDuimp")
@@ -506,6 +520,7 @@ public class ItemConsultaCoverApiAnuente {
 
     /**
      * Get dadosInsumoDrawbackIsencao
+     *
      * @return dadosInsumoDrawbackIsencao
      **/
     @JsonProperty("dadosInsumoDrawbackIsencao")
@@ -519,6 +534,44 @@ public class ItemConsultaCoverApiAnuente {
 
     public ItemConsultaCoverApiAnuente dadosInsumoDrawbackIsencao(DrawbackConsultaItemCover dadosInsumoDrawbackIsencao) {
         this.dadosInsumoDrawbackIsencao = dadosInsumoDrawbackIsencao;
+        return this;
+    }
+
+    /**
+     * Get utilizacaoProcesso
+     *
+     * @return utilizacaoProcesso
+     **/
+    @JsonProperty("utilizacaoProcesso")
+    public UtilizacaoProcessoItemCover getUtilizacaoProcesso() {
+        return utilizacaoProcesso;
+    }
+
+    public void setUtilizacaoProcesso(UtilizacaoProcessoItemCover utilizacaoProcesso) {
+        this.utilizacaoProcesso = utilizacaoProcesso;
+    }
+
+    public ItemConsultaCoverApiAnuente utilizacaoProcesso(UtilizacaoProcessoItemCover utilizacaoProcesso) {
+        this.utilizacaoProcesso = utilizacaoProcesso;
+        return this;
+    }
+
+    /**
+     * Get localConsumo
+     *
+     * @return localConsumo
+     **/
+    @JsonProperty("localConsumo")
+    public LocalConsumoItemCover getLocalConsumo() {
+        return localConsumo;
+    }
+
+    public void setLocalConsumo(LocalConsumoItemCover localConsumo) {
+        this.localConsumo = localConsumo;
+    }
+
+    public ItemConsultaCoverApiAnuente localConsumo(LocalConsumoItemCover localConsumo) {
+        this.localConsumo = localConsumo;
         return this;
     }
 
@@ -545,6 +598,8 @@ public class ItemConsultaCoverApiAnuente {
                 "    atributosFundamentoLegalDuimp: " + toIndentedString(atributosFundamentoLegalDuimp) + "\n" +
                 "    tributos: " + toIndentedString(tributos) + "\n" +
                 "    dadosInsumoDrawbackIsencao: " + toIndentedString(dadosInsumoDrawbackIsencao) + "\n" +
+                "    utilizacaoProcesso: " + toIndentedString(utilizacaoProcesso) + "\n" +
+                "    localConsumo: " + toIndentedString(localConsumo) + "\n" +
                 "}";
         return sb;
     }

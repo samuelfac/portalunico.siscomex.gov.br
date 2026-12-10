@@ -118,5 +118,5 @@ public class OperadorQueParticipouDoManuseioDaCarga {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

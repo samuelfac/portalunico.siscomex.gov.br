@@ -38,23 +38,23 @@ public class CrtViagem {
     private String alfandegaDestinoUL = null;
 
     @XmlElement(name = "codigoMoedaFrete", required = true)
-    @ApiModelProperty(example = "220", required = true, value = "Código da moeda do frete<br/> Deverá ser um código na tabela de moedas (TABX)<br/>Formato: AAA")
+    @ApiModelProperty(example = "USD", required = true, value = "Código da moeda do frete<br/> Deverá ser informado o código swift.<br/>Formato: AAA")
     /**
-     * Código da moeda do frete<br/> Deverá ser um código na tabela de moedas (TABX)<br/>Formato: AAA
+     * Código da moeda do frete<br/> Deverá ser informado o código swift.<br/>Formato: AAA
      **/
     private String codigoMoedaFrete = null;
 
     @XmlElement(name = "codigoMoedaSeguro", required = true)
-    @ApiModelProperty(example = "220", required = true, value = "Código da moeda do seguro<br/> Deverá ser um código na tabela de moedas (TABX)<br/>Formato: AAA")
+    @ApiModelProperty(example = "USD", required = true, value = "Código da moeda do seguro<br/> Deverá ser informado o código swift.<br/>Formato: AAA")
     /**
-     * Código da moeda do seguro<br/> Deverá ser um código na tabela de moedas (TABX)<br/>Formato: AAA
+     * Código da moeda do seguro<br/> Deverá ser informado o código swift.<br/>Formato: AAA
      **/
     private String codigoMoedaSeguro = null;
 
     @XmlElement(name = "codigoMoedaValorFCA", required = true)
-    @ApiModelProperty(example = "220", required = true, value = "Código da moeda do valor FCA.<br/> Deverá ser um código na tabela de moedas (TABX)<br/>Formato: AAA")
+    @ApiModelProperty(example = "USD", required = true, value = "Código da moeda do valor FCA.<br/> Deverá ser informado o código swift.<br/>Formato: AAA")
     /**
-     * Código da moeda do valor FCA.<br/> Deverá ser um código na tabela de moedas (TABX)<br/>Formato: AAA
+     * Código da moeda do valor FCA.<br/> Deverá ser informado o código swift.<br/>Formato: AAA
      **/
     private String codigoMoedaValorFCA = null;
 
@@ -254,7 +254,7 @@ public class CrtViagem {
     }
 
     /**
-     * Código da moeda do frete&lt;br/&gt; Deverá ser um código na tabela de moedas (TABX)&lt;br/&gt;Formato: AAA
+     * Código da moeda do frete&lt;br/&gt; Deverá ser informado o código swift.&lt;br/&gt;Formato: AAA
      *
      * @return codigoMoedaFrete
      **/
@@ -274,7 +274,7 @@ public class CrtViagem {
     }
 
     /**
-     * Código da moeda do seguro&lt;br/&gt; Deverá ser um código na tabela de moedas (TABX)&lt;br/&gt;Formato: AAA
+     * Código da moeda do seguro&lt;br/&gt; Deverá ser informado o código swift.&lt;br/&gt;Formato: AAA
      *
      * @return codigoMoedaSeguro
      **/
@@ -294,7 +294,7 @@ public class CrtViagem {
     }
 
     /**
-     * Código da moeda do valor FCA.&lt;br/&gt; Deverá ser um código na tabela de moedas (TABX)&lt;br/&gt;Formato: AAA
+     * Código da moeda do valor FCA.&lt;br/&gt; Deverá ser informado o código swift.&lt;br/&gt;Formato: AAA
      *
      * @return codigoMoedaValorFCA
      **/
@@ -382,6 +382,7 @@ public class CrtViagem {
 
     /**
      * Get itensCarga
+     *
      * @return itensCarga
      **/
     @JsonProperty("itensCarga")
@@ -405,6 +406,7 @@ public class CrtViagem {
 
     /**
      * Get mercadorias
+     *
      * @return mercadorias
      **/
     @JsonProperty("mercadorias")
@@ -471,6 +473,7 @@ public class CrtViagem {
 
     /**
      * Valor do frete FCA.&lt;br/&gt;Moeda informada deverá ser um código  na tabela de moedas (TABX)&lt;br/&gt;Formato: Número Racional com 12 casas inteiras e 2 casas decimais
+     *
      * @return valorFCA
      **/
     @JsonProperty("valorFCA")
@@ -490,6 +493,7 @@ public class CrtViagem {
 
     /**
      * Valor do frete cobrado na parte da carga que está sendo transportada em uma viagem.&lt;br/&gt;Moeda informada deverá ser um código  na tabela de moedas (TABX)&lt;br/&gt;Formato: Número Racional com 12 casas inteiras e 2 casas decimais
+     *
      * @return valorFrete
      **/
     @JsonProperty("valorFrete")
@@ -509,6 +513,7 @@ public class CrtViagem {
 
     /**
      * Valor do seguro cobrado na parte da carga que está sendo transportada em uma viagem.&lt;br/&gt;Moeda informada deverá ser um código  na tabela de moedas (TABX)&lt;br/&gt;Formato: Número Racional com 12 casas inteiras e 2 casas decimais
+     *
      * @return valorSeguro
      **/
     @JsonProperty("valorSeguro")
@@ -559,5 +564,5 @@ public class CrtViagem {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

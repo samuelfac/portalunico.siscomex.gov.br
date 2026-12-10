@@ -106,5 +106,5 @@ public class AgrupamentoLpco {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

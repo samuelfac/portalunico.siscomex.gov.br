@@ -9,19 +9,20 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ViagemRodoviariaDetalhada", propOrder =
-        {"chegadas", "informacoesGerais", "transportador", "veiculo"
+        {"chegadasEfetivas", "informacoesGerais", "transportador", "veiculo"
         })
 
 @XmlRootElement(name = "ViagemRodoviariaDetalhada")
 public class ViagemRodoviariaDetalhada {
 
-    @XmlElement(name = "chegadas")
+    @XmlElement(name = "chegadasEfetivas")
     @ApiModelProperty(value = "")
     @Valid
-    private ViagemRodoviariaDetalhadaChegadas chegadas = null;
+    private List<ViagemRodoviariaDetalhadaLocalChegada> chegadasEfetivas = null;
 
     @XmlElement(name = "informacoesGerais")
     @ApiModelProperty(value = "")
@@ -39,21 +40,26 @@ public class ViagemRodoviariaDetalhada {
     private ViagemRodoviariaDetalhadaVeiculo veiculo = null;
 
     /**
-     * Get chegadas
+     * Get chegadasEfetivas
      *
-     * @return chegadas
+     * @return chegadasEfetivas
      **/
-    @JsonProperty("chegadas")
-    public ViagemRodoviariaDetalhadaChegadas getChegadas() {
-        return chegadas;
+    @JsonProperty("chegadasEfetivas")
+    public List<ViagemRodoviariaDetalhadaLocalChegada> getChegadasEfetivas() {
+        return chegadasEfetivas;
     }
 
-    public void setChegadas(ViagemRodoviariaDetalhadaChegadas chegadas) {
-        this.chegadas = chegadas;
+    public void setChegadasEfetivas(List<ViagemRodoviariaDetalhadaLocalChegada> chegadasEfetivas) {
+        this.chegadasEfetivas = chegadasEfetivas;
     }
 
-    public ViagemRodoviariaDetalhada chegadas(ViagemRodoviariaDetalhadaChegadas chegadas) {
-        this.chegadas = chegadas;
+    public ViagemRodoviariaDetalhada chegadasEfetivas(List<ViagemRodoviariaDetalhadaLocalChegada> chegadasEfetivas) {
+        this.chegadasEfetivas = chegadasEfetivas;
+        return this;
+    }
+
+    public ViagemRodoviariaDetalhada addChegadasEfetivasItem(ViagemRodoviariaDetalhadaLocalChegada chegadasEfetivasItem) {
+        this.chegadasEfetivas.add(chegadasEfetivasItem);
         return this;
     }
 
@@ -119,7 +125,7 @@ public class ViagemRodoviariaDetalhada {
     public String toString() {
 
         String sb = "class ViagemRodoviariaDetalhada {\n" +
-                "    chegadas: " + toIndentedString(chegadas) + "\n" +
+                "    chegadasEfetivas: " + toIndentedString(chegadasEfetivas) + "\n" +
                 "    informacoesGerais: " + toIndentedString(informacoesGerais) + "\n" +
                 "    transportador: " + toIndentedString(transportador) + "\n" +
                 "    veiculo: " + toIndentedString(veiculo) + "\n" +

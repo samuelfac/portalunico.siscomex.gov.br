@@ -18,14 +18,14 @@ import javax.xml.bind.annotation.XmlType;
 public class TipoDeTributoObjetoCompostoPelosAtributosCdigoEDescrio {
 
     @XmlElement(name = "codigo")
-    @ApiModelProperty(example = "II", value = "Tipo de Tributo.<br>Dominio: Tipos de Tributo existentes no sistema Tratamento Tributário")
+    @ApiModelProperty(example = "1", value = "Tipo de Tributo.<br>Dominio: Tipos de Tributo existentes no sistema Tratamento Tributário")
     /**
      * Tipo de Tributo.<br>Dominio: Tipos de Tributo existentes no sistema Tratamento Tributário
      **/
     private String codigo = null;
 
     @XmlElement(name = "descricao")
-    @ApiModelProperty(example = "Imposto de Importação", value = "Descrição correspondente ao valor informado no atributo 'codigo'. <br>Tamanho mínimo: 1<br>Tamanho máximo: 150")
+    @ApiModelProperty(example = "II", value = "Descrição correspondente ao valor informado no atributo 'codigo'. <br>Tamanho mínimo: 1<br>Tamanho máximo: 150")
     /**
      * Descrição correspondente ao valor informado no atributo 'codigo'. <br>Tamanho mínimo: 1<br>Tamanho máximo: 150
      **/

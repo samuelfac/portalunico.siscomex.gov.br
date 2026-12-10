@@ -9,11 +9,12 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SefazDadosResumo", propOrder =
-        {"valorTotalMercadoriaLocalEmbarque", "dadosTributos", "pagamentosDebitoConta"
+        {"valorTotalMercadoriaLocalEmbarque", "dadosTributos", "pagamentosDebitoConta", "dataBaseMultaMora"
         })
 
 @XmlRootElement(name = "SefazDadosResumo")
@@ -36,6 +37,13 @@ public class SefazDadosResumo {
      * Lista de pagamentos realizados
      **/
     private List<SefazPagamentoCover> pagamentosDebitoConta = null;
+
+    @XmlElement(name = "dataBaseMultaMora")
+    @ApiModelProperty(value = "Data base para cálculo de multa de mora (comum a todos os pagamentos)<br>Formato: 'yyyy-MM-dd'T'HH:mm:ss.SSSZ'")
+    /**
+     * Data base para cálculo de multa de mora (comum a todos os pagamentos)<br>Formato: 'yyyy-MM-dd'T'HH:mm:ss.SSSZ'
+     **/
+    private OffsetDateTime dataBaseMultaMora = null;
 
     /**
      * Get valorTotalMercadoriaLocalEmbarque
@@ -99,6 +107,25 @@ public class SefazDadosResumo {
         return this;
     }
 
+    /**
+     * Data base para cálculo de multa de mora (comum a todos os pagamentos)&lt;br&gt;Formato: &#39;yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSZ&#39;
+     *
+     * @return dataBaseMultaMora
+     **/
+    @JsonProperty("dataBaseMultaMora")
+    public OffsetDateTime getDataBaseMultaMora() {
+        return dataBaseMultaMora;
+    }
+
+    public void setDataBaseMultaMora(OffsetDateTime dataBaseMultaMora) {
+        this.dataBaseMultaMora = dataBaseMultaMora;
+    }
+
+    public SefazDadosResumo dataBaseMultaMora(OffsetDateTime dataBaseMultaMora) {
+        this.dataBaseMultaMora = dataBaseMultaMora;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -107,6 +134,7 @@ public class SefazDadosResumo {
                 "    valorTotalMercadoriaLocalEmbarque: " + toIndentedString(valorTotalMercadoriaLocalEmbarque) + "\n" +
                 "    dadosTributos: " + toIndentedString(dadosTributos) + "\n" +
                 "    pagamentosDebitoConta: " + toIndentedString(pagamentosDebitoConta) + "\n" +
+                "    dataBaseMultaMora: " + toIndentedString(dataBaseMultaMora) + "\n" +
                 "}";
         return sb;
     }

@@ -21,9 +21,9 @@ import java.util.List;
 public class DadosCargaContiner {
 
     @XmlElement(name = "cnpjTransportador")
-    @ApiModelProperty(example = "44444444444444", value = "CNPJ do transportador<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'")
+    @ApiModelProperty(example = "A1B2C3D456EF90", value = "CNPJ do transportador<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'")
     /**
-     * CNPJ do transportador<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'
+     * CNPJ do transportador<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'
      **/
     private String cnpjTransportador = null;
 
@@ -73,7 +73,7 @@ public class DadosCargaContiner {
     private String numeroConteiner = null;
 
     /**
-     * CNPJ do transportador&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;NNNNNNNNNNNNNN&#39;
+     * CNPJ do transportador&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;AAAAAAAAAAAANN&#39;
      *
      * @return cnpjTransportador
      **/
@@ -243,8 +243,8 @@ public class DadosCargaContiner {
      */
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
-      return "null";
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

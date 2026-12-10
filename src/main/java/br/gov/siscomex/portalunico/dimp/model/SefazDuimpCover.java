@@ -130,11 +130,11 @@ public class SefazDuimpCover {
     private TipoImportadorEnum tipoImportador = null;
 
     @XmlElement(name = "niImportador", required = true)
-    @ApiModelProperty(example = "191", required = true, value = "<br>Número de indentificação do Importador: <br>Caso seja CNPJ: <br>Tamanho: 14<br>Formato: 'NNNNNNNNNNNNNN'<br>Caso seja CPF: <br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'")
+    @ApiModelProperty(example = "00000000000191", required = true, value = "<br>Número de indentificação do Importador: <br>Caso seja CNPJ: <br>Tamanho: 14<br>Formato: 'AAAAAAAAAAAANN'<br>Caso seja CPF: <br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'")
     /**
-     * <br>Número de indentificação do Importador: <br>Caso seja CNPJ: <br>Tamanho: 14<br>Formato: 'NNNNNNNNNNNNNN'<br>Caso seja CPF: <br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'
+     * <br>Número de indentificação do Importador: <br>Caso seja CNPJ: <br>Tamanho: 14<br>Formato: 'AAAAAAAAAAAANN'<br>Caso seja CPF: <br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'
      **/
-    private Long niImportador = null;
+    private String niImportador = null;
 
     @XmlElement(name = "nomeImportador", required = true)
     @ApiModelProperty(example = "Importador Exemplo XYZ", required = true, value = "Nome do importador <br>Tamanho mínimo: 1<br>Tamanho máximo: 100")
@@ -451,26 +451,28 @@ public class SefazDuimpCover {
     }
 
     /**
-     * &lt;br&gt;Número de indentificação do Importador: &lt;br&gt;Caso seja CNPJ: &lt;br&gt;Tamanho: 14&lt;br&gt;Formato: &#39;NNNNNNNNNNNNNN&#39;&lt;br&gt;Caso seja CPF: &lt;br&gt;Tamanho: 11&lt;br&gt;Formato: &#39;NNNNNNNNNNN&#39;
+     * &lt;br&gt;Número de indentificação do Importador: &lt;br&gt;Caso seja CNPJ: &lt;br&gt;Tamanho: 14&lt;br&gt;Formato: &#39;AAAAAAAAAAAANN&#39;&lt;br&gt;Caso seja CPF: &lt;br&gt;Tamanho: 11&lt;br&gt;Formato: &#39;NNNNNNNNNNN&#39;
+     *
      * @return niImportador
      **/
     @JsonProperty("niImportador")
     @NotNull
-    public Long getNiImportador() {
+    public String getNiImportador() {
         return niImportador;
     }
 
-    public void setNiImportador(Long niImportador) {
+    public void setNiImportador(String niImportador) {
         this.niImportador = niImportador;
     }
 
-    public SefazDuimpCover niImportador(Long niImportador) {
+    public SefazDuimpCover niImportador(String niImportador) {
         this.niImportador = niImportador;
         return this;
     }
 
     /**
      * Nome do importador &lt;br&gt;Tamanho mínimo: 1&lt;br&gt;Tamanho máximo: 100
+     *
      * @return nomeImportador
      **/
     @JsonProperty("nomeImportador")
@@ -490,6 +492,7 @@ public class SefazDuimpCover {
 
     /**
      * UF do importador&lt;br&gt;Dominio:&lt;br&gt;AC, AL, AP, AM, BA, CE, DF&lt;br&gt;ES, GO, MA, MT, MS, MG, PA&lt;br&gt;PB, PR, PE, PI, RJ, RN, RS&lt;br&gt;RO, RR, SC, SP, SE, TO
+     *
      * @return ufImportador
      **/
     @JsonProperty("ufImportador")
@@ -622,6 +625,7 @@ public class SefazDuimpCover {
 
     /**
      * Lista de processos vinculados
+     *
      * @return processosVinculados
      **/
     @JsonProperty("processosVinculados")
@@ -645,6 +649,7 @@ public class SefazDuimpCover {
 
     /**
      * Lista de declarações estrangeiras
+     *
      * @return docDeclaracoesExportacaoEstrangeira
      **/
     @JsonProperty("docDeclaracoesExportacaoEstrangeira")
@@ -668,6 +673,7 @@ public class SefazDuimpCover {
 
     /**
      * Get sefazDadosResumo
+     *
      * @return sefazDadosResumo
      **/
     @JsonProperty("sefazDadosResumo")
@@ -687,6 +693,7 @@ public class SefazDuimpCover {
 
     /**
      * Lista de eventos no histórico de operações
+     *
      * @return itensHistorico
      **/
     @JsonProperty("itensHistorico")
@@ -773,5 +780,5 @@ public class SefazDuimpCover {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

@@ -324,6 +324,7 @@ public class DadosInformaoPrviaTrnsitoSimplificadoContiner {
 
     /**
      * Código Siscomex do recinto onde ocorreu o evento a ser transmitido.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -381,6 +382,7 @@ public class DadosInformaoPrviaTrnsitoSimplificadoContiner {
 
     /**
      * Viagem&lt;br/&gt;Tamanho: 20
+     *
      * @return viagem
      **/
     @JsonProperty("viagem")
@@ -399,6 +401,7 @@ public class DadosInformaoPrviaTrnsitoSimplificadoContiner {
 
     /**
      * Escala&lt;br/&gt;Tamanho: 20
+     *
      * @return escala
      **/
     @JsonProperty("escala")
@@ -417,6 +420,7 @@ public class DadosInformaoPrviaTrnsitoSimplificadoContiner {
 
     /**
      * Lista de cargas
+     *
      * @return listaCargas
      **/
     @JsonProperty("listaCargas")
@@ -466,9 +470,9 @@ public class DadosInformaoPrviaTrnsitoSimplificadoContiner {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

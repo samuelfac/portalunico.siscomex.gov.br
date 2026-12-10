@@ -62,13 +62,17 @@ public class TributoCalculadoDuimpCover {
         @JsonProperty("MEDIDAS_COMPENSATORIAS")
         MEDIDAS_COMPENSATORIAS("MEDIDAS_COMPENSATORIAS"),
 
-        @XmlEnumValue("MULTA_COM_REDUCAO")
-        @JsonProperty("MULTA_COM_REDUCAO")
-        MULTA_COM_REDUCAO("MULTA_COM_REDUCAO"),
+        @XmlEnumValue("CBS")
+        @JsonProperty("CBS")
+        CBS("CBS"),
 
-        @XmlEnumValue("MULTA_SEM_REDUCAO")
-        @JsonProperty("MULTA_SEM_REDUCAO")
-        MULTA_SEM_REDUCAO("MULTA_SEM_REDUCAO"),
+        @XmlEnumValue("IBS_ESTADUAL")
+        @JsonProperty("IBS_ESTADUAL")
+        IBS_ESTADUAL("IBS_ESTADUAL"),
+
+        @XmlEnumValue("IBS_MUNICIPAL")
+        @JsonProperty("IBS_MUNICIPAL")
+        IBS_MUNICIPAL("IBS_MUNICIPAL"),
 
         @XmlEnumValue("TAXA_UTILIZACAO")
         @JsonProperty("TAXA_UTILIZACAO")

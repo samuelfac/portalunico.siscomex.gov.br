@@ -17,7 +17,7 @@ import java.time.OffsetDateTime;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SefazDeclaracaoVinculada", propOrder =
-        {"tipo", "numeroDeclaracaoVinculada", "versaoDeclaracaoVinculada", "numeroDeclaracaoOriginal", "versaoDeclaracaoOriginal", "numeroItemDeclaracaoOriginal", "dataHoraRegistro", "numeroItemDeclaracaoVinculada", "valorFreteReal", "valorSeguroReal", "unidadeMedidaEstatistica", "qtdMercadoriaUnidadeEstatistica", "itemCodigoRegime", "itemCodigoFundamento", "itemNcmAssociada", "mnemonicoSistemaControle"
+        {"tipo", "numeroDeclaracaoVinculada", "versaoDeclaracaoVinculada", "numeroDeclaracaoOriginal", "versaoDeclaracaoOriginal", "numeroItemDeclaracaoOriginal", "dataHoraRegistro", "numeroItemDeclaracaoVinculada", "valorFreteReal", "valorSeguroReal", "unidadeMedidaEstatistica", "qtdMercadoriaUnidadeEstatistica", "itemCodigoRegime", "itemCodigoFundamento", "itemNcmAssociada", "mnemonicoSistemaControle", "atributosEspecificosDI"
         })
 
 @XmlRootElement(name = "SefazDeclaracaoVinculada")
@@ -124,9 +124,9 @@ public class SefazDeclaracaoVinculada {
     private OffsetDateTime dataHoraRegistro = null;
 
     @XmlElement(name = "numeroItemDeclaracaoVinculada")
-    @ApiModelProperty(example = "10001", value = "Número do item ou adição da declaração vinculada.<br>Valor mínimo: 1<br>Valor máximo: 99999")
+    @ApiModelProperty(example = "10001", value = "Número do item ou adição da declaração vinculada. Para declarações do tipo DI, este campo corresponde ao número da adição da DI; para os demais tipos, corresponde ao número do item da declaração.<br>Valor mínimo: 1<br>Valor máximo: 99999")
     /**
-     * Número do item ou adição da declaração vinculada.<br>Valor mínimo: 1<br>Valor máximo: 99999
+     * Número do item ou adição da declaração vinculada. Para declarações do tipo DI, este campo corresponde ao número da adição da DI; para os demais tipos, corresponde ao número do item da declaração.<br>Valor mínimo: 1<br>Valor máximo: 99999
      **/
     private String numeroItemDeclaracaoVinculada = null;
 
@@ -239,6 +239,11 @@ public class SefazDeclaracaoVinculada {
      * Mnemonico do sistema de controle Associado ao Fundamento Aplicado ao Item da Declaração Vinculada.<br>Observação:<br>Apenas quando a declaração vinculada for uma Duimp.
      **/
     private MnemonicoSistemaControleEnum mnemonicoSistemaControle = null;
+
+    @XmlElement(name = "atributosEspecificosDI")
+    @ApiModelProperty(value = "")
+    @Valid
+    private SefazAtributosEspecificosDICover atributosEspecificosDI = null;
 
     /**
      * Tipo de declaração vinculada.&lt;br&gt;Dominio:&lt;br&gt;1 - Duimp, &lt;br&gt;2 - DU-E, &lt;br&gt;3 - DI, &lt;br&gt;4 - DE&lt;br&gt;Tamanho: 1
@@ -377,7 +382,7 @@ public class SefazDeclaracaoVinculada {
     }
 
     /**
-     * Número do item ou adição da declaração vinculada.&lt;br&gt;Valor mínimo: 1&lt;br&gt;Valor máximo: 99999
+     * Número do item ou adição da declaração vinculada. Para declarações do tipo DI, este campo corresponde ao número da adição da DI; para os demais tipos, corresponde ao número do item da declaração.&lt;br&gt;Valor mínimo: 1&lt;br&gt;Valor máximo: 99999
      *
      * @return numeroItemDeclaracaoVinculada
      **/
@@ -397,6 +402,7 @@ public class SefazDeclaracaoVinculada {
 
     /**
      * Valor do frete (R$) do item.&lt;br&gt;O valor do frete (R$) do item é informado apenas quando a Duimp consultada for COM situação especial de despacho, o tipo da declaração vinculada for \&quot;Duimp\&quot; e quando o frete foi calculado durante a elaboração/registro da Duimp consultada, caso contrário, esse atributo será fornecido com o valor nulo. O conteúdo será preenchido da seguinte forma: o valor do frete (R$) do item da Duimp informada como vinculada, quando esta for SEM situação especial de despacho ou o valor do frete (R$) do item da Duimp original (Duimp de admissão em regime especial), quando a Duimp informada como vinculada for COM situação especial de despacho.&lt;br&gt;Tamanho: 17,2&lt;br&gt;Formato: Decimal, com até 2 casas decimais separadas por ponto.&lt;br&gt;Observação:&lt;br&gt;Apenas quando a declaração vinculada for uma Duimp.
+     *
      * @return valorFreteReal
      **/
     @JsonProperty("valorFreteReal")
@@ -415,6 +421,7 @@ public class SefazDeclaracaoVinculada {
 
     /**
      * Valor do seguro (R$) do item.&lt;br&gt;O valor do seguro (R$) item é informado apenas quando a Duimp consultada for COM situação especial de despacho, o tipo da declaração vinculada for \&quot;Duimp\&quot; e quando o seguro foi calculado durante a elaboração/registro da Duimp consultada, caso contrário, esse atributo será fornecido com o valor nulo. O conteúdo será preenchido da seguinte forma: o valor do seguro (R$) do item da Duimp informada como vinculada, quando esta for SEM situação especial de despacho ou o valor do seguro (R$) do item da Duimp original (Duimp de admissão em regime especial), quando a Duimp informada como vinculada for COM situação especial de despacho.&lt;br&gt;Tamanho: 17,2&lt;br&gt;Formato: Decimal, com até 2 casas decimais separadas por ponto.
+     *
      * @return valorSeguroReal
      **/
     @JsonProperty("valorSeguroReal")
@@ -471,6 +478,7 @@ public class SefazDeclaracaoVinculada {
 
     /**
      * Regime Aplicado ao  Item da Declaração Vinculada.&lt;br&gt;Dominio: Regimes tributários existentes no sistema Tratamento Tributário&lt;br&gt;Observação:&lt;br&gt;Apenas quando a declaração vinculada for uma Duimp.
+     *
      * @return itemCodigoRegime
      **/
     @JsonProperty("itemCodigoRegime")
@@ -508,6 +516,7 @@ public class SefazDeclaracaoVinculada {
 
     /**
      * Código da NCM associada ao item da Declaração Vinculada.&lt;br&gt;Tamanho: 8&lt;br&gt;Formato: &#39;NNNNNNNN&#39;&lt;br&gt;Observação:&lt;br&gt;Apenas quando a declaração vinculada for uma Duimp.
+     *
      * @return itemNcmAssociada
      **/
     @JsonProperty("itemNcmAssociada")
@@ -546,6 +555,25 @@ public class SefazDeclaracaoVinculada {
         return this;
     }
 
+    /**
+     * Get atributosEspecificosDI
+     *
+     * @return atributosEspecificosDI
+     **/
+    @JsonProperty("atributosEspecificosDI")
+    public SefazAtributosEspecificosDICover getAtributosEspecificosDI() {
+        return atributosEspecificosDI;
+    }
+
+    public void setAtributosEspecificosDI(SefazAtributosEspecificosDICover atributosEspecificosDI) {
+        this.atributosEspecificosDI = atributosEspecificosDI;
+    }
+
+    public SefazDeclaracaoVinculada atributosEspecificosDI(SefazAtributosEspecificosDICover atributosEspecificosDI) {
+        this.atributosEspecificosDI = atributosEspecificosDI;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -567,6 +595,7 @@ public class SefazDeclaracaoVinculada {
                 "    itemCodigoFundamento: " + toIndentedString(itemCodigoFundamento) + "\n" +
                 "    itemNcmAssociada: " + toIndentedString(itemNcmAssociada) + "\n" +
                 "    mnemonicoSistemaControle: " + toIndentedString(mnemonicoSistemaControle) + "\n" +
+                "    atributosEspecificosDI: " + toIndentedString(atributosEspecificosDI) + "\n" +
                 "}";
         return sb;
     }
@@ -580,5 +609,5 @@ public class SefazDeclaracaoVinculada {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

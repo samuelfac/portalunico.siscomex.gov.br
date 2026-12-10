@@ -214,6 +214,7 @@ public class CargaRodoviariaDetalhadaInterveniente {
 
     /**
      * Descrição do tipo de interveniente
+     *
      * @return tipo
      **/
     @JsonProperty("tipo")
@@ -251,6 +252,7 @@ public class CargaRodoviariaDetalhadaInterveniente {
 
     /**
      * Get tipoTransporte
+     *
      * @return tipoTransporte
      **/
     @JsonProperty("tipoTransporte")

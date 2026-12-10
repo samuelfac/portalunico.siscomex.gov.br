@@ -120,13 +120,12 @@ public class Situacao {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("class Situacao {\n");
 
-        sb.append("    codigo: ").append(toIndentedString(codigo)).append("\n");
-        sb.append("    descricao: ").append(toIndentedString(descricao)).append("\n");
-        sb.append("}");
-        return sb.toString();
+        String sb = "class Situacao {\n" +
+                "    codigo: " + toIndentedString(codigo) + "\n" +
+                "    descricao: " + toIndentedString(descricao) + "\n" +
+                "}";
+        return sb;
     }
 
     /**

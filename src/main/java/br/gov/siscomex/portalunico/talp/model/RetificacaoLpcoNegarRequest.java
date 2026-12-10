@@ -121,5 +121,5 @@ public class RetificacaoLpcoNegarRequest {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

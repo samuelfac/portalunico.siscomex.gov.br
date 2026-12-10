@@ -216,6 +216,7 @@ public class DocumentoSaidaAutorizacaoEntrega {
 
     /**
      * Get tipoAutorizacao
+     *
      * @return tipoAutorizacao
      **/
     @JsonProperty("tipoAutorizacao")
@@ -234,6 +235,7 @@ public class DocumentoSaidaAutorizacaoEntrega {
 
     /**
      * Get tipoDocumento
+     *
      * @return tipoDocumento
      **/
     @JsonProperty("tipoDocumento")
@@ -252,6 +254,7 @@ public class DocumentoSaidaAutorizacaoEntrega {
 
     /**
      * Get ulResponsavel
+     *
      * @return ulResponsavel
      **/
     @JsonProperty("ulResponsavel")

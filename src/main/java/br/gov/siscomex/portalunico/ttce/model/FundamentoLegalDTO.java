@@ -26,9 +26,9 @@ import javax.xml.bind.annotation.XmlType;
 public class FundamentoLegalDTO {
 
     @XmlElement(name = "codigo", required = true)
-    @ApiModelProperty(example = "0003", required = true, value = "Código identificador do Fundamento Legal, com 4 dígitos.")
+    @ApiModelProperty(example = "0003", required = true, value = "Código identificador do Fundamento Legal de nomenclatura alternativa, com 4 dígitos. Quando este atributo estiver preenchido, o atributo capitulo não será retornado.")
     /**
-     * Código identificador do Fundamento Legal, com 4 dígitos.
+     * Código identificador do Fundamento Legal de nomenclatura alternativa, com 4 dígitos. Quando este atributo estiver preenchido, o atributo capitulo não será retornado.
      **/
     private String codigo = null;
 
@@ -90,7 +90,7 @@ public class FundamentoLegalDTO {
     private TipoEnum tipo = null;
 
     /**
-     * Código identificador do Fundamento Legal, com 4 dígitos.
+     * Código identificador do Fundamento Legal de nomenclatura alternativa, com 4 dígitos. Quando este atributo estiver preenchido, o atributo capitulo não será retornado.
      *
      * @return codigo
      **/
@@ -173,5 +173,5 @@ public class FundamentoLegalDTO {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

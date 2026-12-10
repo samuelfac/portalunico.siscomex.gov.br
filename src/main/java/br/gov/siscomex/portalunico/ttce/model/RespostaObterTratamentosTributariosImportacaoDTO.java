@@ -26,23 +26,23 @@ import java.util.List;
 public class RespostaObterTratamentosTributariosImportacaoDTO {
 
     @XmlElement(name = "ncm", required = true)
-    @ApiModelProperty(example = "30031012", required = true, value = "Código NCM informado na chamada do serviço.")
+    @ApiModelProperty(example = "30031012", required = true, value = "Código da NCM.")
     /**
-     * Código NCM informado na chamada do serviço.
+     * Código da NCM.
      **/
     private String ncm = null;
 
     @XmlElement(name = "codigoPais", required = true)
-    @ApiModelProperty(example = "23", required = true, value = "Código do país informado na chamada do serviço.")
+    @ApiModelProperty(example = "23", required = true, value = "Código do país.")
     /**
-     * Código do país informado na chamada do serviço.
+     * Código do país.
      **/
     private Long codigoPais = null;
 
     @XmlElement(name = "dataFatoGerador", required = true)
-    @ApiModelProperty(example = "2020-12-20", required = true, value = "Data do fato gerador informada na chamada do serviço.")
+    @ApiModelProperty(example = "2020-12-20", required = true, value = "Data do fato gerador, no formato YYYY-MM-DD.")
     /**
-     * Data do fato gerador informada na chamada do serviço.
+     * Data do fato gerador, no formato YYYY-MM-DD.
      **/
     private String dataFatoGerador = null;
 
@@ -70,7 +70,7 @@ public class RespostaObterTratamentosTributariosImportacaoDTO {
     private List<FundamentoLegalOpcionalDisponivelDTO> fundamentosOpcionaisDisponiveis = null;
 
     /**
-     * Código NCM informado na chamada do serviço.
+     * Código da NCM.
      *
      * @return ncm
      **/
@@ -90,7 +90,7 @@ public class RespostaObterTratamentosTributariosImportacaoDTO {
     }
 
     /**
-     * Código do país informado na chamada do serviço.
+     * Código do país.
      *
      * @return codigoPais
      **/
@@ -110,7 +110,7 @@ public class RespostaObterTratamentosTributariosImportacaoDTO {
     }
 
     /**
-     * Data do fato gerador informada na chamada do serviço.
+     * Data do fato gerador, no formato YYYY-MM-DD.
      *
      * @return dataFatoGerador
      **/
@@ -218,8 +218,8 @@ public class RespostaObterTratamentosTributariosImportacaoDTO {
      */
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
-      return "null";
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

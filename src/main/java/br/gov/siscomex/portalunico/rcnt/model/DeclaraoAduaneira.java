@@ -94,5 +94,5 @@ public class DeclaraoAduaneira {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

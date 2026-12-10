@@ -31,7 +31,7 @@ public class Produto {
     private Long codigo = null;
 
     @XmlElement(name = "versao", required = true)
-    @ApiModelProperty(required = true, value = "Versão do produto")
+    @ApiModelProperty(example = "1", required = true, value = "Versão do produto")
     /**
      * Versão do produto
      **/
@@ -125,5 +125,5 @@ public class Produto {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

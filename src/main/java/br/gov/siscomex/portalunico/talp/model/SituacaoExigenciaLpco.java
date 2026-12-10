@@ -30,17 +30,17 @@ public class SituacaoExigenciaLpco {
     @XmlEnum(String.class)
     public enum IdEnum {
 
-        @XmlEnumValue("0")
-        @JsonProperty("0")
-        _0("0"),
+        @XmlEnumValue("PENDENTE")
+        @JsonProperty("PENDENTE")
+        PENDENTE("PENDENTE"),
 
-        @XmlEnumValue("1")
-        @JsonProperty("1")
-        _1("1"),
+        @XmlEnumValue("CUMPRIDA")
+        @JsonProperty("CUMPRIDA")
+        CUMPRIDA("CUMPRIDA"),
 
-        @XmlEnumValue("2")
-        @JsonProperty("2")
-        _2("2");
+        @XmlEnumValue("CANCELADA")
+        @JsonProperty("CANCELADA")
+        CANCELADA("CANCELADA");
 
 
         private final String value;
@@ -69,7 +69,7 @@ public class SituacaoExigenciaLpco {
     }
 
     @XmlElement(name = "id", required = true)
-    @ApiModelProperty(example = "0", required = true, value = "Código da situação")
+    @ApiModelProperty(example = "CUMPRIDA", required = true, value = "Código da situação")
     /**
      * Código da situação
      **/
@@ -103,10 +103,10 @@ public class SituacaoExigenciaLpco {
             return value;
         }
 
-    @Override
-    public String toString() {
-        return String.valueOf(value);
-    }
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
 
         public static DescricaoEnum fromValue(String v) {
             for (DescricaoEnum b : DescricaoEnum.values()) {
@@ -190,5 +190,5 @@ public class SituacaoExigenciaLpco {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

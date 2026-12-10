@@ -390,6 +390,7 @@ public class DadosPosioContiner {
 
     /**
      * Código Siscomex do recinto onde ocorreu o evento a ser transmitido.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -429,6 +430,7 @@ public class DadosPosioContiner {
 
     /**
      * Placa (Cavalo-trator/truck/locomotiva). Informar em caso de descarregamento.&lt;br/&gt;Tamanho: 50
+     *
      * @return placa
      **/
     @JsonProperty("placa")
@@ -447,6 +449,7 @@ public class DadosPosioContiner {
 
     /**
      * Placa semirreboque/vagão. Informar em caso de descarregamento. &lt;br/&gt;Tamanho: 50
+     *
      * @return placaSemirreboque
      **/
     @JsonProperty("placaSemirreboque")
@@ -465,6 +468,7 @@ public class DadosPosioContiner {
 
     /**
      * Vazio.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return vazio
      **/
     @JsonProperty("vazio")
@@ -484,6 +488,7 @@ public class DadosPosioContiner {
 
     /**
      * Lista de chaves das NFE que amparam o transporte.
+     *
      * @return listaNfe
      **/
     @JsonProperty("listaNfe")
@@ -555,6 +560,7 @@ public class DadosPosioContiner {
 
     /**
      * Get localizacao
+     *
      * @return localizacao
      **/
     @JsonProperty("localizacao")
@@ -573,6 +579,7 @@ public class DadosPosioContiner {
 
     /**
      * Posição que o contêiner tinha no navio no caso de descarregamento ou a posição prevista do contêiner no navio para fins de carregamento. &lt;br/&gt;Tamanho: 20
+     *
      * @return posicaoNavio
      **/
     @JsonProperty("posicaoNavio")
@@ -591,6 +598,7 @@ public class DadosPosioContiner {
 
     /**
      * Informar se o contêiner está em conferência física. &lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return conferenciaFisica
      **/
     @JsonProperty("conferenciaFisica")
@@ -609,6 +617,7 @@ public class DadosPosioContiner {
 
     /**
      * Indicar qual o interveniente que solicitou a conferência física. Conforme tabelas de domínio Órgão ou Solicitante disponíveis no &lt;a href&#x3D;https://portalunico.siscomex.gov.br/tabx/#/tabelas rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Portal Único Siscomex.&lt;/a&gt;
+     *
      * @return solicitanteFisica
      **/
     @JsonProperty("solicitanteFisica")
@@ -627,6 +636,7 @@ public class DadosPosioContiner {
 
     /**
      * Avaria.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return avaria
      **/
     @JsonProperty("avaria")
@@ -645,6 +655,7 @@ public class DadosPosioContiner {
 
     /**
      * Identificação da área de posicionamento do contêiner. Usar o protocolo do evento de georreferenciamento.&lt;br/&gt;Tamanho: 36
+     *
      * @return areaConteiner
      **/
     @JsonProperty("areaConteiner")
@@ -664,6 +675,7 @@ public class DadosPosioContiner {
 
     /**
      * Lista de identificação das câmeras. Usar o protocolo do evento de georreferenciamento para indicar, nesta lista, todas as câmeras que cobrem a área onde a unidade foi posicionada.
+     *
      * @return listaCameras
      **/
     @JsonProperty("listaCameras")
@@ -722,9 +734,9 @@ public class DadosPosioContiner {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

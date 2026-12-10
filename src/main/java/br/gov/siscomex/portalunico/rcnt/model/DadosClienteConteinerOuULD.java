@@ -19,9 +19,9 @@ import javax.xml.bind.annotation.XmlType;
 public class DadosClienteConteinerOuULD {
 
     @XmlElement(name = "cnpjCliente")
-    @ApiModelProperty(example = "44444444444444", value = "CNPJ do cliente do armazenamento.<br/>Cliente que contratou o serviço de armazenagem do recinto para o qual será emitida a fatura.<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'")
+    @ApiModelProperty(example = "A1B2C3D456EF90", value = "CNPJ do cliente do armazenamento.<br/>Cliente que contratou o serviço de armazenagem do recinto para o qual será emitida a fatura.<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'")
     /**
-     * CNPJ do cliente do armazenamento.<br/>Cliente que contratou o serviço de armazenagem do recinto para o qual será emitida a fatura.<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'
+     * CNPJ do cliente do armazenamento.<br/>Cliente que contratou o serviço de armazenagem do recinto para o qual será emitida a fatura.<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'
      **/
     private String cnpjCliente = null;
 
@@ -47,7 +47,7 @@ public class DadosClienteConteinerOuULD {
     private String nomeCliente = null;
 
     /**
-     * CNPJ do cliente do armazenamento.&lt;br/&gt;Cliente que contratou o serviço de armazenagem do recinto para o qual será emitida a fatura.&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;NNNNNNNNNNNNNN&#39;
+     * CNPJ do cliente do armazenamento.&lt;br/&gt;Cliente que contratou o serviço de armazenagem do recinto para o qual será emitida a fatura.&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;AAAAAAAAAAAANN&#39;
      *
      * @return cnpjCliente
      **/
@@ -144,6 +144,6 @@ public class DadosClienteConteinerOuULD {
         if (o == null) {
             return "null";
         }
-    return o.toString().replace("\n", "\n    ");
-  }
+        return o.toString().replace("\n", "\n    ");
+    }
 }

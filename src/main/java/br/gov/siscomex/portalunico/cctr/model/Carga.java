@@ -15,7 +15,7 @@ import java.math.BigDecimal;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Carga", propOrder =
-        {"consignatario", "remetente", "destinatario", "codigoAduanaDestino", "nomeAduanaDestino", "paisOrigemMercadorias", "valorFOTMercadorias", "moedaValorFOT", "valorSeguro", "moedaValorSeguro", "codigoTiposVolumes", "nomeTiposVolumes", "qtdeVolumes", "pesoBruto", "descricaoMercadorias", "documentosAnexos", "nfes"
+        {"consignatario", "remetente", "destinatario", "codigoAduanaDestino", "nomeAduanaDestino", "paisOrigemMercadorias", "valorFOTMercadorias", "moedaValorFOT", "valorSeguro", "moedaValorSeguro", "codigoTiposVolumes", "qtdeVolumes", "pesoBruto", "descricaoMercadorias", "documentosAnexos", "nfes"
         })
 
 @XmlRootElement(name = "Carga")
@@ -91,19 +91,12 @@ public class Carga {
      **/
     private String moedaValorSeguro = null;
 
-    @XmlElement(name = "codigoTiposVolumes")
-    @ApiModelProperty(example = "1", value = "Código do tipo de volume<br>Tamanho: 2<br>Formato: NN")
+    @XmlElement(name = "codigoTiposVolumes", required = true)
+    @ApiModelProperty(example = "C1", required = true, value = "Código do tipo de volume<br>Tamanho: 2<br>Formato: AA")
     /**
-     * Código do tipo de volume<br>Tamanho: 2<br>Formato: NN
+     * Código do tipo de volume<br>Tamanho: 2<br>Formato: AA
      **/
-    private Integer codigoTiposVolumes = null;
-
-    @XmlElement(name = "nomeTiposVolumes", required = true)
-    @ApiModelProperty(example = "caixas", required = true, value = "Nome do tipo de volume<br>Tamanho: 15")
-    /**
-     * Nome do tipo de volume<br>Tamanho: 15
-     **/
-    private String nomeTiposVolumes = null;
+    private String codigoTiposVolumes = null;
 
     @XmlElement(name = "qtdeVolumes")
     @ApiModelProperty(example = "123456", value = "Quantidade do volume<br>Tamanho: 6<br>Formato: NNNNNN")
@@ -121,9 +114,9 @@ public class Carga {
     private BigDecimal pesoBruto = null;
 
     @XmlElement(name = "descricaoMercadorias", required = true)
-    @ApiModelProperty(example = "mercadoria", required = true, value = "Descrição das mercadoria<br>Tamanho: 520<br>Marcas e números dos volumes, descrição das mercadorias.")
+    @ApiModelProperty(example = "mercadoria", required = true, value = "Descrição das mercadoria<br>Tamanho: 1000<br>Marcas e números dos volumes, descrição das mercadorias.")
     /**
-     * Descrição das mercadoria<br>Tamanho: 520<br>Marcas e números dos volumes, descrição das mercadorias.
+     * Descrição das mercadoria<br>Tamanho: 1000<br>Marcas e números dos volumes, descrição das mercadorias.
      **/
     private String descricaoMercadorias = null;
 
@@ -300,6 +293,7 @@ public class Carga {
 
     /**
      * Valor do seguro&lt;br&gt;Tamanho: 14.2&lt;br&gt;Formato: NNNNNNNNNNNNNN.NN
+     *
      * @return valorSeguro
      **/
     @JsonProperty("valorSeguro")
@@ -318,6 +312,7 @@ public class Carga {
 
     /**
      * Código da moeda do seguro&lt;br&gt;Tamanho: 3&lt;br&gt;Formato: NNN
+     *
      * @return moedaValorSeguro
      **/
     @JsonProperty("moedaValorSeguro")
@@ -335,45 +330,28 @@ public class Carga {
     }
 
     /**
-     * Código do tipo de volume&lt;br&gt;Tamanho: 2&lt;br&gt;Formato: NN
+     * Código do tipo de volume&lt;br&gt;Tamanho: 2&lt;br&gt;Formato: AA
      *
      * @return codigoTiposVolumes
      **/
     @JsonProperty("codigoTiposVolumes")
-    public Integer getCodigoTiposVolumes() {
+    @NotNull
+    public String getCodigoTiposVolumes() {
         return codigoTiposVolumes;
     }
 
-    public void setCodigoTiposVolumes(Integer codigoTiposVolumes) {
+    public void setCodigoTiposVolumes(String codigoTiposVolumes) {
         this.codigoTiposVolumes = codigoTiposVolumes;
     }
 
-    public Carga codigoTiposVolumes(Integer codigoTiposVolumes) {
+    public Carga codigoTiposVolumes(String codigoTiposVolumes) {
         this.codigoTiposVolumes = codigoTiposVolumes;
-        return this;
-    }
-
-    /**
-     * Nome do tipo de volume&lt;br&gt;Tamanho: 15
-     * @return nomeTiposVolumes
-     **/
-    @JsonProperty("nomeTiposVolumes")
-    @NotNull
-    public String getNomeTiposVolumes() {
-        return nomeTiposVolumes;
-    }
-
-    public void setNomeTiposVolumes(String nomeTiposVolumes) {
-        this.nomeTiposVolumes = nomeTiposVolumes;
-    }
-
-    public Carga nomeTiposVolumes(String nomeTiposVolumes) {
-        this.nomeTiposVolumes = nomeTiposVolumes;
         return this;
     }
 
     /**
      * Quantidade do volume&lt;br&gt;Tamanho: 6&lt;br&gt;Formato: NNNNNN
+     *
      * @return qtdeVolumes
      **/
     @JsonProperty("qtdeVolumes")
@@ -392,6 +370,7 @@ public class Carga {
 
     /**
      * Peso Bruto (kg) da mercadoria&lt;br&gt;Tamanho: 12.3&lt;br&gt;Formato: NNNNNNNNNNNN.NNN
+     *
      * @return pesoBruto
      **/
     @JsonProperty("pesoBruto")
@@ -410,7 +389,7 @@ public class Carga {
     }
 
     /**
-     * Descrição das mercadoria&lt;br&gt;Tamanho: 520&lt;br&gt;Marcas e números dos volumes, descrição das mercadorias.
+     * Descrição das mercadoria&lt;br&gt;Tamanho: 1000&lt;br&gt;Marcas e números dos volumes, descrição das mercadorias.
      *
      * @return descricaoMercadorias
      **/
@@ -431,6 +410,7 @@ public class Carga {
 
     /**
      * Documentos anexos&lt;br&gt;Tamanho: 400
+     *
      * @return documentosAnexos
      **/
     @JsonProperty("documentosAnexos")
@@ -484,7 +464,6 @@ public class Carga {
                 "    valorSeguro: " + toIndentedString(valorSeguro) + "\n" +
                 "    moedaValorSeguro: " + toIndentedString(moedaValorSeguro) + "\n" +
                 "    codigoTiposVolumes: " + toIndentedString(codigoTiposVolumes) + "\n" +
-                "    nomeTiposVolumes: " + toIndentedString(nomeTiposVolumes) + "\n" +
                 "    qtdeVolumes: " + toIndentedString(qtdeVolumes) + "\n" +
                 "    pesoBruto: " + toIndentedString(pesoBruto) + "\n" +
                 "    descricaoMercadorias: " + toIndentedString(descricaoMercadorias) + "\n" +

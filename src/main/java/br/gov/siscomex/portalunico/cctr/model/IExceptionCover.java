@@ -219,6 +219,7 @@ public class IExceptionCover {
 
     /**
      * Get field
+     *
      * @return field
      **/
     @JsonProperty("field")
@@ -237,6 +238,7 @@ public class IExceptionCover {
 
     /**
      * Get message
+     *
      * @return message
      **/
     @JsonProperty("message")
@@ -255,6 +257,7 @@ public class IExceptionCover {
 
     /**
      * Get code
+     *
      * @return code
      **/
     @JsonProperty("code")

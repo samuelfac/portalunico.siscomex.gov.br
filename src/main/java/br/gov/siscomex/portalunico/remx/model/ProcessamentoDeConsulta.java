@@ -15,48 +15,11 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ProcessamentoDeConsulta", propOrder =
-        {"cnpj", "dataHoraProcessamento", "dataHorarioEnvio", "erros", "manifestos", "numeroProtocolo", "situacao"
+        {"numeroProtocolo", "cnpj", "dataHorarioEnvio", "dataHoraProcessamento", "situacao", "manifestos", "erros"
         })
 
 @XmlRootElement(name = "ProcessamentoDeConsulta")
 public class ProcessamentoDeConsulta {
-
-    @XmlElement(name = "cnpj", required = true)
-    @ApiModelProperty(required = true, value = "CNPJ da empresa responsável composto por 14 caracteres numéricos. Não deve conter caracteres como '.', '-' e '/'.")
-    /**
-     * CNPJ da empresa responsável composto por 14 caracteres numéricos. Não deve conter caracteres como '.', '-' e '/'.
-     **/
-    private String cnpj = null;
-
-    @XmlElement(name = "dataHoraProcessamento")
-    @ApiModelProperty(value = "Data e horário do processamento da consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
-    /**
-     * Data e horário do processamento da consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
-     **/
-    private OffsetDateTime dataHoraProcessamento = null;
-
-    @XmlElement(name = "dataHorarioEnvio", required = true)
-    @ApiModelProperty(required = true, value = "Data e horário do envio do Json de consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
-    /**
-     * Data e horário do envio do Json de consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
-     **/
-    private OffsetDateTime dataHorarioEnvio = null;
-
-    @XmlElement(name = "erros")
-    @ApiModelProperty(value = "Lista de erros.")
-    @Valid
-    /**
-     * Lista de erros.
-     **/
-    private List<ErroNoProcessamento> erros = null;
-
-    @XmlElement(name = "manifestos")
-    @ApiModelProperty(value = "Lista de manifestos.")
-    @Valid
-    /**
-     * Lista de manifestos.
-     **/
-    private List<DetalheDoProcessamentoDoManifesto> manifestos = null;
 
     @XmlElement(name = "numeroProtocolo", required = true)
     @ApiModelProperty(required = true, value = "Número do protocolo composto por 36 caracteres alfanuméricos. Este campo é criado pelo sistema e deve ser usado para consulta do resultado.")
@@ -65,6 +28,27 @@ public class ProcessamentoDeConsulta {
      **/
     private String numeroProtocolo = null;
 
+    @XmlElement(name = "cnpj", required = true)
+    @ApiModelProperty(required = true, value = "CNPJ da empresa responsável composto por 14 caracteres alfanuméricos. Não deve conter caracteres como '.', '-' e '/'.")
+    /**
+     * CNPJ da empresa responsável composto por 14 caracteres alfanuméricos. Não deve conter caracteres como '.', '-' e '/'.
+     **/
+    private String cnpj = null;
+
+    @XmlElement(name = "dataHorarioEnvio", required = true)
+    @ApiModelProperty(required = true, value = "Data e horário do envio do Json de consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
+    /**
+     * Data e horário do envio do Json de consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
+     **/
+    private OffsetDateTime dataHorarioEnvio = null;
+
+    @XmlElement(name = "dataHoraProcessamento")
+    @ApiModelProperty(value = "Data e horário do processamento da consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
+    /**
+     * Data e horário do processamento da consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
+     **/
+    private OffsetDateTime dataHoraProcessamento = null;
+
     @XmlElement(name = "situacao", required = true)
     @ApiModelProperty(required = true, value = "Situacao do processamento. Valores pré-definidos:<br/>0 - Aguardando processamento;<br/>1 - Processamento concluído.")
     /**
@@ -72,8 +56,44 @@ public class ProcessamentoDeConsulta {
      **/
     private Integer situacao = null;
 
+    @XmlElement(name = "manifestos")
+    @ApiModelProperty(value = "Lista de manifestos.")
+    @Valid
     /**
-     * CNPJ da empresa responsável composto por 14 caracteres numéricos. Não deve conter caracteres como &#39;.&#39;, &#39;-&#39; e &#39;/&#39;.
+     * Lista de manifestos.
+     **/
+    private List<ResultadoConsultaManifestoDTO> manifestos = null;
+
+    @XmlElement(name = "erros")
+    @ApiModelProperty(value = "Lista de erros.")
+    @Valid
+    /**
+     * Lista de erros.
+     **/
+    private List<ResultadoErroDTO> erros = null;
+
+    /**
+     * Número do protocolo composto por 36 caracteres alfanuméricos. Este campo é criado pelo sistema e deve ser usado para consulta do resultado.
+     *
+     * @return numeroProtocolo
+     **/
+    @JsonProperty("numeroProtocolo")
+    @NotNull
+    public String getNumeroProtocolo() {
+        return numeroProtocolo;
+    }
+
+    public void setNumeroProtocolo(String numeroProtocolo) {
+        this.numeroProtocolo = numeroProtocolo;
+    }
+
+    public ProcessamentoDeConsulta numeroProtocolo(String numeroProtocolo) {
+        this.numeroProtocolo = numeroProtocolo;
+        return this;
+    }
+
+    /**
+     * CNPJ da empresa responsável composto por 14 caracteres alfanuméricos. Não deve conter caracteres como &#39;.&#39;, &#39;-&#39; e &#39;/&#39;.
      *
      * @return cnpj
      **/
@@ -89,25 +109,6 @@ public class ProcessamentoDeConsulta {
 
     public ProcessamentoDeConsulta cnpj(String cnpj) {
         this.cnpj = cnpj;
-        return this;
-    }
-
-    /**
-     * Data e horário do processamento da consulta.&lt;br/&gt;Formato: yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSS
-     *
-     * @return dataHoraProcessamento
-     **/
-    @JsonProperty("dataHoraProcessamento")
-    public OffsetDateTime getDataHoraProcessamento() {
-        return dataHoraProcessamento;
-    }
-
-    public void setDataHoraProcessamento(OffsetDateTime dataHoraProcessamento) {
-        this.dataHoraProcessamento = dataHoraProcessamento;
-    }
-
-    public ProcessamentoDeConsulta dataHoraProcessamento(OffsetDateTime dataHoraProcessamento) {
-        this.dataHoraProcessamento = dataHoraProcessamento;
         return this;
     }
 
@@ -132,70 +133,21 @@ public class ProcessamentoDeConsulta {
     }
 
     /**
-     * Lista de erros.
+     * Data e horário do processamento da consulta.&lt;br/&gt;Formato: yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSS
      *
-     * @return erros
+     * @return dataHoraProcessamento
      **/
-    @JsonProperty("erros")
-    public List<ErroNoProcessamento> getErros() {
-        return erros;
+    @JsonProperty("dataHoraProcessamento")
+    public OffsetDateTime getDataHoraProcessamento() {
+        return dataHoraProcessamento;
     }
 
-    public void setErros(List<ErroNoProcessamento> erros) {
-        this.erros = erros;
+    public void setDataHoraProcessamento(OffsetDateTime dataHoraProcessamento) {
+        this.dataHoraProcessamento = dataHoraProcessamento;
     }
 
-    public ProcessamentoDeConsulta erros(List<ErroNoProcessamento> erros) {
-        this.erros = erros;
-        return this;
-    }
-
-    public ProcessamentoDeConsulta addErrosItem(ErroNoProcessamento errosItem) {
-        this.erros.add(errosItem);
-        return this;
-    }
-
-    /**
-     * Lista de manifestos.
-     *
-     * @return manifestos
-     **/
-    @JsonProperty("manifestos")
-    public List<DetalheDoProcessamentoDoManifesto> getManifestos() {
-        return manifestos;
-    }
-
-    public void setManifestos(List<DetalheDoProcessamentoDoManifesto> manifestos) {
-        this.manifestos = manifestos;
-    }
-
-    public ProcessamentoDeConsulta manifestos(List<DetalheDoProcessamentoDoManifesto> manifestos) {
-        this.manifestos = manifestos;
-        return this;
-    }
-
-    public ProcessamentoDeConsulta addManifestosItem(DetalheDoProcessamentoDoManifesto manifestosItem) {
-        this.manifestos.add(manifestosItem);
-        return this;
-    }
-
-    /**
-     * Número do protocolo composto por 36 caracteres alfanuméricos. Este campo é criado pelo sistema e deve ser usado para consulta do resultado.
-     *
-     * @return numeroProtocolo
-     **/
-    @JsonProperty("numeroProtocolo")
-    @NotNull
-    public String getNumeroProtocolo() {
-        return numeroProtocolo;
-    }
-
-    public void setNumeroProtocolo(String numeroProtocolo) {
-        this.numeroProtocolo = numeroProtocolo;
-    }
-
-    public ProcessamentoDeConsulta numeroProtocolo(String numeroProtocolo) {
-        this.numeroProtocolo = numeroProtocolo;
+    public ProcessamentoDeConsulta dataHoraProcessamento(OffsetDateTime dataHoraProcessamento) {
+        this.dataHoraProcessamento = dataHoraProcessamento;
         return this;
     }
 
@@ -219,18 +171,66 @@ public class ProcessamentoDeConsulta {
         return this;
     }
 
+    /**
+     * Lista de manifestos.
+     *
+     * @return manifestos
+     **/
+    @JsonProperty("manifestos")
+    public List<ResultadoConsultaManifestoDTO> getManifestos() {
+        return manifestos;
+    }
+
+    public void setManifestos(List<ResultadoConsultaManifestoDTO> manifestos) {
+        this.manifestos = manifestos;
+    }
+
+    public ProcessamentoDeConsulta manifestos(List<ResultadoConsultaManifestoDTO> manifestos) {
+        this.manifestos = manifestos;
+        return this;
+    }
+
+    public ProcessamentoDeConsulta addManifestosItem(ResultadoConsultaManifestoDTO manifestosItem) {
+        this.manifestos.add(manifestosItem);
+        return this;
+    }
+
+    /**
+     * Lista de erros.
+     *
+     * @return erros
+     **/
+    @JsonProperty("erros")
+    public List<ResultadoErroDTO> getErros() {
+        return erros;
+    }
+
+    public void setErros(List<ResultadoErroDTO> erros) {
+        this.erros = erros;
+    }
+
+    public ProcessamentoDeConsulta erros(List<ResultadoErroDTO> erros) {
+        this.erros = erros;
+        return this;
+    }
+
+    public ProcessamentoDeConsulta addErrosItem(ResultadoErroDTO errosItem) {
+        this.erros.add(errosItem);
+        return this;
+    }
+
 
     @Override
     public String toString() {
 
         String sb = "class ProcessamentoDeConsulta {\n" +
-                "    cnpj: " + toIndentedString(cnpj) + "\n" +
-                "    dataHoraProcessamento: " + toIndentedString(dataHoraProcessamento) + "\n" +
-                "    dataHorarioEnvio: " + toIndentedString(dataHorarioEnvio) + "\n" +
-                "    erros: " + toIndentedString(erros) + "\n" +
-                "    manifestos: " + toIndentedString(manifestos) + "\n" +
                 "    numeroProtocolo: " + toIndentedString(numeroProtocolo) + "\n" +
+                "    cnpj: " + toIndentedString(cnpj) + "\n" +
+                "    dataHorarioEnvio: " + toIndentedString(dataHorarioEnvio) + "\n" +
+                "    dataHoraProcessamento: " + toIndentedString(dataHoraProcessamento) + "\n" +
                 "    situacao: " + toIndentedString(situacao) + "\n" +
+                "    manifestos: " + toIndentedString(manifestos) + "\n" +
+                "    erros: " + toIndentedString(erros) + "\n" +
                 "}";
         return sb;
     }
@@ -241,8 +241,8 @@ public class ProcessamentoDeConsulta {
      */
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
-      return "null";
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
+import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -15,7 +16,7 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DeclaracaoVinculadaCover", propOrder =
-        {"tipo", "numero", "numeroItem", "chaveAcesso"
+        {"tipo", "numero", "numeroItem", "chaveAcesso", "atributosEspecificosDI"
         })
 
 @XmlRootElement(name = "DeclaracaoVinculadaCover")
@@ -87,9 +88,9 @@ public class DeclaracaoVinculadaCover {
     private String numero = null;
 
     @XmlElement(name = "numeroItem", required = true)
-    @ApiModelProperty(example = "10001", required = true, value = "Número do item/adição da declaração.<br>Valor mínimo: 1<br>Valor máximo: 99999")
+    @ApiModelProperty(example = "10001", required = true, value = "Número do item/adição da declaração. Quando tipo de declaração informada for DI esse campo refere-se ao número da adição da DI, nos outros caso refere-se ao item da declaração<br>Valor mínimo: 1<br>Valor máximo: 99999")
     /**
-     * Número do item/adição da declaração.<br>Valor mínimo: 1<br>Valor máximo: 99999
+     * Número do item/adição da declaração. Quando tipo de declaração informada for DI esse campo refere-se ao número da adição da DI, nos outros caso refere-se ao item da declaração<br>Valor mínimo: 1<br>Valor máximo: 99999
      **/
     private Integer numeroItem = null;
 
@@ -99,6 +100,11 @@ public class DeclaracaoVinculadaCover {
      * Chave de acesso da Duimp vinculada. Atributo previsto no json de saída para auxiliar o usuário na utilização da estrutura do json. No entanto, não é preenchido, por se tratar de um dado restrito.<br>Tamanho: 14<br>Formato: 'AALLLSSSSSSSSD'<br>Lei de formação: <br>* AA = Corresponde ao ano (2 caracteres).<br>* LLL = 3 letras aleatórias.<br>* SSSSSSSS = 8 caracteres númericos. Número sequencial da Duimp dentro do ano.<br>* D = (1 caracter númerico. DV para os demais caracteres numéricos (Módulo 11)
      **/
     private String chaveAcesso = null;
+
+    @XmlElement(name = "atributosEspecificosDI")
+    @ApiModelProperty(value = "")
+    @Valid
+    private AtributosDiDeclaracaoVinculadaCover atributosEspecificosDI = null;
 
     /**
      * Tipo de declaração vinculada.&lt;br&gt;Domínio:
@@ -144,7 +150,7 @@ public class DeclaracaoVinculadaCover {
     }
 
     /**
-     * Número do item/adição da declaração.&lt;br&gt;Valor mínimo: 1&lt;br&gt;Valor máximo: 99999
+     * Número do item/adição da declaração. Quando tipo de declaração informada for DI esse campo refere-se ao número da adição da DI, nos outros caso refere-se ao item da declaração&lt;br&gt;Valor mínimo: 1&lt;br&gt;Valor máximo: 99999
      *
      * @return numeroItem
      **/
@@ -182,6 +188,25 @@ public class DeclaracaoVinculadaCover {
         return this;
     }
 
+    /**
+     * Get atributosEspecificosDI
+     *
+     * @return atributosEspecificosDI
+     **/
+    @JsonProperty("atributosEspecificosDI")
+    public AtributosDiDeclaracaoVinculadaCover getAtributosEspecificosDI() {
+        return atributosEspecificosDI;
+    }
+
+    public void setAtributosEspecificosDI(AtributosDiDeclaracaoVinculadaCover atributosEspecificosDI) {
+        this.atributosEspecificosDI = atributosEspecificosDI;
+    }
+
+    public DeclaracaoVinculadaCover atributosEspecificosDI(AtributosDiDeclaracaoVinculadaCover atributosEspecificosDI) {
+        this.atributosEspecificosDI = atributosEspecificosDI;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -191,6 +216,7 @@ public class DeclaracaoVinculadaCover {
                 "    numero: " + toIndentedString(numero) + "\n" +
                 "    numeroItem: " + toIndentedString(numeroItem) + "\n" +
                 "    chaveAcesso: " + toIndentedString(chaveAcesso) + "\n" +
+                "    atributosEspecificosDI: " + toIndentedString(atributosEspecificosDI) + "\n" +
                 "}";
         return sb;
     }

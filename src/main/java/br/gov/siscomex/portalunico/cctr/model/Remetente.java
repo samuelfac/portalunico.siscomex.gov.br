@@ -23,7 +23,7 @@ import javax.xml.bind.annotation.XmlType;
 public class Remetente {
 
     @XmlElement(name = "numeroCpf")
-    @ApiModelProperty(example = "12345678901", value = "CPF do remetente<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Informado e obrigatório para remetente brasileiro, e o CNPJ não foi informado.")
+    @ApiModelProperty(example = "99999999999", value = "CPF do remetente<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Informado e obrigatório para remetente brasileiro, e o CNPJ não foi informado.")
     /**
      * CPF do remetente<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Informado e obrigatório para remetente brasileiro, e o CNPJ não foi informado.
      **/

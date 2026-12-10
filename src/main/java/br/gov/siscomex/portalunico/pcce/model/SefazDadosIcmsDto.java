@@ -18,7 +18,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SefazDadosIcmsDto", propOrder =
-        {"autenticidadeGlme", "cpfSolicitante", "dataConfirmacaoCredito", "dataLimiteGeracaoGuiaGnre", "descricaoDespesasAduaneiras", "geradorGuia", "guias", "iniciativaSefaz", "justificativaIndeferimento", "numeroDeclaracao", "numeroGlme", "numeroMandadoJudicial", "pagamentoFracionado", "periodoReferencia", "tipoDeclaracao", "tipoRetorno", "tipoSolicitacao", "ufFavorecida", "valorAfrmm", "valorCIFExonerado", "valorCalculado", "valorCifPagamento", "valorDespesasAduaneiras", "valorTotalCredito", "valorTotalDevido", "valorTotalaRecolher", "versaoDeclaracao"
+        {"autenticidadeGlme", "cpfSolicitante", "dataConfirmacaoCredito", "dataLimiteGeracaoGuiaGnre", "descricaoDespesasAduaneiras", "geradorGuia", "guias", "iniciativaSefaz", "justificativaIndeferimento", "numeroDeclaracao", "numeroGlme", "numeroMandadoJudicial", "periodoReferencia", "tipoDeclaracao", "tipoRetorno", "tipoSolicitacao", "ufFavorecida", "valorAfrmm", "valorCIFExonerado", "valorCalculado", "valorCifPagamento", "valorDespesasAduaneiras", "valorTotalCredito", "valorTotalDevido", "valorTotalaRecolher", "versaoDeclaracao"
         })
 
 @XmlRootElement(name = "SefazDadosIcmsDto")
@@ -151,13 +151,6 @@ public class SefazDadosIcmsDto {
      * Número do Mandado Judicial <br>Tamanho mínimo: 1<br>Tamanho máximo: 30<br/>(*) Obrigatório se tipoSolicitacao = MANDADO_JUDICIAL_DUIMP e tipoRetorno != INDEFERIDO
      **/
     private String numeroMandadoJudicial = null;
-
-    @XmlElement(name = "pagamentoFracionado")
-    @ApiModelProperty(example = "true", value = "Indicador de que o pagamento do ICMS será fracionado<br>Dominio:<br>true - Sim, <br>false - Não")
-    /**
-     * Indicador de que o pagamento do ICMS será fracionado<br>Dominio:<br>true - Sim, <br>false - Não
-     **/
-    private Boolean pagamentoFracionado = null;
 
     @XmlElement(name = "periodoReferencia")
     @ApiModelProperty(example = "2024-04", value = "Período de referência <br/>(*) Obrigatório se tipoRetorno != INDEFERIDO.<br>Formato: 'yyyy-MM'")
@@ -297,7 +290,7 @@ public class SefazDadosIcmsDto {
         @Override
         public String toString() {
             return String.valueOf(value);
-    }
+        }
 
         public static TipoSolicitacaoEnum fromValue(String v) {
             for (TipoSolicitacaoEnum b : TipoSolicitacaoEnum.values()) {
@@ -715,6 +708,7 @@ public class SefazDadosIcmsDto {
 
     /**
      * Número da declaração&lt;br&gt;Formato: &#39;NNAANNNNNNNNNNN&#39;&lt;br&gt;Tamanho: 15
+     *
      * @return numeroDeclaracao
      **/
     @JsonProperty("numeroDeclaracao")
@@ -771,24 +765,6 @@ public class SefazDadosIcmsDto {
     }
 
     /**
-     * Indicador de que o pagamento do ICMS será fracionado&lt;br&gt;Dominio:&lt;br&gt;true - Sim, &lt;br&gt;false - Não
-     * @return pagamentoFracionado
-     **/
-    @JsonProperty("pagamentoFracionado")
-    public Boolean isisPagamentoFracionado() {
-        return pagamentoFracionado;
-    }
-
-    public void setPagamentoFracionado(Boolean pagamentoFracionado) {
-        this.pagamentoFracionado = pagamentoFracionado;
-    }
-
-    public SefazDadosIcmsDto pagamentoFracionado(Boolean pagamentoFracionado) {
-        this.pagamentoFracionado = pagamentoFracionado;
-        return this;
-    }
-
-    /**
      * Período de referência &lt;br/&gt;(*) Obrigatório se tipoRetorno !&#x3D; INDEFERIDO.&lt;br&gt;Formato: &#39;yyyy-MM&#39;
      *
      * @return periodoReferencia
@@ -832,6 +808,7 @@ public class SefazDadosIcmsDto {
 
     /**
      * Tipo de retorno
+     *
      * @return tipoRetorno
      **/
     @JsonProperty("tipoRetorno")
@@ -900,6 +877,7 @@ public class SefazDadosIcmsDto {
 
     /**
      * Equivale ao somatório dos valores do AFRMM e da TUM que foram efetivamente considerados na base de cálculo do ICMS &lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2&lt;br/&gt;(*) Obrigatório para Duimp de modal marítmo e tipoRetorno !&#x3D; INDEFERIDO.
+     *
      * @return valorAfrmm
      **/
     @JsonProperty("valorAfrmm")
@@ -918,6 +896,7 @@ public class SefazDadosIcmsDto {
 
     /**
      * Valor CIF Exonerado (abatido da base de cálculo de ICMS)&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2&lt;br/&gt;(*) Obrigatório se tipoSolicitacao &#x3D; EXONERACAO_PAG_PARCIAL_DUIMP ou EXONERACAO_INTEGRAL_DUIMP e tipoRetorno !&#x3D; INDEFERIDO.
+     *
      * @return valorCIFExonerado
      **/
     @JsonProperty("valorCIFExonerado")
@@ -936,6 +915,7 @@ public class SefazDadosIcmsDto {
 
     /**
      * Valor calculado sem benefícios &lt;br/&gt;(*) Obrigatório se tipoRetorno !&#x3D; INDEFERIDO.&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
      * @return valorCalculado
      **/
     @JsonProperty("valorCalculado")
@@ -954,6 +934,7 @@ public class SefazDadosIcmsDto {
 
     /**
      * Valor considerado para a base de cálculo do ICMS&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2&lt;br/&gt;(*) Obrigatório se tipoSolicitacao &#x3D; PAGAMENTO_PARCIAL_DUIMP ou EXONERACAO_PAG_PARCIAL_DUIMP e tipoRetorno !&#x3D; INDEFERIDO.
+     *
      * @return valorCifPagamento
      **/
     @JsonProperty("valorCifPagamento")
@@ -972,6 +953,7 @@ public class SefazDadosIcmsDto {
 
     /**
      * Valor das demais despesas aduaneiras&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
      * @return valorDespesasAduaneiras
      **/
     @JsonProperty("valorDespesasAduaneiras")
@@ -990,6 +972,7 @@ public class SefazDadosIcmsDto {
 
     /**
      * Valor total do crédito de ICMS&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2&lt;br/&gt; (*) Obrigatório se tipoRetorno &#x3D; SEM_VALOR_A_PAGAR e tipoSolicitacao !&#x3D; EXONERACAO_INTEGRAL_DUIMP
+     *
      * @return valorTotalCredito
      **/
     @JsonProperty("valorTotalCredito")
@@ -1008,6 +991,7 @@ public class SefazDadosIcmsDto {
 
     /**
      * Valor total devido (a pagar ou pago) &lt;br/&gt;(*) Obrigatório se tipoRetorno !&#x3D; INDEFERIDO.&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
      * @return valorTotalDevido
      **/
     @JsonProperty("valorTotalDevido")
@@ -1045,6 +1029,7 @@ public class SefazDadosIcmsDto {
 
     /**
      * Versão da declaração&lt;br&gt;Valor mínimo: 1&lt;br&gt;Valor máximo: 9999
+     *
      * @return versaoDeclaracao
      **/
     @JsonProperty("versaoDeclaracao")
@@ -1079,7 +1064,6 @@ public class SefazDadosIcmsDto {
                 "    numeroDeclaracao: " + toIndentedString(numeroDeclaracao) + "\n" +
                 "    numeroGlme: " + toIndentedString(numeroGlme) + "\n" +
                 "    numeroMandadoJudicial: " + toIndentedString(numeroMandadoJudicial) + "\n" +
-                "    pagamentoFracionado: " + toIndentedString(pagamentoFracionado) + "\n" +
                 "    periodoReferencia: " + toIndentedString(periodoReferencia) + "\n" +
                 "    tipoDeclaracao: " + toIndentedString(tipoDeclaracao) + "\n" +
                 "    tipoRetorno: " + toIndentedString(tipoRetorno) + "\n" +
@@ -1107,5 +1091,5 @@ public class SefazDadosIcmsDto {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

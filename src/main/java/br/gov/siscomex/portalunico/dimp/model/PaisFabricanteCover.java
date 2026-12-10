@@ -53,12 +53,11 @@ public class PaisFabricanteCover {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("class PaisFabricanteCover {\n");
 
-        sb.append("    codigo: ").append(toIndentedString(codigo)).append("\n");
-        sb.append("}");
-        return sb.toString();
+        String sb = "class PaisFabricanteCover {\n" +
+                "    codigo: " + toIndentedString(codigo) + "\n" +
+                "}";
+        return sb;
     }
 
     /**

@@ -344,6 +344,7 @@ public class DadosAgendaOperaoNaviosAeronaves {
 
     /**
      * Código Siscomex do recinto onde ocorreu o evento a ser transmitido.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -363,6 +364,7 @@ public class DadosAgendaOperaoNaviosAeronaves {
 
     /**
      * Get navio
+     *
      * @return navio
      **/
     @JsonProperty("navio")
@@ -381,6 +383,7 @@ public class DadosAgendaOperaoNaviosAeronaves {
 
     /**
      * Código IATA da Aeronave&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o valor para pelo menos um dos seguintes grupos de atributos: (&#39;navio.imo&#39;, &#39;navio.nome&#39; e &#39;escala&#39;) ou (&#39;iataAeronave&#39;, &#39;prefixoAeronave&#39; e &#39;voo&#39;)&lt;br/&gt;Tamanho: 50
+     *
      * @return iataAeronave
      **/
     @JsonProperty("iataAeronave")
@@ -399,6 +402,7 @@ public class DadosAgendaOperaoNaviosAeronaves {
 
     /**
      * Prefixo da aeronave&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o valor para pelo menos um dos seguintes grupos de atributos: (&#39;navio.imo&#39;, &#39;navio.nome&#39; e &#39;escala&#39;) ou (&#39;iataAeronave&#39;, &#39;prefixoAeronave&#39; e &#39;voo&#39;)&lt;br/&gt;Tamanho: 20
+     *
      * @return prefixoAeronave
      **/
     @JsonProperty("prefixoAeronave")
@@ -417,6 +421,7 @@ public class DadosAgendaOperaoNaviosAeronaves {
 
     /**
      * &lt;br/&gt;No aéreo a composição da viagem é: vôo + data da partida prevista + aeroporto da partida.No aquaviário também deve ser informado o campo viagem no formato disponível.&lt;br/&gt;Tamanho: 20
+     *
      * @return viagem
      **/
     @JsonProperty("viagem")
@@ -436,6 +441,7 @@ public class DadosAgendaOperaoNaviosAeronaves {
 
     /**
      * Vôo&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o valor para pelo menos um dos seguintes grupos de atributos: (&#39;navio.imo&#39;, &#39;navio.nome&#39; e &#39;escala&#39;) ou (&#39;iataAeronave&#39;, &#39;prefixoAeronave&#39; e &#39;voo&#39;)&lt;br/&gt;Tamanho: 20
+     *
      * @return voo
      **/
     @JsonProperty("voo")
@@ -454,6 +460,7 @@ public class DadosAgendaOperaoNaviosAeronaves {
 
     /**
      * Escala&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o valor para pelo menos um dos seguintes grupos de atributos: (&#39;navio.imo&#39;, &#39;navio.nome&#39; e &#39;escala&#39;) ou (&#39;iataAeronave&#39;, &#39;prefixoAeronave&#39; e &#39;voo&#39;)&lt;br/&gt;Tamanho: 20
+     *
      * @return escala
      **/
     @JsonProperty("escala")
@@ -491,6 +498,7 @@ public class DadosAgendaOperaoNaviosAeronaves {
 
     /**
      * Get chegada
+     *
      * @return chegada
      **/
     @JsonProperty("chegada")
@@ -558,9 +566,9 @@ public class DadosAgendaOperaoNaviosAeronaves {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

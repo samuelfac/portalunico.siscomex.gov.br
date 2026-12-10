@@ -126,16 +126,16 @@ public class RespostaConsultaAntesACD {
     private BigDecimal codigoRA = null;
 
     @XmlElement(name = "latitude")
-    @ApiModelProperty(example = "-22.812222", value = "Latitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: NN.NNNNNN ou -NN.NNNNNN")
+    @ApiModelProperty(example = "-22.812222", value = "Latitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: NN.NNNNNN ou -NN.NNNNNN<br>Deve ter exatamente 6 decimais e estar entre 10.000000 e -38.000000, sem sinal positivo ou zeros à esquerda.")
     /**
-     * Latitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: NN.NNNNNN ou -NN.NNNNNN
+     * Latitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: NN.NNNNNN ou -NN.NNNNNN<br>Deve ter exatamente 6 decimais e estar entre 10.000000 e -38.000000, sem sinal positivo ou zeros à esquerda.
      **/
     private String latitude = null;
 
     @XmlElement(name = "longitude")
-    @ApiModelProperty(example = "-43.248333", value = "Longitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: NN.NNNNNN ou -NN.NNNNNN")
+    @ApiModelProperty(example = "-43.248333", value = "Longitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: -NN.NNNNNN<br>Deve ter exatamente 6 decimais e estar entre -30.000000 e -78.000000")
     /**
-     * Longitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: NN.NNNNNN ou -NN.NNNNNN
+     * Longitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: -NN.NNNNNN<br>Deve ter exatamente 6 decimais e estar entre -30.000000 e -78.000000
      **/
     private String longitude = null;
 
@@ -360,6 +360,7 @@ public class RespostaConsultaAntesACD {
 
     /**
      * Código do Recinto Aduaneiro&lt;br&gt;Tamanho: 7&lt;br&gt;Formato: NNNNNNN
+     *
      * @return codigoRA
      **/
     @JsonProperty("codigoRA")
@@ -377,7 +378,8 @@ public class RespostaConsultaAntesACD {
     }
 
     /**
-     * Latitude do local&lt;br&gt;Coordenadas geográficas em graus decimais&lt;br&gt;Formato: NN.NNNNNN ou -NN.NNNNNN
+     * Latitude do local&lt;br&gt;Coordenadas geográficas em graus decimais&lt;br&gt;Formato: NN.NNNNNN ou -NN.NNNNNN&lt;br&gt;Deve ter exatamente 6 decimais e estar entre 10.000000 e -38.000000, sem sinal positivo ou zeros à esquerda.
+     *
      * @return latitude
      **/
     @JsonProperty("latitude")
@@ -395,7 +397,8 @@ public class RespostaConsultaAntesACD {
     }
 
     /**
-     * Longitude do local&lt;br&gt;Coordenadas geográficas em graus decimais&lt;br&gt;Formato: NN.NNNNNN ou -NN.NNNNNN
+     * Longitude do local&lt;br&gt;Coordenadas geográficas em graus decimais&lt;br&gt;Formato: -NN.NNNNNN&lt;br&gt;Deve ter exatamente 6 decimais e estar entre -30.000000 e -78.000000
+     *
      * @return longitude
      **/
     @JsonProperty("longitude")
@@ -433,6 +436,7 @@ public class RespostaConsultaAntesACD {
 
     /**
      * Tamanho máximo: 60&lt;br&gt;Formato: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+     *
      * @return nomeResponsavel
      **/
     @JsonProperty("nomeResponsavel")
@@ -451,6 +455,7 @@ public class RespostaConsultaAntesACD {
 
     /**
      * Tamanho: 4&lt;br&gt;Formato: NNNN
+     *
      * @return anoDeposito
      **/
     @JsonProperty("anoDeposito")
@@ -510,6 +515,7 @@ public class RespostaConsultaAntesACD {
 
     /**
      * Tamanho: 13&lt;br&gt;Formato: NNNNNNNNNNNNN
+     *
      * @return dataCriacao
      **/
     @JsonProperty("dataCriacao")

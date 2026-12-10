@@ -20,9 +20,9 @@ import java.math.BigDecimal;
 public class ItemDeclaracaoVinculadaCover {
 
     @XmlElement(name = "numeroItemDeclaracaoVinculada")
-    @ApiModelProperty(example = "10001", value = "Número do item/adição da declaração.<br>Valor mínimo: 1<br>Valor máximo: 99999")
+    @ApiModelProperty(example = "10001", value = "Número do item/adição da declaração. Quando tipo de declaração informada for DI esse campo refere-se ao número da adição da DI, nos outros caso refere-se ao item da declaração<br>Valor mínimo: 1<br>Valor máximo: 99999")
     /**
-     * Número do item/adição da declaração.<br>Valor mínimo: 1<br>Valor máximo: 99999
+     * Número do item/adição da declaração. Quando tipo de declaração informada for DI esse campo refere-se ao número da adição da DI, nos outros caso refere-se ao item da declaração<br>Valor mínimo: 1<br>Valor máximo: 99999
      **/
     private Integer numeroItemDeclaracaoVinculada = null;
 
@@ -52,7 +52,7 @@ public class ItemDeclaracaoVinculadaCover {
     private String ncm = null;
 
     /**
-     * Número do item/adição da declaração.&lt;br&gt;Valor mínimo: 1&lt;br&gt;Valor máximo: 99999
+     * Número do item/adição da declaração. Quando tipo de declaração informada for DI esse campo refere-se ao número da adição da DI, nos outros caso refere-se ao item da declaração&lt;br&gt;Valor mínimo: 1&lt;br&gt;Valor máximo: 99999
      *
      * @return numeroItemDeclaracaoVinculada
      **/

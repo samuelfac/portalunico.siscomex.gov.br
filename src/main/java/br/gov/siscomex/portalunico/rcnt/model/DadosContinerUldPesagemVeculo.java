@@ -56,10 +56,10 @@ public class DadosContinerUldPesagemVeculo {
     private Boolean ocrNumero = null;
 
     @XmlElement(name = "tara")
-    @ApiModelProperty(example = "15.5", value = "Tara do contêiner ou ULD<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar o atributo 'tara' quando pelo menos um dos seguintes atributos estiver informado: 'numeroConteiner', 'identificacaoULD'.<br/>tara, até 4 casas decimais.")
+    @ApiModelProperty(example = "15.5", value = "Tara do contêiner ou ULD<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar o atributo 'tara' quando pelo menos um dos seguintes atributos estiver informado: 'numeroConteiner', 'identificacaoULD'.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar o atributo 'listaConteineresUld.tara' quando o atributo 'tipoPesagem' for informado com valor 'CST'. <br/>tara, até 4 casas decimais.")
     @Valid
     /**
-     * Tara do contêiner ou ULD<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar o atributo 'tara' quando pelo menos um dos seguintes atributos estiver informado: 'numeroConteiner', 'identificacaoULD'.<br/>tara, até 4 casas decimais.
+     * Tara do contêiner ou ULD<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar o atributo 'tara' quando pelo menos um dos seguintes atributos estiver informado: 'numeroConteiner', 'identificacaoULD'.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar o atributo 'listaConteineresUld.tara' quando o atributo 'tipoPesagem' for informado com valor 'CST'. <br/>tara, até 4 casas decimais.
      **/
     private BigDecimal tara = null;
 
@@ -160,7 +160,7 @@ public class DadosContinerUldPesagemVeculo {
     }
 
     /**
-     * Tara do contêiner ou ULD&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;tara&#39; quando pelo menos um dos seguintes atributos estiver informado: &#39;numeroConteiner&#39;, &#39;identificacaoULD&#39;.&lt;br/&gt;tara, até 4 casas decimais.
+     * Tara do contêiner ou ULD&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;tara&#39; quando pelo menos um dos seguintes atributos estiver informado: &#39;numeroConteiner&#39;, &#39;identificacaoULD&#39;.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;listaConteineresUld.tara&#39; quando o atributo &#39;tipoPesagem&#39; for informado com valor &#39;CST&#39;. &lt;br/&gt;tara, até 4 casas decimais.
      *
      * @return tara
      **/
@@ -199,8 +199,8 @@ public class DadosContinerUldPesagemVeculo {
      */
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
-      return "null";
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

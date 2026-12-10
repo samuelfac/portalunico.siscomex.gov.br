@@ -10,61 +10,44 @@ import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.math.BigDecimal;
-import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Multa", propOrder =
-        {"baseLegal", "darfs", "responsavel", "valorDevido", "valorPendente", "valorRecolhido"
+        {"baseLegal", "valorDevido", "valorPendente", "responsavel"
         })
 
 @XmlRootElement(name = "Multa")
 public class Multa {
 
     @XmlElement(name = "baseLegal")
-    @ApiModelProperty(value = "Base legal da multa a ser paga para a remessa a ser incluída no DARF.")
+    @ApiModelProperty(example = "Art. 689, III, do Regulamento Aduaneiro", value = "Base legal da multa a ser paga para a remessa a ser incluída no DARF.")
     /**
      * Base legal da multa a ser paga para a remessa a ser incluída no DARF.
      **/
     private String baseLegal = null;
 
-    @XmlElement(name = "darfs")
-    @ApiModelProperty(value = "Lista de DARFS.")
-    @Valid
-    /**
-     * Lista de DARFS.
-     **/
-    private List<DARF> darfs = null;
-
-    @XmlElement(name = "responsavel")
-    @ApiModelProperty(value = "Responsável pelo pagamento da multa. Domínio: 'destinatario', 'operador'.")
-    /**
-     * Responsável pelo pagamento da multa. Domínio: 'destinatario', 'operador'.
-     **/
-    private String responsavel = null;
-
     @XmlElement(name = "valorDevido")
-    @ApiModelProperty(value = "Valor total devido de multas. Número fracionário, aceitando no máximo até 10 dígitos antes do ponto e 2 dígitos após o ponto.")
+    @ApiModelProperty(example = "1000.0", value = "Valor total devido de multas. Número fracionário com 2 dígitos após o ponto.")
     @Valid
     /**
-     * Valor total devido de multas. Número fracionário, aceitando no máximo até 10 dígitos antes do ponto e 2 dígitos após o ponto.
+     * Valor total devido de multas. Número fracionário com 2 dígitos após o ponto.
      **/
     private BigDecimal valorDevido = null;
 
     @XmlElement(name = "valorPendente")
-    @ApiModelProperty(value = "Valor total pendente de multas. Número fracionário, aceitando no máximo até 10 dígitos antes do ponto e 2 dígitos após o ponto.")
+    @ApiModelProperty(example = "500.0", value = "Valor total pendente de multas. Número fracionário com 2 dígitos após o ponto.")
     @Valid
     /**
-     * Valor total pendente de multas. Número fracionário, aceitando no máximo até 10 dígitos antes do ponto e 2 dígitos após o ponto.
+     * Valor total pendente de multas. Número fracionário com 2 dígitos após o ponto.
      **/
     private BigDecimal valorPendente = null;
 
-    @XmlElement(name = "valorRecolhido")
-    @ApiModelProperty(value = "Valor total recolhido de multas. Número fracionário, aceitando no máximo até 10 dígitos antes do ponto e 2 dígitos após o ponto.")
-    @Valid
+    @XmlElement(name = "responsavel")
+    @ApiModelProperty(example = "12345678901", value = "Responsável pelo pagamento da multa. Domínio: <br/>'O' - Operador;<br/>'D' - Destinatário;<br/>'N' - Não possui.")
     /**
-     * Valor total recolhido de multas. Número fracionário, aceitando no máximo até 10 dígitos antes do ponto e 2 dígitos após o ponto.
+     * Responsável pelo pagamento da multa. Domínio: <br/>'O' - Operador;<br/>'D' - Destinatário;<br/>'N' - Não possui.
      **/
-    private BigDecimal valorRecolhido = null;
+    private String responsavel = null;
 
     /**
      * Base legal da multa a ser paga para a remessa a ser incluída no DARF.
@@ -86,50 +69,7 @@ public class Multa {
     }
 
     /**
-     * Lista de DARFS.
-     *
-     * @return darfs
-     **/
-    @JsonProperty("darfs")
-    public List<DARF> getDarfs() {
-        return darfs;
-    }
-
-    public void setDarfs(List<DARF> darfs) {
-        this.darfs = darfs;
-    }
-
-    public Multa darfs(List<DARF> darfs) {
-        this.darfs = darfs;
-        return this;
-    }
-
-    public Multa addDarfsItem(DARF darfsItem) {
-        this.darfs.add(darfsItem);
-        return this;
-    }
-
-    /**
-     * Responsável pelo pagamento da multa. Domínio: &#39;destinatario&#39;, &#39;operador&#39;.
-     *
-     * @return responsavel
-     **/
-    @JsonProperty("responsavel")
-    public String getResponsavel() {
-        return responsavel;
-    }
-
-    public void setResponsavel(String responsavel) {
-        this.responsavel = responsavel;
-    }
-
-    public Multa responsavel(String responsavel) {
-        this.responsavel = responsavel;
-        return this;
-    }
-
-    /**
-     * Valor total devido de multas. Número fracionário, aceitando no máximo até 10 dígitos antes do ponto e 2 dígitos após o ponto.
+     * Valor total devido de multas. Número fracionário com 2 dígitos após o ponto.
      *
      * @return valorDevido
      **/
@@ -148,7 +88,7 @@ public class Multa {
     }
 
     /**
-     * Valor total pendente de multas. Número fracionário, aceitando no máximo até 10 dígitos antes do ponto e 2 dígitos após o ponto.
+     * Valor total pendente de multas. Número fracionário com 2 dígitos após o ponto.
      *
      * @return valorPendente
      **/
@@ -167,21 +107,21 @@ public class Multa {
     }
 
     /**
-     * Valor total recolhido de multas. Número fracionário, aceitando no máximo até 10 dígitos antes do ponto e 2 dígitos após o ponto.
+     * Responsável pelo pagamento da multa. Domínio: &lt;br/&gt;&#39;O&#39; - Operador;&lt;br/&gt;&#39;D&#39; - Destinatário;&lt;br/&gt;&#39;N&#39; - Não possui.
      *
-     * @return valorRecolhido
+     * @return responsavel
      **/
-    @JsonProperty("valorRecolhido")
-    public BigDecimal getValorRecolhido() {
-        return valorRecolhido;
+    @JsonProperty("responsavel")
+    public String getResponsavel() {
+        return responsavel;
     }
 
-    public void setValorRecolhido(BigDecimal valorRecolhido) {
-        this.valorRecolhido = valorRecolhido;
+    public void setResponsavel(String responsavel) {
+        this.responsavel = responsavel;
     }
 
-    public Multa valorRecolhido(BigDecimal valorRecolhido) {
-        this.valorRecolhido = valorRecolhido;
+    public Multa responsavel(String responsavel) {
+        this.responsavel = responsavel;
         return this;
     }
 
@@ -191,11 +131,9 @@ public class Multa {
 
         String sb = "class Multa {\n" +
                 "    baseLegal: " + toIndentedString(baseLegal) + "\n" +
-                "    darfs: " + toIndentedString(darfs) + "\n" +
-                "    responsavel: " + toIndentedString(responsavel) + "\n" +
                 "    valorDevido: " + toIndentedString(valorDevido) + "\n" +
                 "    valorPendente: " + toIndentedString(valorPendente) + "\n" +
-                "    valorRecolhido: " + toIndentedString(valorRecolhido) + "\n" +
+                "    responsavel: " + toIndentedString(responsavel) + "\n" +
                 "}";
         return sb;
     }
@@ -206,8 +144,8 @@ public class Multa {
      */
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
-      return "null";
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

@@ -12,7 +12,7 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ImpedimentoEntregaImportador", propOrder =
-        {"codigo", "descricao", "descricaoUnidadeRFB", "unidadeRFB"
+        {"codigo", "descricao", "descricaoUnidadeRFB", "tipo", "unidadeRFB"
         })
 
 @XmlRootElement(name = "ImpedimentoEntregaImportador")
@@ -42,6 +42,13 @@ public class ImpedimentoEntregaImportador {
      * Descrição da unidade da RFB da Cia. Aérea ou Depositário responsável pela entrega<br/>Este campo é retornado para impedimentos originados nos sistemas Mantra e Duimp.
      **/
     private String descricaoUnidadeRFB = null;
+
+    @XmlElement(name = "tipo")
+    @ApiModelProperty(example = "parcial", value = "Indica se o impedimento é 'total' ou 'parcial'. Impedimento parcial impede a entrega de parte da carga. Utilizado somente para carga rodoviária CRT")
+    /**
+     * Indica se o impedimento é 'total' ou 'parcial'. Impedimento parcial impede a entrega de parte da carga. Utilizado somente para carga rodoviária CRT
+     **/
+    private String tipo = null;
 
     @XmlElement(name = "unidadeRFB")
     @ApiModelProperty(example = "0717700", value = "Unidade da RFB da Cia. Aérea ou Depositário responsável pela entrega<br/>Este campo é retornado para impedimentos originados nos sistemas Mantra e Duimp.")
@@ -108,6 +115,25 @@ public class ImpedimentoEntregaImportador {
     }
 
     /**
+     * Indica se o impedimento é &#39;total&#39; ou &#39;parcial&#39;. Impedimento parcial impede a entrega de parte da carga. Utilizado somente para carga rodoviária CRT
+     *
+     * @return tipo
+     **/
+    @JsonProperty("tipo")
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
+
+    public ImpedimentoEntregaImportador tipo(String tipo) {
+        this.tipo = tipo;
+        return this;
+    }
+
+    /**
      * Unidade da RFB da Cia. Aérea ou Depositário responsável pela entrega&lt;br/&gt;Este campo é retornado para impedimentos originados nos sistemas Mantra e Duimp.
      *
      * @return unidadeRFB
@@ -134,6 +160,7 @@ public class ImpedimentoEntregaImportador {
                 "    codigo: " + toIndentedString(codigo) + "\n" +
                 "    descricao: " + toIndentedString(descricao) + "\n" +
                 "    descricaoUnidadeRFB: " + toIndentedString(descricaoUnidadeRFB) + "\n" +
+                "    tipo: " + toIndentedString(tipo) + "\n" +
                 "    unidadeRFB: " + toIndentedString(unidadeRFB) + "\n" +
                 "}";
         return sb;

@@ -203,9 +203,9 @@ public class DsicConsultaDetalhada {
     private String nomeViajante = null;
 
     @XmlElement(name = "numeroAutorizacaoSobrevooDac")
-    @ApiModelProperty(example = "97890798", value = "Número de autorização de sobrevoo DAC<br/>Tamanho: 15<br/>Formato: NNNNNNNNNNNNNNN")
+    @ApiModelProperty(example = "97890798", value = "Código AVANAC<br/>Tamanho: 15<br/>Formato: NNNNNNNNNNNNNNN")
     /**
-     * Número de autorização de sobrevoo DAC<br/>Tamanho: 15<br/>Formato: NNNNNNNNNNNNNNN
+     * Código AVANAC<br/>Tamanho: 15<br/>Formato: NNNNNNNNNNNNNNN
      **/
     private String numeroAutorizacaoSobrevooDac = null;
 
@@ -477,12 +477,12 @@ public class DsicConsultaDetalhada {
 
         public String value() {
             return value;
-    }
+        }
 
         @Override
         public String toString() {
             return String.valueOf(value);
-    }
+        }
 
         public static TipoDocumentoRetencaoApreensaoEnum fromValue(String v) {
             for (TipoDocumentoRetencaoApreensaoEnum b : TipoDocumentoRetencaoApreensaoEnum.values()) {
@@ -798,6 +798,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Número do conhecimento&lt;br/&gt;Tamanho mínimo: 1&lt;br/&gt;Tamanho máximo: 35
+     *
      * @return identificacaoConhecimento
      **/
     @JsonProperty("identificacaoConhecimento")
@@ -816,6 +817,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Número de identificação do DSIC&lt;br/&gt;Tamanho: 11&lt;br/&gt; Formato: ANNNNNNNNNN
+     *
      * @return identificacaoDSIC
      **/
     @JsonProperty("identificacaoDSIC")
@@ -877,6 +879,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Motivo de geração do DSIC&lt;br/&gt;1 - Meios Próprios&lt;br/&gt;2 - Apreensão&lt;br/&gt;3 - Retenção&lt;br/&gt;4 - Descaracterização de Bagagem&lt;br/&gt;5 - Outros&lt;br/&gt;
+     *
      * @return motivo
      **/
     @JsonProperty("motivo")
@@ -917,6 +920,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Nome do responsável pela geração do DSIC&lt;br/&gt;Tamanho: 70
+     *
      * @return nomeResponsavelGeracaoDsicDepositario
      **/
     @JsonProperty("nomeResponsavelGeracaoDsicDepositario")
@@ -935,6 +939,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Nome do passageiro&lt;br/&gt;Tamanho máximo: 40
+     *
      * @return nomeViajante
      **/
     @JsonProperty("nomeViajante")
@@ -952,7 +957,7 @@ public class DsicConsultaDetalhada {
     }
 
     /**
-     * Número de autorização de sobrevoo DAC&lt;br/&gt;Tamanho: 15&lt;br/&gt;Formato: NNNNNNNNNNNNNNN
+     * Código AVANAC&lt;br/&gt;Tamanho: 15&lt;br/&gt;Formato: NNNNNNNNNNNNNNN
      *
      * @return numeroAutorizacaoSobrevooDac
      **/
@@ -972,6 +977,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Número do documento para retenção e apreensão&lt;br/&gt;Tamanho:15&lt;br/&gt;Formato: NNNNNNNNNNNNNNNN
+     *
      * @return numeroDocumentoRetencaoApreensao
      **/
     @JsonProperty("numeroDocumentoRetencaoApreensao")
@@ -990,6 +996,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Número do documento do passageiro&lt;br/&gt;Tamanho máximo: 20
+     *
      * @return numeroDocumentoViajante
      **/
     @JsonProperty("numeroDocumentoViajante")
@@ -1027,6 +1034,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Número do documento do passageiro&lt;br/&gt;Tamanho máximo: 30
+     *
      * @return orgaoEmissorDocumentoViajante
      **/
     @JsonProperty("orgaoEmissorDocumentoViajante")
@@ -1045,6 +1053,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Lista contendo as outras informações de serviço para a carga / Dsic&lt;br/&gt;
+     *
      * @return outrasInfosServico
      **/
     @JsonProperty("outrasInfosServico")
@@ -1068,6 +1077,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Lista contendo as partes da carga&lt;br/&gt;
+     *
      * @return partesEstoque
      **/
     @JsonProperty("partesEstoque")
@@ -1110,6 +1120,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Quantidade de volumes&lt;br/&gt;Tamanho: 4&lt;br/&gt;Formato: Inteiro, com até 4 digitos
+     *
      * @return quantidadeVolumes
      **/
     @JsonProperty("quantidadeVolumes")
@@ -1128,6 +1139,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Lista de recepções com avarias agrupadas por recinto aduaneiro&lt;br/&gt;
+     *
      * @return recepcoesComAvarias
      **/
     @JsonProperty("recepcoesComAvarias")
@@ -1170,6 +1182,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Número único de referencia da carga que atende à recomendação da Organização Mundial de Aduanas (OMA) para a Unique Consignment Reference (UCR). Utilizado para o rastreamento de uma carga, servindo para o controle da armazenagem e movimentação da carga&lt;br&gt;Tamanho: 35
+     *
      * @return ruc
      **/
     @JsonProperty("ruc")
@@ -1188,6 +1201,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Setor de lotação do fiscal responsável pela geração do DSIC&lt;br/&gt;Tamanho: 35
+     *
      * @return setorResponsavelGeracaoDsicRfb
      **/
     @JsonProperty("setorResponsavelGeracaoDsicRfb")
@@ -1206,6 +1220,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Código da situação do DSIC&lt;br&gt;Tamanho: 1&lt;br/&gt;A - Ativo &lt;br/&gt;E - Excludído&lt;br/&gt;P - Apropriado&lt;br/&gt;
+     *
      * @return situacao
      **/
     @JsonProperty("situacao")
@@ -1227,6 +1242,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Lista contendo as solicitações de serviços especiaos para a carga / Dsic&lt;br/&gt;
+     *
      * @return solicitacoesServicosEspeciais
      **/
     @JsonProperty("solicitacoesServicosEspeciais")
@@ -1250,6 +1266,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Tipo de carga.
+     *
      * @return tipoConhecimento
      **/
     @JsonProperty("tipoConhecimento")
@@ -1271,6 +1288,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Tipo de documento do consignatário da carga&lt;br/&gt;Tamanho: 10
+     *
      * @return tipoDocumentoConsignatario
      **/
     @JsonProperty("tipoDocumentoConsignatario")
@@ -1292,6 +1310,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Tipo do documento dpara retenção e apreensão&lt;br/&gt;1 – Termo de retenção e guarda&lt;br/&gt;2 – Auto de infração&lt;br/&gt;
+     *
      * @return tipoDocumentoRetencaoApreensao
      **/
     @JsonProperty("tipoDocumentoRetencaoApreensao")
@@ -1354,6 +1373,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Código da UL de destino&lt;br/&gt; Tamanho: 7&lt;br/&gt; Formato: AAAAAAA
+     *
      * @return unidadeRfbGeracaoDsic
      **/
     @JsonProperty("unidadeRfbGeracaoDsic")
@@ -1372,6 +1392,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Valor arbitrado pela RFB.&lt;br/&gt;Tamanho: 9,2&lt;br/&gt;Formato: Decimal, com até 2 casas decimais separadas por ponto.
+     *
      * @return valorArbitrado
      **/
     @JsonProperty("valorArbitrado")
@@ -1390,6 +1411,7 @@ public class DsicConsultaDetalhada {
 
     /**
      * Get viagemAssociada
+     *
      * @return viagemAssociada
      **/
     @JsonProperty("viagemAssociada")
@@ -1465,5 +1487,5 @@ public class DsicConsultaDetalhada {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

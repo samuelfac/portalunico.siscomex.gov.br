@@ -379,6 +379,7 @@ public class DadosPosioVeculoPtio {
 
     /**
      * Código Siscomex do recinto onde ocorreu o evento a ser transmitido.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -422,6 +423,7 @@ public class DadosPosioVeculoPtio {
 
     /**
      * Placa do veículo (Cavalo-trator/truck/automóvel/locomotiva).&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório que o atributo &#39;placa&#39; seja informado quando o atributo &#39;listaChassi.chassi&#39; não for informado.
+     *
      * @return placa
      **/
     @JsonProperty("placa")
@@ -440,6 +442,7 @@ public class DadosPosioVeculoPtio {
 
     /**
      * Indicador de veículo vazio.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório que o atributo &#39;vazio&#39; seja informado quando o atributo &#39;placa&#39; for informado.
+     *
      * @return vazio
      **/
     @JsonProperty("vazio")
@@ -458,6 +461,7 @@ public class DadosPosioVeculoPtio {
 
     /**
      * Lista de Chassis. Informar todos os chassis das mercadorias, inclusive o tipo meios próprios (Impo/Expo ônibus, cavalo-trator, semirreboque...).&lt;br/&gt;Tamanho: 50
+     *
      * @return listaChassi
      **/
     @JsonProperty("listaChassi")
@@ -529,6 +533,7 @@ public class DadosPosioVeculoPtio {
 
     /**
      * Box indicativo da localização do veículo. Pode ser nulo quando o evento for de exclusão.&lt;br/&gt;Tamanho: 100
+     *
      * @return box
      **/
     @JsonProperty("box")
@@ -548,6 +553,7 @@ public class DadosPosioVeculoPtio {
 
     /**
      * Indicar se o veículo encontra-se em conferência&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return conferenciaFisica
      **/
     @JsonProperty("conferenciaFisica")
@@ -566,6 +572,7 @@ public class DadosPosioVeculoPtio {
 
     /**
      * Indicar qual o interveniente que solicitou a conferência física. Conforme tabelas de domínio Órgão ou Solicitante disponíveis no &lt;a href&#x3D;https://portalunico.siscomex.gov.br/tabx/#/tabelas rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Portal Único Siscomex.&lt;/a&gt;
+     *
      * @return orgaoSolicitante
      **/
     @JsonProperty("orgaoSolicitante")
@@ -584,6 +591,7 @@ public class DadosPosioVeculoPtio {
 
     /**
      * Avaria.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return avaria
      **/
     @JsonProperty("avaria")
@@ -602,6 +610,7 @@ public class DadosPosioVeculoPtio {
 
     /**
      * Identificação da área de posicionamento dos veículos. Usar o protocolo do Evento de Georreferenciamento relativo ao ponto de acesso utilizado.&lt;br/&gt;Tamanho: 36
+     *
      * @return areaVeiculos
      **/
     @JsonProperty("areaVeiculos")
@@ -621,6 +630,7 @@ public class DadosPosioVeculoPtio {
 
     /**
      * Lista de identificação das câmeras. Usar o protocolo do evento de georreferenciamento para indicar, nesta lista, todas as câmeras que cobrem a área onde o veículo está posicionado.
+     *
      * @return listaCameras
      **/
     @JsonProperty("listaCameras")
@@ -677,9 +687,9 @@ public class DadosPosioVeculoPtio {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

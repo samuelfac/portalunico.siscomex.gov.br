@@ -8,8 +8,6 @@ import javax.validation.constraints.NotNull;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlEnum;
-import javax.xml.bind.annotation.XmlEnumValue;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.time.OffsetDateTime;
@@ -47,51 +45,12 @@ public class DossieVinculado {
      **/
     private String numeroDossie = null;
 
-
-    @XmlType(name = "VinculadoPorEnum")
-    @XmlEnum(String.class)
-    public enum VinculadoPorEnum {
-
-        @XmlEnumValue("Representante Legal")
-        @JsonProperty("Representante Legal")
-        REPRESENTANTE_LEGAL("Representante Legal"),
-
-        @XmlEnumValue("Administração Pública")
-        @JsonProperty("Administração Pública")
-        ADMINISTRA_O_P_BLICA("Administração Pública");
-
-
-        private final String value;
-
-        VinculadoPorEnum(String v) {
-            value = v;
-        }
-
-        public String value() {
-            return value;
-        }
-
-        @Override
-        public String toString() {
-            return String.valueOf(value);
-        }
-
-        public static VinculadoPorEnum fromValue(String v) {
-            for (VinculadoPorEnum b : VinculadoPorEnum.values()) {
-                if (String.valueOf(b.value).equals(v)) {
-                    return b;
-                }
-            }
-            throw new IllegalArgumentException("Unexpected value '" + v + "' to VinculadoPorEnum");
-        }
-    }
-
     @XmlElement(name = "vinculadoPor", required = true)
-    @ApiModelProperty(example = "Representante Legal", required = true, value = "Tipo de usuário/órgão que vinculou o dossiê.")
+    @ApiModelProperty(example = "Representante Legal", required = true, value = "Tipo de usuário/órgão que vinculou o dossiê.<br/>Tamanho máximo: 30<br/>Pode assumir um dos seguintes valores:<br/>'Representante Legal', 'Administração Pública' ou a sigla de um órgão (ex: 'RECEITA').<br/><br/>As siglas válidas dos órgãos anuentes podem ser obtidas nos serviços:<ul><li>/api/ext/tipos-documentos-dossie/{numeroDossie}</li><li>/api/ext/tipos-documentos-operacao/{tipoOperacao}</li></ul>")
     /**
-     * Tipo de usuário/órgão que vinculou o dossiê.
+     * Tipo de usuário/órgão que vinculou o dossiê.<br/>Tamanho máximo: 30<br/>Pode assumir um dos seguintes valores:<br/>'Representante Legal', 'Administração Pública' ou a sigla de um órgão (ex: 'RECEITA').<br/><br/>As siglas válidas dos órgãos anuentes podem ser obtidas nos serviços:<ul><li>/api/ext/tipos-documentos-dossie/{numeroDossie}</li><li>/api/ext/tipos-documentos-operacao/{tipoOperacao}</li></ul>
      **/
-    private VinculadoPorEnum vinculadoPor = null;
+    private String vinculadoPor = null;
 
     /**
      * CPF do usuário que vinculou o dossiê sem formatação.&lt;br/&gt;Tamanho: 11
@@ -153,24 +112,21 @@ public class DossieVinculado {
     }
 
     /**
-     * Tipo de usuário/órgão que vinculou o dossiê.
+     * Tipo de usuário/órgão que vinculou o dossiê.&lt;br/&gt;Tamanho máximo: 30&lt;br/&gt;Pode assumir um dos seguintes valores:&lt;br/&gt;&#39;Representante Legal&#39;, &#39;Administração Pública&#39; ou a sigla de um órgão (ex: &#39;RECEITA&#39;).&lt;br/&gt;&lt;br/&gt;As siglas válidas dos órgãos anuentes podem ser obtidas nos serviços:&lt;ul&gt;&lt;li&gt;/api/ext/tipos-documentos-dossie/{numeroDossie}&lt;/li&gt;&lt;li&gt;/api/ext/tipos-documentos-operacao/{tipoOperacao}&lt;/li&gt;&lt;/ul&gt;
      *
      * @return vinculadoPor
      **/
     @JsonProperty("vinculadoPor")
     @NotNull
     public String getVinculadoPor() {
-        if (vinculadoPor == null) {
-            return null;
-        }
-        return vinculadoPor.value();
+        return vinculadoPor;
     }
 
-    public void setVinculadoPor(VinculadoPorEnum vinculadoPor) {
+    public void setVinculadoPor(String vinculadoPor) {
         this.vinculadoPor = vinculadoPor;
     }
 
-    public DossieVinculado vinculadoPor(VinculadoPorEnum vinculadoPor) {
+    public DossieVinculado vinculadoPor(String vinculadoPor) {
         this.vinculadoPor = vinculadoPor;
         return this;
     }

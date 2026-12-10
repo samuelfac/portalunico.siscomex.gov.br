@@ -319,6 +319,7 @@ public class ConsultarLpcoResponse {
 
     /**
      * Números das DU-Es às quais o LPCO já está vinculado, separados por vírgula ( , )
+     *
      * @return dueVinculada
      **/
     @JsonProperty("dueVinculada")
@@ -377,6 +378,7 @@ public class ConsultarLpcoResponse {
 
     /**
      * Data em que o LPCO passou para sua situação atual&lt;br&gt; Formato: Formato: YYYY-MM-DD&#39;T&#39;HH:MI:SS.SSSZ
+     *
      * @return dataSituacaoAtual
      **/
     @JsonProperty("dataSituacaoAtual")
@@ -396,6 +398,7 @@ public class ConsultarLpcoResponse {
 
     /**
      * Canal. Disponível apenas em LPCOs com LI vinculada.&lt;br&gt;Tamanho máximo: 20
+     *
      * @return canal
      **/
     @JsonProperty("canal")
@@ -442,9 +445,9 @@ public class ConsultarLpcoResponse {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

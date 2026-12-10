@@ -237,6 +237,7 @@ public class Cotas {
 
     /**
      * Símbolo da moeda associada ao saldo do campo VMLE&lt;br&gt;Tamanho mínimo: 3&lt;br&gt;Tamanho máximo: 3
+     *
      * @return moedaVmle
      **/
     @JsonProperty("moedaVmle")
@@ -315,9 +316,9 @@ public class Cotas {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

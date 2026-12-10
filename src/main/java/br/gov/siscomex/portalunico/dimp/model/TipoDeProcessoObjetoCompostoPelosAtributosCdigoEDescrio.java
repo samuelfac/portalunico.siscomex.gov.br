@@ -18,9 +18,9 @@ import javax.xml.bind.annotation.XmlType;
 public class TipoDeProcessoObjetoCompostoPelosAtributosCdigoEDescrio {
 
     @XmlElement(name = "codigo")
-    @ApiModelProperty(example = "01", value = "Tipo de Processo.<br>Dominio: <br>01 - Administrativo<br>Tamanho: 2")
+    @ApiModelProperty(example = "01", value = "Tipo de Processo.<br>Dominio: <br>01 - Administrativo <br>02 - Judicial<br>Tamanho: 2")
     /**
-     * Tipo de Processo.<br>Dominio: <br>01 - Administrativo<br>Tamanho: 2
+     * Tipo de Processo.<br>Dominio: <br>01 - Administrativo <br>02 - Judicial<br>Tamanho: 2
      **/
     private String codigo = null;
 
@@ -32,7 +32,7 @@ public class TipoDeProcessoObjetoCompostoPelosAtributosCdigoEDescrio {
     private String descricao = null;
 
     /**
-     * Tipo de Processo.&lt;br&gt;Dominio: &lt;br&gt;01 - Administrativo&lt;br&gt;Tamanho: 2
+     * Tipo de Processo.&lt;br&gt;Dominio: &lt;br&gt;01 - Administrativo &lt;br&gt;02 - Judicial&lt;br&gt;Tamanho: 2
      *
      * @return codigo
      **/

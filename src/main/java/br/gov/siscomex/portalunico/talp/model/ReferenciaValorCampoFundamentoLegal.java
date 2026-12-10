@@ -131,5 +131,5 @@ public class ReferenciaValorCampoFundamentoLegal {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

@@ -9,10 +9,11 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DuimpBalancaComercialCover", propOrder =
-        {"identificacao", "situacao", "resultadoAnaliseRisco", "carga", "tributos", "quantidadeItens"
+        {"identificacao", "situacao", "equipesTrabalho", "resultadoAnaliseRisco", "carga", "tributos", "quantidadeItens", "dadosAutorizacaoEntregaAntecipada"
         })
 
 @XmlRootElement(name = "DuimpBalancaComercialCover")
@@ -27,6 +28,11 @@ public class DuimpBalancaComercialCover {
     @ApiModelProperty(value = "")
     @Valid
     private SituacaoDuimpConsultaCover situacao = null;
+
+    @XmlElement(name = "equipesTrabalho")
+    @ApiModelProperty(value = "")
+    @Valid
+    private List<EquipeTrabalhoCover> equipesTrabalho = null;
 
     @XmlElement(name = "resultadoAnaliseRisco")
     @ApiModelProperty(value = "")
@@ -49,6 +55,11 @@ public class DuimpBalancaComercialCover {
      * Quantidade total de Itens da Duimp.<br>Tamanho mínimo: 1<br>Tamanho máximo: 5
      **/
     private Long quantidadeItens = null;
+
+    @XmlElement(name = "dadosAutorizacaoEntregaAntecipada")
+    @ApiModelProperty(value = "")
+    @Valid
+    private DadosAutorizacaoEntregaAntecipadaCover dadosAutorizacaoEntregaAntecipada = null;
 
     /**
      * Get identificacao
@@ -85,6 +96,30 @@ public class DuimpBalancaComercialCover {
 
     public DuimpBalancaComercialCover situacao(SituacaoDuimpConsultaCover situacao) {
         this.situacao = situacao;
+        return this;
+    }
+
+    /**
+     * Get equipesTrabalho
+     *
+     * @return equipesTrabalho
+     **/
+    @JsonProperty("equipesTrabalho")
+    public List<EquipeTrabalhoCover> getEquipesTrabalho() {
+        return equipesTrabalho;
+    }
+
+    public void setEquipesTrabalho(List<EquipeTrabalhoCover> equipesTrabalho) {
+        this.equipesTrabalho = equipesTrabalho;
+    }
+
+    public DuimpBalancaComercialCover equipesTrabalho(List<EquipeTrabalhoCover> equipesTrabalho) {
+        this.equipesTrabalho = equipesTrabalho;
+        return this;
+    }
+
+    public DuimpBalancaComercialCover addEquipesTrabalhoItem(EquipeTrabalhoCover equipesTrabalhoItem) {
+        this.equipesTrabalho.add(equipesTrabalhoItem);
         return this;
     }
 
@@ -164,6 +199,25 @@ public class DuimpBalancaComercialCover {
         return this;
     }
 
+    /**
+     * Get dadosAutorizacaoEntregaAntecipada
+     *
+     * @return dadosAutorizacaoEntregaAntecipada
+     **/
+    @JsonProperty("dadosAutorizacaoEntregaAntecipada")
+    public DadosAutorizacaoEntregaAntecipadaCover getDadosAutorizacaoEntregaAntecipada() {
+        return dadosAutorizacaoEntregaAntecipada;
+    }
+
+    public void setDadosAutorizacaoEntregaAntecipada(DadosAutorizacaoEntregaAntecipadaCover dadosAutorizacaoEntregaAntecipada) {
+        this.dadosAutorizacaoEntregaAntecipada = dadosAutorizacaoEntregaAntecipada;
+    }
+
+    public DuimpBalancaComercialCover dadosAutorizacaoEntregaAntecipada(DadosAutorizacaoEntregaAntecipadaCover dadosAutorizacaoEntregaAntecipada) {
+        this.dadosAutorizacaoEntregaAntecipada = dadosAutorizacaoEntregaAntecipada;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -171,10 +225,12 @@ public class DuimpBalancaComercialCover {
         String sb = "class DuimpBalancaComercialCover {\n" +
                 "    identificacao: " + toIndentedString(identificacao) + "\n" +
                 "    situacao: " + toIndentedString(situacao) + "\n" +
+                "    equipesTrabalho: " + toIndentedString(equipesTrabalho) + "\n" +
                 "    resultadoAnaliseRisco: " + toIndentedString(resultadoAnaliseRisco) + "\n" +
                 "    carga: " + toIndentedString(carga) + "\n" +
                 "    tributos: " + toIndentedString(tributos) + "\n" +
                 "    quantidadeItens: " + toIndentedString(quantidadeItens) + "\n" +
+                "    dadosAutorizacaoEntregaAntecipada: " + toIndentedString(dadosAutorizacaoEntregaAntecipada) + "\n" +
                 "}";
         return sb;
     }

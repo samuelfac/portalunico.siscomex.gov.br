@@ -349,6 +349,7 @@ public class RecepcaoNFECover {
 
     /**
      * Peso aferido na balança do recinto em Kg&lt;br&gt;Tamanho: 12.3&lt;br&gt;Formato: NNNNNNNNNNNN.NNN&lt;br&gt;Deve ser informado somente quando há informação de pesagem.
+     *
      * @return pesoAferido
      **/
     @JsonProperty("pesoAferido")
@@ -368,6 +369,7 @@ public class RecepcaoNFECover {
 
     /**
      * Motivo da não realização da pesagem&lt;br&gt;Tamanho: 250&lt;br&gt;Deve ser informado somente quando não há informação de pesagem.
+     *
      * @return motivoNaoPesagem
      **/
     @JsonProperty("motivoNaoPesagem")

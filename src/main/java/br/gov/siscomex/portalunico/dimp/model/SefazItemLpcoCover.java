@@ -12,7 +12,7 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SefazItemLpcoCover", propOrder =
-        {"numero", "modelo", "orgao"
+        {"numero", "modelo", "orgao", "justificativaUsoProcesso"
         })
 
 @XmlRootElement(name = "SefazItemLpcoCover")
@@ -42,6 +42,13 @@ public class SefazItemLpcoCover {
      * Sigla do Órgão Anuente<br><br>Tamanho mínimo: 1<br>Tamanho máximo: 30
      **/
     private String orgao = null;
+
+    @XmlElement(name = "justificativaUsoProcesso")
+    @ApiModelProperty(example = "Exemplo de justificativa", value = "Texto com Justificativa para utilização de processo judicial para um LPCO em específico.<br>Tamanho mínimo: 0<br>Tamanho máximo: 250")
+    /**
+     * Texto com Justificativa para utilização de processo judicial para um LPCO em específico.<br>Tamanho mínimo: 0<br>Tamanho máximo: 250
+     **/
+    private String justificativaUsoProcesso = null;
 
     /**
      * Número do LPCO&lt;br&gt;&lt;br&gt;Tamanho: 11&lt;br&gt;Formato: &#39;IAANNNNNNNN&#39;&lt;br&gt;Lei de formação. O número do LPCO é composto por: &lt;br&gt;* I &#x3D; Prefixo para modelos utilizados na Importação.&lt;br&gt;* AA &#x3D; Ano do registro do LPCO.&lt;br&gt;* NNNNNNNN &#x3D; 8 caracteres númericos. Número sequencial do modelo.
@@ -100,6 +107,25 @@ public class SefazItemLpcoCover {
         return this;
     }
 
+    /**
+     * Texto com Justificativa para utilização de processo judicial para um LPCO em específico.&lt;br&gt;Tamanho mínimo: 0&lt;br&gt;Tamanho máximo: 250
+     *
+     * @return justificativaUsoProcesso
+     **/
+    @JsonProperty("justificativaUsoProcesso")
+    public String getJustificativaUsoProcesso() {
+        return justificativaUsoProcesso;
+    }
+
+    public void setJustificativaUsoProcesso(String justificativaUsoProcesso) {
+        this.justificativaUsoProcesso = justificativaUsoProcesso;
+    }
+
+    public SefazItemLpcoCover justificativaUsoProcesso(String justificativaUsoProcesso) {
+        this.justificativaUsoProcesso = justificativaUsoProcesso;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -108,6 +134,7 @@ public class SefazItemLpcoCover {
                 "    numero: " + toIndentedString(numero) + "\n" +
                 "    modelo: " + toIndentedString(modelo) + "\n" +
                 "    orgao: " + toIndentedString(orgao) + "\n" +
+                "    justificativaUsoProcesso: " + toIndentedString(justificativaUsoProcesso) + "\n" +
                 "}";
         return sb;
     }

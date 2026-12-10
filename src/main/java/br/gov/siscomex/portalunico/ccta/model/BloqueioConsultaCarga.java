@@ -196,6 +196,7 @@ public class BloqueioConsultaCarga {
 
     /**
      * Get modo
+     *
      * @return modo
      **/
     @JsonProperty("modo")
@@ -290,6 +291,7 @@ public class BloqueioConsultaCarga {
 
     /**
      * Get visibilidade
+     *
      * @return visibilidade
      **/
     @JsonProperty("visibilidade")

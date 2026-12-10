@@ -267,6 +267,7 @@ public class CargaRodoviariaDivergencia {
 
     /**
      * Get quantidadeVolumesViagem
+     *
      * @return quantidadeVolumesViagem
      **/
     @JsonProperty("quantidadeVolumesViagem")
@@ -285,6 +286,7 @@ public class CargaRodoviariaDivergencia {
 
     /**
      * Get tipoDivergencia
+     *
      * @return tipoDivergencia
      **/
     @JsonProperty("tipoDivergencia")

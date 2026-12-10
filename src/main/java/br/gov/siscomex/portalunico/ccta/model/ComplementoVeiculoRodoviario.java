@@ -4,21 +4,51 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModelProperty;
 
 import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ComplementoVeiculoRodoviario", propOrder =
-        {"lacres", "placa", "propriaMercadoria", "sequencial", "tara", "tipo"
+        {"certificadoInspecaoTecnicaVeicular", "dataVencimentoCertificadoInspecaoTecnicaVeicular", "dataVencimentoSeguroResponsabilidadeCivil", "entidadeEmissoraSeguroResponsabilidadeCivil", "lacres", "placa", "propriaMercadoria", "seguroResponsabilidadeCivil", "sequencial", "tara", "tipo"
         })
 
 @XmlRootElement(name = "ComplementoVeiculoRodoviario")
 public class ComplementoVeiculoRodoviario {
+
+    @XmlElement(name = "certificadoInspecaoTecnicaVeicular", required = true)
+    @ApiModelProperty(example = "91551848211951", required = true, value = "Certificado de Inspeção Técnica Veicular (CITV)")
+    /**
+     * Certificado de Inspeção Técnica Veicular (CITV)
+     **/
+    private String certificadoInspecaoTecnicaVeicular = null;
+
+    @XmlElement(name = "dataVencimentoCertificadoInspecaoTecnicaVeicular", required = true)
+    @ApiModelProperty(example = "Fri Aug 07 02:00:00 CEST 2020", required = true, value = "Data de vencimento do CITV")
+    /**
+     * Data de vencimento do CITV
+     **/
+    private LocalDate dataVencimentoCertificadoInspecaoTecnicaVeicular = null;
+
+    @XmlElement(name = "dataVencimentoSeguroResponsabilidadeCivil", required = true)
+    @ApiModelProperty(example = "Fri Aug 07 02:00:00 CEST 2020", required = true, value = "Data de vencimento do SRC")
+    /**
+     * Data de vencimento do SRC
+     **/
+    private LocalDate dataVencimentoSeguroResponsabilidadeCivil = null;
+
+    @XmlElement(name = "entidadeEmissoraSeguroResponsabilidadeCivil", required = true)
+    @ApiModelProperty(example = "Porto Seguro", required = true, value = "Entidade que emitiu o SRC. ")
+    /**
+     * Entidade que emitiu o SRC.
+     **/
+    private String entidadeEmissoraSeguroResponsabilidadeCivil = null;
 
     @XmlElement(name = "lacres")
     @ApiModelProperty(example = "[\"123\"]", value = "Lista de Lacres")
@@ -41,6 +71,13 @@ public class ComplementoVeiculoRodoviario {
      **/
     private Boolean propriaMercadoria = null;
 
+    @XmlElement(name = "seguroResponsabilidadeCivil", required = true)
+    @ApiModelProperty(example = "APOLICE123", required = true, value = "Seguro de Responsabilidade Civil (SRC)")
+    /**
+     * Seguro de Responsabilidade Civil (SRC)
+     **/
+    private String seguroResponsabilidadeCivil = null;
+
     @XmlElement(name = "sequencial")
     @ApiModelProperty(example = "1", value = "Sequencial da lista de complemento de veículo")
     /**
@@ -60,6 +97,86 @@ public class ComplementoVeiculoRodoviario {
     @ApiModelProperty(value = "")
     @Valid
     private TipoComplementoVeiculo tipo = null;
+
+    /**
+     * Certificado de Inspeção Técnica Veicular (CITV)
+     *
+     * @return certificadoInspecaoTecnicaVeicular
+     **/
+    @JsonProperty("certificadoInspecaoTecnicaVeicular")
+    @NotNull
+    public String getCertificadoInspecaoTecnicaVeicular() {
+        return certificadoInspecaoTecnicaVeicular;
+    }
+
+    public void setCertificadoInspecaoTecnicaVeicular(String certificadoInspecaoTecnicaVeicular) {
+        this.certificadoInspecaoTecnicaVeicular = certificadoInspecaoTecnicaVeicular;
+    }
+
+    public ComplementoVeiculoRodoviario certificadoInspecaoTecnicaVeicular(String certificadoInspecaoTecnicaVeicular) {
+        this.certificadoInspecaoTecnicaVeicular = certificadoInspecaoTecnicaVeicular;
+        return this;
+    }
+
+    /**
+     * Data de vencimento do CITV
+     *
+     * @return dataVencimentoCertificadoInspecaoTecnicaVeicular
+     **/
+    @JsonProperty("dataVencimentoCertificadoInspecaoTecnicaVeicular")
+    @NotNull
+    public LocalDate getDataVencimentoCertificadoInspecaoTecnicaVeicular() {
+        return dataVencimentoCertificadoInspecaoTecnicaVeicular;
+    }
+
+    public void setDataVencimentoCertificadoInspecaoTecnicaVeicular(LocalDate dataVencimentoCertificadoInspecaoTecnicaVeicular) {
+        this.dataVencimentoCertificadoInspecaoTecnicaVeicular = dataVencimentoCertificadoInspecaoTecnicaVeicular;
+    }
+
+    public ComplementoVeiculoRodoviario dataVencimentoCertificadoInspecaoTecnicaVeicular(LocalDate dataVencimentoCertificadoInspecaoTecnicaVeicular) {
+        this.dataVencimentoCertificadoInspecaoTecnicaVeicular = dataVencimentoCertificadoInspecaoTecnicaVeicular;
+        return this;
+    }
+
+    /**
+     * Data de vencimento do SRC
+     *
+     * @return dataVencimentoSeguroResponsabilidadeCivil
+     **/
+    @JsonProperty("dataVencimentoSeguroResponsabilidadeCivil")
+    @NotNull
+    public LocalDate getDataVencimentoSeguroResponsabilidadeCivil() {
+        return dataVencimentoSeguroResponsabilidadeCivil;
+    }
+
+    public void setDataVencimentoSeguroResponsabilidadeCivil(LocalDate dataVencimentoSeguroResponsabilidadeCivil) {
+        this.dataVencimentoSeguroResponsabilidadeCivil = dataVencimentoSeguroResponsabilidadeCivil;
+    }
+
+    public ComplementoVeiculoRodoviario dataVencimentoSeguroResponsabilidadeCivil(LocalDate dataVencimentoSeguroResponsabilidadeCivil) {
+        this.dataVencimentoSeguroResponsabilidadeCivil = dataVencimentoSeguroResponsabilidadeCivil;
+        return this;
+    }
+
+    /**
+     * Entidade que emitiu o SRC.
+     *
+     * @return entidadeEmissoraSeguroResponsabilidadeCivil
+     **/
+    @JsonProperty("entidadeEmissoraSeguroResponsabilidadeCivil")
+    @NotNull
+    public String getEntidadeEmissoraSeguroResponsabilidadeCivil() {
+        return entidadeEmissoraSeguroResponsabilidadeCivil;
+    }
+
+    public void setEntidadeEmissoraSeguroResponsabilidadeCivil(String entidadeEmissoraSeguroResponsabilidadeCivil) {
+        this.entidadeEmissoraSeguroResponsabilidadeCivil = entidadeEmissoraSeguroResponsabilidadeCivil;
+    }
+
+    public ComplementoVeiculoRodoviario entidadeEmissoraSeguroResponsabilidadeCivil(String entidadeEmissoraSeguroResponsabilidadeCivil) {
+        this.entidadeEmissoraSeguroResponsabilidadeCivil = entidadeEmissoraSeguroResponsabilidadeCivil;
+        return this;
+    }
 
     /**
      * Lista de Lacres
@@ -124,6 +241,26 @@ public class ComplementoVeiculoRodoviario {
     }
 
     /**
+     * Seguro de Responsabilidade Civil (SRC)
+     *
+     * @return seguroResponsabilidadeCivil
+     **/
+    @JsonProperty("seguroResponsabilidadeCivil")
+    @NotNull
+    public String getSeguroResponsabilidadeCivil() {
+        return seguroResponsabilidadeCivil;
+    }
+
+    public void setSeguroResponsabilidadeCivil(String seguroResponsabilidadeCivil) {
+        this.seguroResponsabilidadeCivil = seguroResponsabilidadeCivil;
+    }
+
+    public ComplementoVeiculoRodoviario seguroResponsabilidadeCivil(String seguroResponsabilidadeCivil) {
+        this.seguroResponsabilidadeCivil = seguroResponsabilidadeCivil;
+        return this;
+    }
+
+    /**
      * Sequencial da lista de complemento de veículo
      *
      * @return sequencial
@@ -183,17 +320,21 @@ public class ComplementoVeiculoRodoviario {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("class ComplementoVeiculoRodoviario {\n");
 
-        sb.append("    lacres: ").append(toIndentedString(lacres)).append("\n");
-        sb.append("    placa: ").append(toIndentedString(placa)).append("\n");
-        sb.append("    propriaMercadoria: ").append(toIndentedString(propriaMercadoria)).append("\n");
-        sb.append("    sequencial: ").append(toIndentedString(sequencial)).append("\n");
-        sb.append("    tara: ").append(toIndentedString(tara)).append("\n");
-        sb.append("    tipo: ").append(toIndentedString(tipo)).append("\n");
-        sb.append("}");
-        return sb.toString();
+        String sb = "class ComplementoVeiculoRodoviario {\n" +
+                "    certificadoInspecaoTecnicaVeicular: " + toIndentedString(certificadoInspecaoTecnicaVeicular) + "\n" +
+                "    dataVencimentoCertificadoInspecaoTecnicaVeicular: " + toIndentedString(dataVencimentoCertificadoInspecaoTecnicaVeicular) + "\n" +
+                "    dataVencimentoSeguroResponsabilidadeCivil: " + toIndentedString(dataVencimentoSeguroResponsabilidadeCivil) + "\n" +
+                "    entidadeEmissoraSeguroResponsabilidadeCivil: " + toIndentedString(entidadeEmissoraSeguroResponsabilidadeCivil) + "\n" +
+                "    lacres: " + toIndentedString(lacres) + "\n" +
+                "    placa: " + toIndentedString(placa) + "\n" +
+                "    propriaMercadoria: " + toIndentedString(propriaMercadoria) + "\n" +
+                "    seguroResponsabilidadeCivil: " + toIndentedString(seguroResponsabilidadeCivil) + "\n" +
+                "    sequencial: " + toIndentedString(sequencial) + "\n" +
+                "    tara: " + toIndentedString(tara) + "\n" +
+                "    tipo: " + toIndentedString(tipo) + "\n" +
+                "}";
+        return sb;
     }
 
     /**

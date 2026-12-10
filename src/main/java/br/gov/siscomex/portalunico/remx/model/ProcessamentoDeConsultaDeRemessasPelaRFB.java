@@ -14,41 +14,11 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ProcessamentoDeConsultaDeRemessasPelaRFB", propOrder =
-        {"dataHoraProcessamento", "dataHorarioEnvio", "erros", "manifestos", "numeroProtocolo", "situacao"
+        {"numeroProtocolo", "dataHorarioEnvio", "dataHoraProcessamento", "situacao", "manifestos", "erros"
         })
 
 @XmlRootElement(name = "ProcessamentoDeConsultaDeRemessasPelaRFB")
 public class ProcessamentoDeConsultaDeRemessasPelaRFB {
-
-    @XmlElement(name = "dataHoraProcessamento")
-    @ApiModelProperty(value = "Data e horário do processamento da consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
-    /**
-     * Data e horário do processamento da consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
-     **/
-    private OffsetDateTime dataHoraProcessamento = null;
-
-    @XmlElement(name = "dataHorarioEnvio")
-    @ApiModelProperty(value = "Data e horário do envio do Json de consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
-    /**
-     * Data e horário do envio do Json de consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
-     **/
-    private OffsetDateTime dataHorarioEnvio = null;
-
-    @XmlElement(name = "erros")
-    @ApiModelProperty(value = "Lista de erros.")
-    @Valid
-    /**
-     * Lista de erros.
-     **/
-    private List<ErroNoProcessamento> erros = null;
-
-    @XmlElement(name = "manifestos")
-    @ApiModelProperty(value = "Lista de manifestos.")
-    @Valid
-    /**
-     * Lista de manifestos.
-     **/
-    private List<DetalheDoProcessamentoDoManifesto> manifestos = null;
 
     @XmlElement(name = "numeroProtocolo")
     @ApiModelProperty(value = "Número do protocolo composto por 36 caracteres alfanuméricos. Este campo é criado pelo sistema e deve ser usado para consulta do resultado.")
@@ -57,6 +27,20 @@ public class ProcessamentoDeConsultaDeRemessasPelaRFB {
      **/
     private String numeroProtocolo = null;
 
+    @XmlElement(name = "dataHorarioEnvio")
+    @ApiModelProperty(value = "Data e horário do envio do Json de consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
+    /**
+     * Data e horário do envio do Json de consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
+     **/
+    private OffsetDateTime dataHorarioEnvio = null;
+
+    @XmlElement(name = "dataHoraProcessamento")
+    @ApiModelProperty(value = "Data e horário do processamento da consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
+    /**
+     * Data e horário do processamento da consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
+     **/
+    private OffsetDateTime dataHoraProcessamento = null;
+
     @XmlElement(name = "situacao")
     @ApiModelProperty(value = "Situacao do processamento. Valores pré-definidos:<br/>0 - Aguardando processamento;<br/>1 - Processamento concluído.")
     /**
@@ -64,22 +48,38 @@ public class ProcessamentoDeConsultaDeRemessasPelaRFB {
      **/
     private Integer situacao = null;
 
+    @XmlElement(name = "manifestos")
+    @ApiModelProperty(value = "Lista de manifestos.")
+    @Valid
     /**
-     * Data e horário do processamento da consulta.&lt;br/&gt;Formato: yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSS
-     *
-     * @return dataHoraProcessamento
+     * Lista de manifestos.
      **/
-    @JsonProperty("dataHoraProcessamento")
-    public OffsetDateTime getDataHoraProcessamento() {
-        return dataHoraProcessamento;
+    private List<ResultadoConsultaRemessasRfbManifestoDTO> manifestos = null;
+
+    @XmlElement(name = "erros")
+    @ApiModelProperty(value = "Lista de erros.")
+    @Valid
+    /**
+     * Lista de erros.
+     **/
+    private List<ResultadoErroDTO> erros = null;
+
+    /**
+     * Número do protocolo composto por 36 caracteres alfanuméricos. Este campo é criado pelo sistema e deve ser usado para consulta do resultado.
+     *
+     * @return numeroProtocolo
+     **/
+    @JsonProperty("numeroProtocolo")
+    public String getNumeroProtocolo() {
+        return numeroProtocolo;
     }
 
-    public void setDataHoraProcessamento(OffsetDateTime dataHoraProcessamento) {
-        this.dataHoraProcessamento = dataHoraProcessamento;
+    public void setNumeroProtocolo(String numeroProtocolo) {
+        this.numeroProtocolo = numeroProtocolo;
     }
 
-    public ProcessamentoDeConsultaDeRemessasPelaRFB dataHoraProcessamento(OffsetDateTime dataHoraProcessamento) {
-        this.dataHoraProcessamento = dataHoraProcessamento;
+    public ProcessamentoDeConsultaDeRemessasPelaRFB numeroProtocolo(String numeroProtocolo) {
+        this.numeroProtocolo = numeroProtocolo;
         return this;
     }
 
@@ -103,69 +103,21 @@ public class ProcessamentoDeConsultaDeRemessasPelaRFB {
     }
 
     /**
-     * Lista de erros.
+     * Data e horário do processamento da consulta.&lt;br/&gt;Formato: yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSS
      *
-     * @return erros
+     * @return dataHoraProcessamento
      **/
-    @JsonProperty("erros")
-    public List<ErroNoProcessamento> getErros() {
-        return erros;
+    @JsonProperty("dataHoraProcessamento")
+    public OffsetDateTime getDataHoraProcessamento() {
+        return dataHoraProcessamento;
     }
 
-    public void setErros(List<ErroNoProcessamento> erros) {
-        this.erros = erros;
+    public void setDataHoraProcessamento(OffsetDateTime dataHoraProcessamento) {
+        this.dataHoraProcessamento = dataHoraProcessamento;
     }
 
-    public ProcessamentoDeConsultaDeRemessasPelaRFB erros(List<ErroNoProcessamento> erros) {
-        this.erros = erros;
-        return this;
-    }
-
-    public ProcessamentoDeConsultaDeRemessasPelaRFB addErrosItem(ErroNoProcessamento errosItem) {
-        this.erros.add(errosItem);
-        return this;
-    }
-
-    /**
-     * Lista de manifestos.
-     *
-     * @return manifestos
-     **/
-    @JsonProperty("manifestos")
-    public List<DetalheDoProcessamentoDoManifesto> getManifestos() {
-        return manifestos;
-    }
-
-    public void setManifestos(List<DetalheDoProcessamentoDoManifesto> manifestos) {
-        this.manifestos = manifestos;
-    }
-
-    public ProcessamentoDeConsultaDeRemessasPelaRFB manifestos(List<DetalheDoProcessamentoDoManifesto> manifestos) {
-        this.manifestos = manifestos;
-        return this;
-    }
-
-    public ProcessamentoDeConsultaDeRemessasPelaRFB addManifestosItem(DetalheDoProcessamentoDoManifesto manifestosItem) {
-        this.manifestos.add(manifestosItem);
-        return this;
-    }
-
-    /**
-     * Número do protocolo composto por 36 caracteres alfanuméricos. Este campo é criado pelo sistema e deve ser usado para consulta do resultado.
-     *
-     * @return numeroProtocolo
-     **/
-    @JsonProperty("numeroProtocolo")
-    public String getNumeroProtocolo() {
-        return numeroProtocolo;
-    }
-
-    public void setNumeroProtocolo(String numeroProtocolo) {
-        this.numeroProtocolo = numeroProtocolo;
-    }
-
-    public ProcessamentoDeConsultaDeRemessasPelaRFB numeroProtocolo(String numeroProtocolo) {
-        this.numeroProtocolo = numeroProtocolo;
+    public ProcessamentoDeConsultaDeRemessasPelaRFB dataHoraProcessamento(OffsetDateTime dataHoraProcessamento) {
+        this.dataHoraProcessamento = dataHoraProcessamento;
         return this;
     }
 
@@ -188,17 +140,65 @@ public class ProcessamentoDeConsultaDeRemessasPelaRFB {
         return this;
     }
 
+    /**
+     * Lista de manifestos.
+     *
+     * @return manifestos
+     **/
+    @JsonProperty("manifestos")
+    public List<ResultadoConsultaRemessasRfbManifestoDTO> getManifestos() {
+        return manifestos;
+    }
+
+    public void setManifestos(List<ResultadoConsultaRemessasRfbManifestoDTO> manifestos) {
+        this.manifestos = manifestos;
+    }
+
+    public ProcessamentoDeConsultaDeRemessasPelaRFB manifestos(List<ResultadoConsultaRemessasRfbManifestoDTO> manifestos) {
+        this.manifestos = manifestos;
+        return this;
+    }
+
+    public ProcessamentoDeConsultaDeRemessasPelaRFB addManifestosItem(ResultadoConsultaRemessasRfbManifestoDTO manifestosItem) {
+        this.manifestos.add(manifestosItem);
+        return this;
+    }
+
+    /**
+     * Lista de erros.
+     *
+     * @return erros
+     **/
+    @JsonProperty("erros")
+    public List<ResultadoErroDTO> getErros() {
+        return erros;
+    }
+
+    public void setErros(List<ResultadoErroDTO> erros) {
+        this.erros = erros;
+    }
+
+    public ProcessamentoDeConsultaDeRemessasPelaRFB erros(List<ResultadoErroDTO> erros) {
+        this.erros = erros;
+        return this;
+    }
+
+    public ProcessamentoDeConsultaDeRemessasPelaRFB addErrosItem(ResultadoErroDTO errosItem) {
+        this.erros.add(errosItem);
+        return this;
+    }
+
 
     @Override
     public String toString() {
 
         String sb = "class ProcessamentoDeConsultaDeRemessasPelaRFB {\n" +
-                "    dataHoraProcessamento: " + toIndentedString(dataHoraProcessamento) + "\n" +
-                "    dataHorarioEnvio: " + toIndentedString(dataHorarioEnvio) + "\n" +
-                "    erros: " + toIndentedString(erros) + "\n" +
-                "    manifestos: " + toIndentedString(manifestos) + "\n" +
                 "    numeroProtocolo: " + toIndentedString(numeroProtocolo) + "\n" +
+                "    dataHorarioEnvio: " + toIndentedString(dataHorarioEnvio) + "\n" +
+                "    dataHoraProcessamento: " + toIndentedString(dataHoraProcessamento) + "\n" +
                 "    situacao: " + toIndentedString(situacao) + "\n" +
+                "    manifestos: " + toIndentedString(manifestos) + "\n" +
+                "    erros: " + toIndentedString(erros) + "\n" +
                 "}";
         return sb;
     }
@@ -209,8 +209,8 @@ public class ProcessamentoDeConsultaDeRemessasPelaRFB {
      */
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
-      return "null";
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

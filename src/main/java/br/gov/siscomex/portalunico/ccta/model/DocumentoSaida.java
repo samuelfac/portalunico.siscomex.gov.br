@@ -7,6 +7,8 @@ import javax.validation.Valid;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlEnum;
+import javax.xml.bind.annotation.XmlEnumValue;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.math.BigDecimal;
@@ -15,7 +17,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DocumentoSaida", propOrder =
-        {"autorizacoesEntrega", "canalDuimp", "dataConclusaoTransitoDta", "dataVinculacao", "dataVinculacaoLong", "descricaoRaDestinoDta", "descricaoUaDestinoDta", "numero", "raDestinoDta", "situacaoDuimp", "tipoDocumentoSaida", "uaDestinoDta", "valorTotalMercadoriaLocalDescarga", "versaoDuimp"
+        {"autorizacoesEntrega", "canalDuimp", "dataConclusaoTransitoDta", "dataVinculacao", "dataVinculacaoLong", "descricaoRaDestinoDta", "descricaoUaDestinoDta", "numero", "observacaoDuimp", "raDestinoDta", "situacaoDuimp", "tipoDocumentoSaida", "uaDestinoDta", "valorTotalMercadoriaLocalDescarga", "versaoDuimp"
         })
 
 @XmlRootElement(name = "DocumentoSaida")
@@ -53,6 +55,49 @@ public class DocumentoSaida {
     @XmlElement(name = "numero")
     @ApiModelProperty(value = "")
     private String numero = null;
+
+
+    @XmlType(name = "ObservacaoDuimpEnum")
+    @XmlEnum(String.class)
+    public enum ObservacaoDuimpEnum {
+
+        @XmlEnumValue("ENTREPOSTO")
+        @JsonProperty("ENTREPOSTO")
+        ENTREPOSTO("ENTREPOSTO"),
+
+        @XmlEnumValue("ENTRADA_SAIDA_FICTA")
+        @JsonProperty("ENTRADA_SAIDA_FICTA")
+        ENTRADA_SAIDA_FICTA("ENTRADA_SAIDA_FICTA");
+
+
+        private final String value;
+
+        ObservacaoDuimpEnum(String v) {
+            value = v;
+        }
+
+        public String value() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static ObservacaoDuimpEnum fromValue(String v) {
+            for (ObservacaoDuimpEnum b : ObservacaoDuimpEnum.values()) {
+                if (String.valueOf(b.value).equals(v)) {
+                    return b;
+                }
+            }
+            throw new IllegalArgumentException("Unexpected value '" + v + "' to ObservacaoDuimpEnum");
+        }
+    }
+
+    @XmlElement(name = "observacaoDuimp")
+    @ApiModelProperty(value = "")
+    private ObservacaoDuimpEnum observacaoDuimp = null;
 
     @XmlElement(name = "raDestinoDta")
     @ApiModelProperty(value = "")
@@ -220,6 +265,7 @@ public class DocumentoSaida {
 
     /**
      * Get numero
+     *
      * @return numero
      **/
     @JsonProperty("numero")
@@ -237,7 +283,30 @@ public class DocumentoSaida {
     }
 
     /**
+     * Get observacaoDuimp
+     *
+     * @return observacaoDuimp
+     **/
+    @JsonProperty("observacaoDuimp")
+    public String getObservacaoDuimp() {
+        if (observacaoDuimp == null) {
+            return null;
+        }
+        return observacaoDuimp.value();
+    }
+
+    public void setObservacaoDuimp(ObservacaoDuimpEnum observacaoDuimp) {
+        this.observacaoDuimp = observacaoDuimp;
+    }
+
+    public DocumentoSaida observacaoDuimp(ObservacaoDuimpEnum observacaoDuimp) {
+        this.observacaoDuimp = observacaoDuimp;
+        return this;
+    }
+
+    /**
      * Get raDestinoDta
+     *
      * @return raDestinoDta
      **/
     @JsonProperty("raDestinoDta")
@@ -294,6 +363,7 @@ public class DocumentoSaida {
 
     /**
      * Get uaDestinoDta
+     *
      * @return uaDestinoDta
      **/
     @JsonProperty("uaDestinoDta")
@@ -331,6 +401,7 @@ public class DocumentoSaida {
 
     /**
      * Get versaoDuimp
+     *
      * @return versaoDuimp
      **/
     @JsonProperty("versaoDuimp")
@@ -360,6 +431,7 @@ public class DocumentoSaida {
                 "    descricaoRaDestinoDta: " + toIndentedString(descricaoRaDestinoDta) + "\n" +
                 "    descricaoUaDestinoDta: " + toIndentedString(descricaoUaDestinoDta) + "\n" +
                 "    numero: " + toIndentedString(numero) + "\n" +
+                "    observacaoDuimp: " + toIndentedString(observacaoDuimp) + "\n" +
                 "    raDestinoDta: " + toIndentedString(raDestinoDta) + "\n" +
                 "    situacaoDuimp: " + toIndentedString(situacaoDuimp) + "\n" +
                 "    tipoDocumentoSaida: " + toIndentedString(tipoDocumentoSaida) + "\n" +

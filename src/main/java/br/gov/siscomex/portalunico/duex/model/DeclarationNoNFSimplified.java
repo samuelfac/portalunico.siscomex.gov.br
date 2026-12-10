@@ -212,6 +212,7 @@ public class DeclarationNoNFSimplified {
 
     /**
      * Get ucr
+     *
      * @return ucr
      **/
     @JsonProperty("ucr")

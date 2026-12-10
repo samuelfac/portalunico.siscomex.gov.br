@@ -302,6 +302,7 @@ public class DadosDaChegadaAoPontoZero {
 
     /**
      * Código Siscomex do recinto onde ocorreu o evento a ser transmitido.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -341,6 +342,7 @@ public class DadosDaChegadaAoPontoZero {
 
     /**
      * &lt;br/&gt;No aéreo a composição da viagem é: vôo + data da partida prevista + aeroporto da partida.&lt;br/&gt;Tamanho: 20
+     *
      * @return viagem
      **/
     @JsonProperty("viagem")
@@ -383,9 +385,9 @@ public class DadosDaChegadaAoPontoZero {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

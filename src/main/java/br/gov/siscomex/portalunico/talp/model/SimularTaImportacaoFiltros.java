@@ -53,10 +53,10 @@ public class SimularTaImportacaoFiltros {
     /**
      * Lista de atributos do NCM
      **/
-    private List<AtributoNcmValorDTO> atributos = new ArrayList<>();
+    private List<CodigoValorAtributoExternalDTO> atributos = new ArrayList<>();
 
-    @XmlElement(name = "fundamentoLegal")
-    @ApiModelProperty(example = "00617050920", value = "Código do fundamento legal")
+    @XmlElement(name = "fundamentoLegal", required = true)
+    @ApiModelProperty(example = "00617050920", required = true, value = "Código do fundamento legal")
     /**
      * Código do fundamento legal
      **/
@@ -68,7 +68,7 @@ public class SimularTaImportacaoFiltros {
     /**
      * Campo adicional do TT
      **/
-    private List<ReferenciaCampoAdicionalTtDTO> camposAdicionais = new ArrayList<>();
+    private List<CodigoValorAtributoExternalDTO> camposAdicionais = new ArrayList<>();
 
     /**
      * Código do país em Iso2
@@ -137,20 +137,20 @@ public class SimularTaImportacaoFiltros {
      **/
     @JsonProperty("atributos")
     @NotNull
-    public List<AtributoNcmValorDTO> getAtributos() {
+    public List<CodigoValorAtributoExternalDTO> getAtributos() {
         return atributos;
     }
 
-    public void setAtributos(List<AtributoNcmValorDTO> atributos) {
+    public void setAtributos(List<CodigoValorAtributoExternalDTO> atributos) {
         this.atributos = atributos;
     }
 
-    public SimularTaImportacaoFiltros atributos(List<AtributoNcmValorDTO> atributos) {
+    public SimularTaImportacaoFiltros atributos(List<CodigoValorAtributoExternalDTO> atributos) {
         this.atributos = atributos;
         return this;
     }
 
-    public SimularTaImportacaoFiltros addAtributosItem(AtributoNcmValorDTO atributosItem) {
+    public SimularTaImportacaoFiltros addAtributosItem(CodigoValorAtributoExternalDTO atributosItem) {
         this.atributos.add(atributosItem);
         return this;
     }
@@ -161,6 +161,7 @@ public class SimularTaImportacaoFiltros {
      * @return fundamentoLegal
      **/
     @JsonProperty("fundamentoLegal")
+    @NotNull
     public String getFundamentoLegal() {
         return fundamentoLegal;
     }
@@ -181,20 +182,20 @@ public class SimularTaImportacaoFiltros {
      **/
     @JsonProperty("camposAdicionais")
     @NotNull
-    public List<ReferenciaCampoAdicionalTtDTO> getCamposAdicionais() {
+    public List<CodigoValorAtributoExternalDTO> getCamposAdicionais() {
         return camposAdicionais;
     }
 
-    public void setCamposAdicionais(List<ReferenciaCampoAdicionalTtDTO> camposAdicionais) {
+    public void setCamposAdicionais(List<CodigoValorAtributoExternalDTO> camposAdicionais) {
         this.camposAdicionais = camposAdicionais;
     }
 
-    public SimularTaImportacaoFiltros camposAdicionais(List<ReferenciaCampoAdicionalTtDTO> camposAdicionais) {
+    public SimularTaImportacaoFiltros camposAdicionais(List<CodigoValorAtributoExternalDTO> camposAdicionais) {
         this.camposAdicionais = camposAdicionais;
         return this;
     }
 
-    public SimularTaImportacaoFiltros addCamposAdicionaisItem(ReferenciaCampoAdicionalTtDTO camposAdicionaisItem) {
+    public SimularTaImportacaoFiltros addCamposAdicionaisItem(CodigoValorAtributoExternalDTO camposAdicionaisItem) {
         this.camposAdicionais.add(camposAdicionaisItem);
         return this;
     }
@@ -220,8 +221,8 @@ public class SimularTaImportacaoFiltros {
      */
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
-      return "null";
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

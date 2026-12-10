@@ -124,5 +124,5 @@ public class DadosCoordenadasGeorreferenciamento {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

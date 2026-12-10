@@ -17,7 +17,7 @@ import java.time.OffsetDateTime;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "CargaRodoviariaDetalhadaDadosBasicos", propOrder =
-        {"categoriaCarga", "cidadeEmissao", "cidadeEntregaMercadoria", "cidadeTransportadorRespMercadoria", "dataEmissao", "dataTransportadorRespMercadoria", "identificacao", "paisEmissao", "paisEntregaMercadoria", "paisOrigemMercadoria", "paisTransportadorRespMercadoria", "partesPecasMadeira", "pesoBrutoKg", "prazoEntregaMercadoria", "ruc", "situacaoCarga", "tipo", "tipoCarga", "visualizaDepositario", "volumeMetrosCubicos"
+        {"categoriaCarga", "cidadeEmissao", "cidadeEntregaMercadoria", "cidadeTransportadorRespMercadoria", "contemEmbalagemSuporteMadeira", "dataEmissao", "dataTransportadorRespMercadoria", "identificacao", "paisEmissao", "paisEntregaMercadoria", "paisOrigemMercadoria", "paisTransportadorRespMercadoria", "pesoBrutoKg", "prazoEntregaMercadoria", "ruc", "situacaoCarga", "tipo", "tipoCarga", "visualizaDepositario", "volumeMetrosCubicos"
         })
 
 @XmlRootElement(name = "CargaRodoviariaDetalhadaDadosBasicos")
@@ -42,6 +42,13 @@ public class CargaRodoviariaDetalhadaDadosBasicos {
     @ApiModelProperty(value = "")
     @Valid
     private Cidade cidadeTransportadorRespMercadoria = null;
+
+    @XmlElement(name = "contemEmbalagemSuporteMadeira")
+    @ApiModelProperty(example = "false", value = "Indica se algum dos itens da carga está sendo transportado em embalagem/suporte de madeira<br/> S - Sim <br/>N - Não<br/>")
+    /**
+     * Indica se algum dos itens da carga está sendo transportado em embalagem/suporte de madeira<br/> S - Sim <br/>N - Não<br/>
+     **/
+    private Boolean contemEmbalagemSuporteMadeira = null;
 
     @XmlElement(name = "dataEmissao")
     @ApiModelProperty(example = "2020-05-07T17:43:18-03:00", value = "Data/Hora de emissão.<br/> Formato: yyyy-MM-dd'T'HH:mm:ssZ")
@@ -83,13 +90,6 @@ public class CargaRodoviariaDetalhadaDadosBasicos {
     @ApiModelProperty(value = "")
     @Valid
     private Pais paisTransportadorRespMercadoria = null;
-
-    @XmlElement(name = "partesPecasMadeira")
-    @ApiModelProperty(example = "false", value = "Indica se algum dos itens da carga está sendo transportado em embalagem/suporte de madeira<br/> S - Sim <br/>N - Não<br/>")
-    /**
-     * Indica se algum dos itens da carga está sendo transportado em embalagem/suporte de madeira<br/> S - Sim <br/>N - Não<br/>
-     **/
-    private Boolean partesPecasMadeira = null;
 
     @XmlElement(name = "pesoBrutoKg")
     @ApiModelProperty(example = "105.478", value = "Peso bruto da carga em KG<br/>Formato: Número Racional com 9 casas inteiras e 3 casas decimais")
@@ -261,6 +261,25 @@ public class CargaRodoviariaDetalhadaDadosBasicos {
     }
 
     /**
+     * Indica se algum dos itens da carga está sendo transportado em embalagem/suporte de madeira&lt;br/&gt; S - Sim &lt;br/&gt;N - Não&lt;br/&gt;
+     *
+     * @return contemEmbalagemSuporteMadeira
+     **/
+    @JsonProperty("contemEmbalagemSuporteMadeira")
+    public Boolean isisContemEmbalagemSuporteMadeira() {
+        return contemEmbalagemSuporteMadeira;
+    }
+
+    public void setContemEmbalagemSuporteMadeira(Boolean contemEmbalagemSuporteMadeira) {
+        this.contemEmbalagemSuporteMadeira = contemEmbalagemSuporteMadeira;
+    }
+
+    public CargaRodoviariaDetalhadaDadosBasicos contemEmbalagemSuporteMadeira(Boolean contemEmbalagemSuporteMadeira) {
+        this.contemEmbalagemSuporteMadeira = contemEmbalagemSuporteMadeira;
+        return this;
+    }
+
+    /**
      * Data/Hora de emissão.&lt;br/&gt; Formato: yyyy-MM-dd&#39;T&#39;HH:mm:ssZ
      *
      * @return dataEmissao
@@ -319,6 +338,7 @@ public class CargaRodoviariaDetalhadaDadosBasicos {
 
     /**
      * Get paisEmissao
+     *
      * @return paisEmissao
      **/
     @JsonProperty("paisEmissao")
@@ -393,25 +413,8 @@ public class CargaRodoviariaDetalhadaDadosBasicos {
     }
 
     /**
-     * Indica se algum dos itens da carga está sendo transportado em embalagem/suporte de madeira&lt;br/&gt; S - Sim &lt;br/&gt;N - Não&lt;br/&gt;
-     * @return partesPecasMadeira
-     **/
-    @JsonProperty("partesPecasMadeira")
-    public Boolean isisPartesPecasMadeira() {
-        return partesPecasMadeira;
-    }
-
-    public void setPartesPecasMadeira(Boolean partesPecasMadeira) {
-        this.partesPecasMadeira = partesPecasMadeira;
-    }
-
-    public CargaRodoviariaDetalhadaDadosBasicos partesPecasMadeira(Boolean partesPecasMadeira) {
-        this.partesPecasMadeira = partesPecasMadeira;
-        return this;
-    }
-
-    /**
      * Peso bruto da carga em KG&lt;br/&gt;Formato: Número Racional com 9 casas inteiras e 3 casas decimais
+     *
      * @return pesoBrutoKg
      **/
     @JsonProperty("pesoBrutoKg")
@@ -430,6 +433,7 @@ public class CargaRodoviariaDetalhadaDadosBasicos {
 
     /**
      * Data em que o transportador se compromete com a  entrega da carga&lt;br/&gt;Formato: yyyyMMddHHmmss
+     *
      * @return prazoEntregaMercadoria
      **/
     @JsonProperty("prazoEntregaMercadoria")
@@ -448,6 +452,7 @@ public class CargaRodoviariaDetalhadaDadosBasicos {
 
     /**
      * Número único de referencia da carga que atende à recomendação da Organização Mundial de Aduanas (OMA) para a Unique Consignment Reference (UCR). Utilizado para o rastreamento de uma carga, servindo para o controle da armazenagem e movimentação da carga&lt;br&gt;Tamanho: 35
+     *
      * @return ruc
      **/
     @JsonProperty("ruc")
@@ -526,6 +531,7 @@ public class CargaRodoviariaDetalhadaDadosBasicos {
 
     /**
      * Indicador que informa se o depositário pode visualizar os dados de valor do frete, valor FCA e seguro informados nos CRTs da viagem.
+     *
      * @return visualizaDepositario
      **/
     @JsonProperty("visualizaDepositario")
@@ -544,6 +550,7 @@ public class CargaRodoviariaDetalhadaDadosBasicos {
 
     /**
      * Volume da carga em metros cúbicos&lt;br/&gt;Formato: Número Racional com 9 casas inteiras e 3 casas decimais
+     *
      * @return volumeMetrosCubicos
      **/
     @JsonProperty("volumeMetrosCubicos")
@@ -569,6 +576,7 @@ public class CargaRodoviariaDetalhadaDadosBasicos {
                 "    cidadeEmissao: " + toIndentedString(cidadeEmissao) + "\n" +
                 "    cidadeEntregaMercadoria: " + toIndentedString(cidadeEntregaMercadoria) + "\n" +
                 "    cidadeTransportadorRespMercadoria: " + toIndentedString(cidadeTransportadorRespMercadoria) + "\n" +
+                "    contemEmbalagemSuporteMadeira: " + toIndentedString(contemEmbalagemSuporteMadeira) + "\n" +
                 "    dataEmissao: " + toIndentedString(dataEmissao) + "\n" +
                 "    dataTransportadorRespMercadoria: " + toIndentedString(dataTransportadorRespMercadoria) + "\n" +
                 "    identificacao: " + toIndentedString(identificacao) + "\n" +
@@ -576,7 +584,6 @@ public class CargaRodoviariaDetalhadaDadosBasicos {
                 "    paisEntregaMercadoria: " + toIndentedString(paisEntregaMercadoria) + "\n" +
                 "    paisOrigemMercadoria: " + toIndentedString(paisOrigemMercadoria) + "\n" +
                 "    paisTransportadorRespMercadoria: " + toIndentedString(paisTransportadorRespMercadoria) + "\n" +
-                "    partesPecasMadeira: " + toIndentedString(partesPecasMadeira) + "\n" +
                 "    pesoBrutoKg: " + toIndentedString(pesoBrutoKg) + "\n" +
                 "    prazoEntregaMercadoria: " + toIndentedString(prazoEntregaMercadoria) + "\n" +
                 "    ruc: " + toIndentedString(ruc) + "\n" +

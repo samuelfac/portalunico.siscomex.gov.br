@@ -15,7 +15,7 @@ import java.time.OffsetDateTime;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SefazPagamentoCover", propOrder =
-        {"versaoDuimpPagamento", "banco", "agencia", "conta", "codigoReceita", "descricaoReceita", "valorTributo", "dataHoraPagamento", "pagamentoJuros"
+        {"versaoDuimpPagamento", "banco", "agencia", "conta", "codigoReceita", "descricaoReceita", "valorTributo", "dataHoraPagamento", "pagamentoJuros", "pagamentoMultaMora", "pagamentoMultaOficio"
         })
 
 @XmlRootElement(name = "SefazPagamentoCover")
@@ -86,6 +86,16 @@ public class SefazPagamentoCover {
     @ApiModelProperty(value = "")
     @Valid
     private SefazPagamentoJurosCover pagamentoJuros = null;
+
+    @XmlElement(name = "pagamentoMultaMora")
+    @ApiModelProperty(value = "")
+    @Valid
+    private SefazPagamentoMultaMoraCover pagamentoMultaMora = null;
+
+    @XmlElement(name = "pagamentoMultaOficio")
+    @ApiModelProperty(value = "")
+    @Valid
+    private SefazPagamentoMultaOficioCover pagamentoMultaOficio = null;
 
     /**
      * Versão da Duimp em que este pagamento foi realizado.&lt;br&gt;Tamanho: 4&lt;br&gt;Valor mínimo: 0001&lt;br&gt;Valor máximo: 9999
@@ -258,6 +268,44 @@ public class SefazPagamentoCover {
         return this;
     }
 
+    /**
+     * Get pagamentoMultaMora
+     *
+     * @return pagamentoMultaMora
+     **/
+    @JsonProperty("pagamentoMultaMora")
+    public SefazPagamentoMultaMoraCover getPagamentoMultaMora() {
+        return pagamentoMultaMora;
+    }
+
+    public void setPagamentoMultaMora(SefazPagamentoMultaMoraCover pagamentoMultaMora) {
+        this.pagamentoMultaMora = pagamentoMultaMora;
+    }
+
+    public SefazPagamentoCover pagamentoMultaMora(SefazPagamentoMultaMoraCover pagamentoMultaMora) {
+        this.pagamentoMultaMora = pagamentoMultaMora;
+        return this;
+    }
+
+    /**
+     * Get pagamentoMultaOficio
+     *
+     * @return pagamentoMultaOficio
+     **/
+    @JsonProperty("pagamentoMultaOficio")
+    public SefazPagamentoMultaOficioCover getPagamentoMultaOficio() {
+        return pagamentoMultaOficio;
+    }
+
+    public void setPagamentoMultaOficio(SefazPagamentoMultaOficioCover pagamentoMultaOficio) {
+        this.pagamentoMultaOficio = pagamentoMultaOficio;
+    }
+
+    public SefazPagamentoCover pagamentoMultaOficio(SefazPagamentoMultaOficioCover pagamentoMultaOficio) {
+        this.pagamentoMultaOficio = pagamentoMultaOficio;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -272,6 +320,8 @@ public class SefazPagamentoCover {
                 "    valorTributo: " + toIndentedString(valorTributo) + "\n" +
                 "    dataHoraPagamento: " + toIndentedString(dataHoraPagamento) + "\n" +
                 "    pagamentoJuros: " + toIndentedString(pagamentoJuros) + "\n" +
+                "    pagamentoMultaMora: " + toIndentedString(pagamentoMultaMora) + "\n" +
+                "    pagamentoMultaOficio: " + toIndentedString(pagamentoMultaOficio) + "\n" +
                 "}";
         return sb;
     }

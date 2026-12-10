@@ -18,14 +18,14 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "LpcoDetalhado", propOrder =
-        {"dataInicioVigencia", "dataFimVigencia", "mensagem", "numero", "codigoModelo", "dataInicioVigenciaModelo", "orgao", "situacao", "dataSituacaoAtual", "informacaoAdicional", "chaveAcesso", "prorrogacaoPendente", "retificacaoPendente", "dataRegistro", "listaCamposFormulario", "listaNcm", "listaVinculos", "saldos", "numeroConhecimento", "modalTransporte", "dataHoraEmbarque", "dataHoraPresencaCarga", "canal", "situacaoPagamentoTaxa"
+        {"dataInicioVigencia", "dataFimVigencia", "numero", "codigoModelo", "dataInicioVigenciaModelo", "orgao", "situacao", "dataSituacaoAtual", "informacaoAdicional", "chaveAcesso", "prorrogacaoPendente", "retificacaoPendente", "compatibilizacaoPendente", "dataRegistro", "listaCamposFormulario", "listaNcm", "listaVinculos", "saldos", "numeroLI", "numeroConhecimento", "modalTransporte", "dataHoraEmbarque", "dataHoraPresencaCarga", "canal", "mensagem", "situacaoPagamentoTaxa"
         })
 
 @XmlRootElement(name = "LpcoDetalhado")
 /**
- * Dados detalhados de um LPCO. Confira exemplos para <a target='_blank' href='../pages/exemplos/talp/lpco-exportacao'>exporta&ccedil;&atilde;o</a> e para <a target='_blank' href='../pages/exemplos/talp/lpco-importacao'>importa&ccedil;&atilde;o</a>.
+ * Dados detalhados de um LPCO. Confira exemplos para <a target='_blank' href='/pages/exemplos/talp/lpco-exportacao'>exporta&ccedil;&atilde;o</a> e para <a target='_blank' href='/pages/exemplos/talp/lpco-importacao'>importa&ccedil;&atilde;o</a>.
  **/
-@ApiModel(description = "Dados detalhados de um LPCO. Confira exemplos para <a target='_blank' href='../pages/exemplos/talp/lpco-exportacao'>exporta&ccedil;&atilde;o</a> e para <a target='_blank' href='../pages/exemplos/talp/lpco-importacao'>importa&ccedil;&atilde;o</a>.")
+@ApiModel(description = "Dados detalhados de um LPCO. Confira exemplos para <a target='_blank' href='/pages/exemplos/talp/lpco-exportacao'>exporta&ccedil;&atilde;o</a> e para <a target='_blank' href='/pages/exemplos/talp/lpco-importacao'>importa&ccedil;&atilde;o</a>.")
 public class LpcoDetalhado {
 
     @XmlElement(name = "dataInicioVigencia")
@@ -41,13 +41,6 @@ public class LpcoDetalhado {
      * Data de fim de vigência do LPCO.<br>Formato: YYYY-MM-DD'T'HH:MI:SS.SSSZ
      **/
     private String dataFimVigencia = null;
-
-    @XmlElement(name = "mensagem")
-    @ApiModelProperty(example = "A alteração de situação do LPCO foi efetivada mas o sistema LI retornou uma mensagem de negócio. Em alguns casos é possível que o status da anuência não tenha sido atualizado. Favor verificar a mensagem completa no histórico do LPCO.", value = "Mensagem do sistema<br>")
-    /**
-     * Mensagem do sistema<br>
-     **/
-    private String mensagem = null;
 
     @XmlElement(name = "numero", required = true)
     @ApiModelProperty(example = "E1900000001", required = true, value = "Número do LPCO<br>Tamanho: 11<br>Formato: OAANNNNNNNN<br>Lei de formação: O número do LPCO é composto por:<br>* O = Operação (E para exportação, I para importação)<br>* AA = Ano do registro do LPCO<br>* NNNNNNNN = Número sequencial do LPCO no ano")
@@ -117,6 +110,13 @@ public class LpcoDetalhado {
      **/
     private Boolean retificacaoPendente = null;
 
+    @XmlElement(name = "compatibilizacaoPendente", required = true)
+    @ApiModelProperty(example = "true", required = true, value = "Indica se há um pedido de compatibilização de produtos do LPCO ainda pendente")
+    /**
+     * Indica se há um pedido de compatibilização de produtos do LPCO ainda pendente
+     **/
+    private Boolean compatibilizacaoPendente = null;
+
     @XmlElement(name = "dataRegistro", required = true)
     @ApiModelProperty(example = "2019-08-29T14:03:52.123Z", required = true, value = "Momento no qual o LPCO foi registrado<br>Formato: YYYY-MM-DD'T'HH:MI:SS.SSSZ")
     /**
@@ -155,6 +155,13 @@ public class LpcoDetalhado {
      * Saldos restantes do LPCO, caso o LPCO tenha cotas.
      **/
     private List<Cotas> saldos = null;
+
+    @XmlElement(name = "numeroLI")
+    @ApiModelProperty(example = "2300012349", value = "Número da LI a qual o LPCO está vinculado, se for o caso.<br>Tamanho: 11<br>Formato: AANNNNNNNV (apenas dígitos, sem os caracteres separadores)<br>Lei de formação: O número da LI é composto por:<br>* AA = Ano do registro da LI<br>* NNNNNNN = Número sequencial da LI no ano* V = Dígito verificador")
+    /**
+     * Número da LI a qual o LPCO está vinculado, se for o caso.<br>Tamanho: 11<br>Formato: AANNNNNNNV (apenas dígitos, sem os caracteres separadores)<br>Lei de formação: O número da LI é composto por:<br>* AA = Ano do registro da LI<br>* NNNNNNN = Número sequencial da LI no ano* V = Dígito verificador
+     **/
+    private Long numeroLI = null;
 
     @XmlElement(name = "numeroConhecimento")
     @ApiModelProperty(example = "99999999999999999999", value = "Número do conhecimento de carga do LPCO, se houver. Disponível apenas em LPCOs com LI vinculada.<br>Tamanho máximo: 20")
@@ -277,6 +284,13 @@ public class LpcoDetalhado {
      **/
     private CanalEnum canal = null;
 
+    @XmlElement(name = "mensagem")
+    @ApiModelProperty(example = "A alteração de situação do LPCO foi efetivada mas o sistema LI retornou uma mensagem de negócio. Em alguns casos é possível que o status da anuência não tenha sido atualizado. Favor verificar a mensagem completa no histórico do LPCO.", value = "Mensagem do sistema<br>")
+    /**
+     * Mensagem do sistema<br>
+     **/
+    private String mensagem = null;
+
     @XmlElement(name = "situacaoPagamentoTaxa")
     @ApiModelProperty(value = "")
     @Valid
@@ -317,25 +331,6 @@ public class LpcoDetalhado {
 
     public LpcoDetalhado dataFimVigencia(String dataFimVigencia) {
         this.dataFimVigencia = dataFimVigencia;
-        return this;
-    }
-
-    /**
-     * Mensagem do sistema&lt;br&gt;
-     *
-     * @return mensagem
-     **/
-    @JsonProperty("mensagem")
-    public String getMensagem() {
-        return mensagem;
-    }
-
-    public void setMensagem(String mensagem) {
-        this.mensagem = mensagem;
-    }
-
-    public LpcoDetalhado mensagem(String mensagem) {
-        this.mensagem = mensagem;
         return this;
     }
 
@@ -461,6 +456,7 @@ public class LpcoDetalhado {
 
     /**
      * Informações adicionais prestadas pelo importador/exportador
+     *
      * @return informacaoAdicional
      **/
     @JsonProperty("informacaoAdicional")
@@ -479,6 +475,7 @@ public class LpcoDetalhado {
 
     /**
      * Chave de acesso do LPCO para Acesso Público&lt;br&gt;Tamanho mínimo: 32&lt;br&gt;Tamanho máximo:32&lt;br&gt;Formato: valor hexadecimal
+     *
      * @return chaveAcesso
      **/
     @JsonProperty("chaveAcesso")
@@ -518,6 +515,7 @@ public class LpcoDetalhado {
 
     /**
      * Indica se há um pedido de retificação do LPCO ainda pendente
+     *
      * @return retificacaoPendente
      **/
     @JsonProperty("retificacaoPendente")
@@ -536,7 +534,28 @@ public class LpcoDetalhado {
     }
 
     /**
+     * Indica se há um pedido de compatibilização de produtos do LPCO ainda pendente
+     *
+     * @return compatibilizacaoPendente
+     **/
+    @JsonProperty("compatibilizacaoPendente")
+    @NotNull
+    public Boolean isisCompatibilizacaoPendente() {
+        return compatibilizacaoPendente;
+    }
+
+    public void setCompatibilizacaoPendente(Boolean compatibilizacaoPendente) {
+        this.compatibilizacaoPendente = compatibilizacaoPendente;
+    }
+
+    public LpcoDetalhado compatibilizacaoPendente(Boolean compatibilizacaoPendente) {
+        this.compatibilizacaoPendente = compatibilizacaoPendente;
+        return this;
+    }
+
+    /**
      * Momento no qual o LPCO foi registrado&lt;br&gt;Formato: YYYY-MM-DD&#39;T&#39;HH:MI:SS.SSSZ
+     *
      * @return dataRegistro
      **/
     @JsonProperty("dataRegistro")
@@ -581,6 +600,7 @@ public class LpcoDetalhado {
 
     /**
      * Lista dos itens do LPCO. Contém campos como NCM e código do produto de cada item do LPCO, entre outros.
+     *
      * @return listaNcm
      **/
     @JsonProperty("listaNcm")
@@ -604,6 +624,7 @@ public class LpcoDetalhado {
 
     /**
      * Lista de documentos \&quot;DU-E\&quot; ou \&quot;Duimp\&quot; que estão vinculados ao LPCO.
+     *
      * @return listaVinculos
      **/
     @JsonProperty("listaVinculos")
@@ -627,6 +648,7 @@ public class LpcoDetalhado {
 
     /**
      * Saldos restantes do LPCO, caso o LPCO tenha cotas.
+     *
      * @return saldos
      **/
     @JsonProperty("saldos")
@@ -649,7 +671,27 @@ public class LpcoDetalhado {
     }
 
     /**
+     * Número da LI a qual o LPCO está vinculado, se for o caso.&lt;br&gt;Tamanho: 11&lt;br&gt;Formato: AANNNNNNNV (apenas dígitos, sem os caracteres separadores)&lt;br&gt;Lei de formação: O número da LI é composto por:&lt;br&gt;* AA &#x3D; Ano do registro da LI&lt;br&gt;* NNNNNNN &#x3D; Número sequencial da LI no ano* V &#x3D; Dígito verificador
+     *
+     * @return numeroLI
+     **/
+    @JsonProperty("numeroLI")
+    public Long getNumeroLI() {
+        return numeroLI;
+    }
+
+    public void setNumeroLI(Long numeroLI) {
+        this.numeroLI = numeroLI;
+    }
+
+    public LpcoDetalhado numeroLI(Long numeroLI) {
+        this.numeroLI = numeroLI;
+        return this;
+    }
+
+    /**
      * Número do conhecimento de carga do LPCO, se houver. Disponível apenas em LPCOs com LI vinculada.&lt;br&gt;Tamanho máximo: 20
+     *
      * @return numeroConhecimento
      **/
     @JsonProperty("numeroConhecimento")
@@ -690,6 +732,7 @@ public class LpcoDetalhado {
 
     /**
      * Data de hora do embarque de carga. Disponível apenas em LPCOs com LI vinculada.&lt;br&gt;Formato: YYYY-MM-DD&#39;T&#39;HH:MI:SS.SSSZ
+     *
      * @return dataHoraEmbarque
      **/
     @JsonProperty("dataHoraEmbarque")
@@ -708,6 +751,7 @@ public class LpcoDetalhado {
 
     /**
      * Data de hora da presença de carga. Disponível apenas em LPCOs com LI vinculada.&lt;br&gt;Formato: YYYY-MM-DD&#39;T&#39;HH:MI:SS.SSSZ
+     *
      * @return dataHoraPresencaCarga
      **/
     @JsonProperty("dataHoraPresencaCarga")
@@ -726,6 +770,7 @@ public class LpcoDetalhado {
 
     /**
      * Canal. Disponível apenas em LPCOs com LI vinculada.&lt;br&gt;Tamanho máximo: 20
+     *
      * @return canal
      **/
     @JsonProperty("canal")
@@ -746,7 +791,27 @@ public class LpcoDetalhado {
     }
 
     /**
+     * Mensagem do sistema&lt;br&gt;
+     *
+     * @return mensagem
+     **/
+    @JsonProperty("mensagem")
+    public String getMensagem() {
+        return mensagem;
+    }
+
+    public void setMensagem(String mensagem) {
+        this.mensagem = mensagem;
+    }
+
+    public LpcoDetalhado mensagem(String mensagem) {
+        this.mensagem = mensagem;
+        return this;
+    }
+
+    /**
      * Get situacaoPagamentoTaxa
+     *
      * @return situacaoPagamentoTaxa
      **/
     @JsonProperty("situacaoPagamentoTaxa")
@@ -770,7 +835,6 @@ public class LpcoDetalhado {
         String sb = "class LpcoDetalhado {\n" +
                 "    dataInicioVigencia: " + toIndentedString(dataInicioVigencia) + "\n" +
                 "    dataFimVigencia: " + toIndentedString(dataFimVigencia) + "\n" +
-                "    mensagem: " + toIndentedString(mensagem) + "\n" +
                 "    numero: " + toIndentedString(numero) + "\n" +
                 "    codigoModelo: " + toIndentedString(codigoModelo) + "\n" +
                 "    dataInicioVigenciaModelo: " + toIndentedString(dataInicioVigenciaModelo) + "\n" +
@@ -781,16 +845,19 @@ public class LpcoDetalhado {
                 "    chaveAcesso: " + toIndentedString(chaveAcesso) + "\n" +
                 "    prorrogacaoPendente: " + toIndentedString(prorrogacaoPendente) + "\n" +
                 "    retificacaoPendente: " + toIndentedString(retificacaoPendente) + "\n" +
+                "    compatibilizacaoPendente: " + toIndentedString(compatibilizacaoPendente) + "\n" +
                 "    dataRegistro: " + toIndentedString(dataRegistro) + "\n" +
                 "    listaCamposFormulario: " + toIndentedString(listaCamposFormulario) + "\n" +
                 "    listaNcm: " + toIndentedString(listaNcm) + "\n" +
                 "    listaVinculos: " + toIndentedString(listaVinculos) + "\n" +
                 "    saldos: " + toIndentedString(saldos) + "\n" +
+                "    numeroLI: " + toIndentedString(numeroLI) + "\n" +
                 "    numeroConhecimento: " + toIndentedString(numeroConhecimento) + "\n" +
                 "    modalTransporte: " + toIndentedString(modalTransporte) + "\n" +
                 "    dataHoraEmbarque: " + toIndentedString(dataHoraEmbarque) + "\n" +
                 "    dataHoraPresencaCarga: " + toIndentedString(dataHoraPresencaCarga) + "\n" +
                 "    canal: " + toIndentedString(canal) + "\n" +
+                "    mensagem: " + toIndentedString(mensagem) + "\n" +
                 "    situacaoPagamentoTaxa: " + toIndentedString(situacaoPagamentoTaxa) + "\n" +
                 "}";
         return sb;
@@ -800,10 +867,10 @@ public class LpcoDetalhado {
      * Convert the given object to string with each line indented by 4 spaces
      * (except the first line).
      */
-  private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+    private static String toIndentedString(java.lang.Object o) {
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

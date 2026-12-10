@@ -104,5 +104,5 @@ public class RevogacaoItemLpcoRequest {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

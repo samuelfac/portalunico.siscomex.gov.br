@@ -105,12 +105,12 @@ public class PagamentoTaxa {
 
         public String value() {
             return value;
-    }
+        }
 
-    @Override
-    public String toString() {
-        return String.valueOf(value);
-    }
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
 
         public static TipoTaxaEnum fromValue(String v) {
             for (TipoTaxaEnum b : TipoTaxaEnum.values()) {
@@ -222,5 +222,5 @@ public class PagamentoTaxa {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

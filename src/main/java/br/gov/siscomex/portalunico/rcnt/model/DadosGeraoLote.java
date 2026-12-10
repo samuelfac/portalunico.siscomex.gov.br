@@ -17,7 +17,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DadosGeraoLote", propOrder =
-        {"tipoOperacao", "idEvento", "dataHoraOcorrencia", "dataHoraRegistro", "cpfOperadorOcorrencia", "cpfOperadorRegistro", "protocoloEventoRetificadoOuExcluido", "contingencia", "codigoRecinto", "placa", "listaNfe", "declaracaoAduaneira", "listaDeclaracaoAduaneira", "numeroManifesto", "tipoManifesto", "numeroConhecimentoMAWB", "numeroConhecimento", "tipoConhecimento", "numeroRUC", "listaMalas", "cnpjResponsavelAnterior", "codigoRecintoOrigem", "pesoManifesto", "listaVolumesManifesto", "numeroConteiner", "identificacaoUld", "listaChassi", "navio", "iataAeronave", "prefixoAeronave", "viagem", "escala", "aeroportoOrigem", "placaSemirreboque", "listaMercadoriaPerigosa", "perecivel", "cargaSolta", "areaCargaSolta", "indicadorDeRemessaInternacional", "listaCameras", "observacaoRecepcao", "lotes"
+        {"tipoOperacao", "idEvento", "dataHoraOcorrencia", "dataHoraRegistro", "cpfOperadorOcorrencia", "cpfOperadorRegistro", "protocoloEventoRetificadoOuExcluido", "contingencia", "codigoRecinto", "placa", "listaNfe", "declaracaoAduaneira", "listaDeclaracaoAduaneira", "numeroManifesto", "tipoManifesto", "dataEmissaoManifesto", "numeroConhecimentoMAWB", "numeroConhecimento", "tipoConhecimento", "numeroRUC", "listaMalas", "cnpjResponsavelAnterior", "codigoRecintoOrigem", "pesoManifesto", "listaVolumesManifesto", "numeroConteiner", "identificacaoUld", "listaChassi", "navio", "iataAeronave", "prefixoAeronave", "viagem", "escala", "aeroportoOrigem", "placaSemirreboque", "listaMercadoriaPerigosa", "perecivel", "cargaSolta", "areaCargaSolta", "indicadorDeRemessaInternacional", "listaCameras", "observacaoRecepcao", "lotes"
         })
 
 @XmlRootElement(name = "DadosGeraoLote")
@@ -218,6 +218,13 @@ public class DadosGeraoLote {
      **/
     private TipoManifestoEnum tipoManifesto = null;
 
+    @XmlElement(name = "dataEmissaoManifesto")
+    @ApiModelProperty(example = "2020-04-01", value = "Data de emissão do manifesto<br/>Formato: 'yyyy-MM-dd'")
+    /**
+     * Data de emissão do manifesto<br/>Formato: 'yyyy-MM-dd'
+     **/
+    private String dataEmissaoManifesto = null;
+
     @XmlElement(name = "numeroConhecimentoMAWB")
     @ApiModelProperty(example = "0556548723", value = "Identificação do conhecimento MASTER (MAWB), a ser utilizado somente no modal aéreo. <br/>Quando se tratar de um MAWB, esse campo deve ser preenchido, e o campo 'Conhecimento de carga' deve ser deixado vazio. <br/>Quando se tratar de um HAWB, este campo deve ser preenchido com o MASTER (inclusive nos casos de remessa) e o campo 'Conhecimento de carga' <br/> deve ser preenchido com o HOUSE.<br/>Deve ser informado sem caracteres de máscara de formatação. Contudo, será permitido o uso do caractere \"-\".<br/>Tamanho: 100")
     /**
@@ -255,9 +262,9 @@ public class DadosGeraoLote {
     private List<DadosDaMala> listaMalas = null;
 
     @XmlElement(name = "cnpjResponsavelAnterior")
-    @ApiModelProperty(example = "44444444444444", value = "CNPJ do responsável pela carga anteriormente à troca de responsabilidade para o depositário.<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'")
+    @ApiModelProperty(example = "A1B2C3D456EF90", value = "CNPJ do responsável pela carga anteriormente à troca de responsabilidade para o depositário.<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'")
     /**
-     * CNPJ do responsável pela carga anteriormente à troca de responsabilidade para o depositário.<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'
+     * CNPJ do responsável pela carga anteriormente à troca de responsabilidade para o depositário.<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'
      **/
     private String cnpjResponsavelAnterior = null;
 
@@ -613,6 +620,7 @@ public class DadosGeraoLote {
 
     /**
      * Código Siscomex do recinto onde ocorreu o evento a ser transmitido.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -632,6 +640,7 @@ public class DadosGeraoLote {
 
     /**
      * Placa do Veículo (Cavalo-trator/truck/automóvel/locomotiva). Pode ser nulo quando o evento for de exclusão.&lt;br/&gt;Tamanho: 50
+     *
      * @return placa
      **/
     @JsonProperty("placa")
@@ -717,6 +726,7 @@ public class DadosGeraoLote {
 
     /**
      * Número do Manifesto. No caso de MDF-e informar a chave de acesso.&lt;br/&gt;Tamanho: 100
+     *
      * @return numeroManifesto
      **/
     @JsonProperty("numeroManifesto")
@@ -756,7 +766,27 @@ public class DadosGeraoLote {
     }
 
     /**
+     * Data de emissão do manifesto&lt;br/&gt;Formato: &#39;yyyy-MM-dd&#39;
+     *
+     * @return dataEmissaoManifesto
+     **/
+    @JsonProperty("dataEmissaoManifesto")
+    public String getDataEmissaoManifesto() {
+        return dataEmissaoManifesto;
+    }
+
+    public void setDataEmissaoManifesto(String dataEmissaoManifesto) {
+        this.dataEmissaoManifesto = dataEmissaoManifesto;
+    }
+
+    public DadosGeraoLote dataEmissaoManifesto(String dataEmissaoManifesto) {
+        this.dataEmissaoManifesto = dataEmissaoManifesto;
+        return this;
+    }
+
+    /**
      * Identificação do conhecimento MASTER (MAWB), a ser utilizado somente no modal aéreo. &lt;br/&gt;Quando se tratar de um MAWB, esse campo deve ser preenchido, e o campo &#39;Conhecimento de carga&#39; deve ser deixado vazio. &lt;br/&gt;Quando se tratar de um HAWB, este campo deve ser preenchido com o MASTER (inclusive nos casos de remessa) e o campo &#39;Conhecimento de carga&#39; &lt;br/&gt; deve ser preenchido com o HOUSE.&lt;br/&gt;Deve ser informado sem caracteres de máscara de formatação. Contudo, será permitido o uso do caractere \&quot;-\&quot;.&lt;br/&gt;Tamanho: 100
+     *
      * @return numeroConhecimentoMAWB
      **/
     @JsonProperty("numeroConhecimentoMAWB")
@@ -775,6 +805,7 @@ public class DadosGeraoLote {
 
     /**
      * Identificação do conhecimento de carga ou do DSIC. &lt;br/&gt;No modal aéreo, na importação, deve ser preenchido quando se tratar de AWB direto, ou HAWB, ou DSIC. &lt;br/&gt;No modal aéreo, na exportação, não deve ser preenchido.  &lt;br/&gt;No aquaviário deve ser preenchido com CE Mercante na importação e na exportação com o conhecimento internacional ou, quando ainda não emitido, com o CT-e que amparou a chegada da carga. No caso de CT-e informar a chave de acesso.&lt;br/&gt; Deve ser informado sem caracteres de máscara de formatação. Contudo, será permitido o uso do caractere \&quot;-\&quot;. &lt;br/&gt;Tamanho: 100
+     *
      * @return numeroConhecimento
      **/
     @JsonProperty("numeroConhecimento")
@@ -793,6 +824,7 @@ public class DadosGeraoLote {
 
     /**
      * Conforme tabela de domínio Tipo de Conhecimento disponível no &lt;a href&#x3D;https://portalunico.siscomex.gov.br/tabx/#/tabelas rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Portal Único Siscomex.&lt;/a&gt;
+     *
      * @return tipoConhecimento
      **/
     @JsonProperty("tipoConhecimento")
@@ -811,6 +843,7 @@ public class DadosGeraoLote {
 
     /**
      * Número da RUC (Referência Única da Carga) / UCR (Unique Consignment Reference).&lt;br/&gt;Tamanho: 35
+     *
      * @return numeroRUC
      **/
     @JsonProperty("numeroRUC")
@@ -829,6 +862,7 @@ public class DadosGeraoLote {
 
     /**
      * Lista com as malas postais. Utilizar apenas para remessa postal internacional.
+     *
      * @return listaMalas
      **/
     @JsonProperty("listaMalas")
@@ -851,7 +885,8 @@ public class DadosGeraoLote {
     }
 
     /**
-     * CNPJ do responsável pela carga anteriormente à troca de responsabilidade para o depositário.&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;NNNNNNNNNNNNNN&#39;
+     * CNPJ do responsável pela carga anteriormente à troca de responsabilidade para o depositário.&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;AAAAAAAAAAAANN&#39;
+     *
      * @return cnpjResponsavelAnterior
      **/
     @JsonProperty("cnpjResponsavelAnterior")
@@ -870,6 +905,7 @@ public class DadosGeraoLote {
 
     /**
      * Código Siscomex do recinto de origem. No modal aéreo, deve ser preenchido na troca de responsabilidade entre depositários.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecintoOrigem
      **/
     @JsonProperty("codigoRecintoOrigem")
@@ -888,6 +924,7 @@ public class DadosGeraoLote {
 
     /**
      * Peso manifestado total da carga, ou seja, do conhecimento.&lt;br/&gt;&lt;br/&gt;pesoManifesto, até 4 casas decimais.
+     *
      * @return pesoManifesto
      **/
     @JsonProperty("pesoManifesto")
@@ -906,6 +943,7 @@ public class DadosGeraoLote {
 
     /**
      * Lista de Volumes Manifestados
+     *
      * @return listaVolumesManifesto
      **/
     @JsonProperty("listaVolumesManifesto")
@@ -929,6 +967,7 @@ public class DadosGeraoLote {
 
     /**
      * Identificação do número do contêiner.&lt;br/&gt;Tamanho: 200
+     *
      * @return numeroConteiner
      **/
     @JsonProperty("numeroConteiner")
@@ -947,6 +986,7 @@ public class DadosGeraoLote {
 
     /**
      * Identificação da ULD no formato (TTTNNNNNPP) composta pelos seguintes atributos: Tipo de ULD (3 caracteres - TTT), Número da ULD (5 caracteres - NNNNN - Caso o número tenha menos que 5 caracteres, preencher à direita com o caracter especial \&quot;_\&quot;) e Código do proprietário da ULD (2 caracteres - PP).&lt;br/&gt;Tamanho: 10
+     *
      * @return identificacaoUld
      **/
     @JsonProperty("identificacaoUld")
@@ -965,6 +1005,7 @@ public class DadosGeraoLote {
 
     /**
      * Lista de Chassis. Informar todos os chassis das mercadorias, inclusive o tipo meios próprios (Impo/Expo ônibus, cavalo-trator, semirreboque...). &lt;br/&gt;&lt;br/&gt;Tamanho: 50
+     *
      * @return listaChassi
      **/
     @JsonProperty("listaChassi")
@@ -988,6 +1029,7 @@ public class DadosGeraoLote {
 
     /**
      * Get navio
+     *
      * @return navio
      **/
     @JsonProperty("navio")
@@ -1006,6 +1048,7 @@ public class DadosGeraoLote {
 
     /**
      * Código IATA da aeronave&lt;br/&gt;Tamanho: 50
+     *
      * @return iataAeronave
      **/
     @JsonProperty("iataAeronave")
@@ -1024,6 +1067,7 @@ public class DadosGeraoLote {
 
     /**
      * Prefixo da Aeronave&lt;br/&gt;Tamanho: 20
+     *
      * @return prefixoAeronave
      **/
     @JsonProperty("prefixoAeronave")
@@ -1042,6 +1086,7 @@ public class DadosGeraoLote {
 
     /**
      * Identificação da viagem.&lt;br/&gt;Tamanho: 20&lt;br/&gt;No aéreo a composição da viagem é: vôo + data da partida prevista + aeroporto da partida.No aquaviário também deve ser informado o campo viagem no formato disponível.
+     *
      * @return viagem
      **/
     @JsonProperty("viagem")
@@ -1060,6 +1105,7 @@ public class DadosGeraoLote {
 
     /**
      * Escala&lt;br/&gt;Tamanho: 20
+     *
      * @return escala
      **/
     @JsonProperty("escala")
@@ -1078,6 +1124,7 @@ public class DadosGeraoLote {
 
     /**
      * Aeroporto de origem da carga - Código IATA&lt;br/&gt;Tamanho: 3
+     *
      * @return aeroportoOrigem
      **/
     @JsonProperty("aeroportoOrigem")
@@ -1096,6 +1143,7 @@ public class DadosGeraoLote {
 
     /**
      * Placa semirreboque/vagão.&lt;br/&gt;Tamanho: 50
+     *
      * @return placaSemirreboque
      **/
     @JsonProperty("placaSemirreboque")
@@ -1114,6 +1162,7 @@ public class DadosGeraoLote {
 
     /**
      * Lista de códigos da mercadoria perigosa.
+     *
      * @return listaMercadoriaPerigosa
      **/
     @JsonProperty("listaMercadoriaPerigosa")
@@ -1137,6 +1186,7 @@ public class DadosGeraoLote {
 
     /**
      * Mercadoria Perecível&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return perecivel
      **/
     @JsonProperty("perecivel")
@@ -1155,6 +1205,7 @@ public class DadosGeraoLote {
 
     /**
      * Carga Solta&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return cargaSolta
      **/
     @JsonProperty("cargaSolta")
@@ -1173,6 +1224,7 @@ public class DadosGeraoLote {
 
     /**
      * Identificação da área de controle de carga solta. Usar o protocolo do evento de georreferenciamento.&lt;br/&gt;Tamanho: 36
+     *
      * @return areaCargaSolta
      **/
     @JsonProperty("areaCargaSolta")
@@ -1214,6 +1266,7 @@ public class DadosGeraoLote {
 
     /**
      * Lista de identificação das câmeras. Usar o protocolo do evento de georreferenciamento para indicar, nesta lista, todas as câmeras que cobrem a área.
+     *
      * @return listaCameras
      **/
     @JsonProperty("listaCameras")
@@ -1237,6 +1290,7 @@ public class DadosGeraoLote {
 
     /**
      * Observações da recepção da carga&lt;br/&gt;Tamanho: 200
+     *
      * @return observacaoRecepcao
      **/
     @JsonProperty("observacaoRecepcao")
@@ -1255,6 +1309,7 @@ public class DadosGeraoLote {
 
     /**
      * Lista de lotes
+     *
      * @return lotes
      **/
     @JsonProperty("lotes")
@@ -1296,6 +1351,7 @@ public class DadosGeraoLote {
                 "    listaDeclaracaoAduaneira: " + toIndentedString(listaDeclaracaoAduaneira) + "\n" +
                 "    numeroManifesto: " + toIndentedString(numeroManifesto) + "\n" +
                 "    tipoManifesto: " + toIndentedString(tipoManifesto) + "\n" +
+                "    dataEmissaoManifesto: " + toIndentedString(dataEmissaoManifesto) + "\n" +
                 "    numeroConhecimentoMAWB: " + toIndentedString(numeroConhecimentoMAWB) + "\n" +
                 "    numeroConhecimento: " + toIndentedString(numeroConhecimento) + "\n" +
                 "    tipoConhecimento: " + toIndentedString(tipoConhecimento) + "\n" +
@@ -1330,11 +1386,11 @@ public class DadosGeraoLote {
     /**
      * Convert the given object to string with each line indented by 4 spaces
      * (except the first line).
-   */
-  private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+     */
+    private static String toIndentedString(java.lang.Object o) {
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

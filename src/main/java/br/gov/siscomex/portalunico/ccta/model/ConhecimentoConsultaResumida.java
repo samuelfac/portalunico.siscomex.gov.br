@@ -412,6 +412,7 @@ public class ConhecimentoConsultaResumida {
 
     /**
      * Lista de recepções com avarias agrupadas por recinto aduaneiro&lt;br/&gt;
+     *
      * @return recepcoesComAvarias
      **/
     @JsonProperty("recepcoesComAvarias")
@@ -454,6 +455,7 @@ public class ConhecimentoConsultaResumida {
 
     /**
      * Tipo de carga.
+     *
      * @return tipo
      **/
     @JsonProperty("tipo")
@@ -475,6 +477,7 @@ public class ConhecimentoConsultaResumida {
 
     /**
      * Lista contendo as viagens às quais a carga está associada&lt;br/&gt;
+     *
      * @return viagensAssociadas
      **/
     @JsonProperty("viagensAssociadas")
@@ -528,5 +531,5 @@ public class ConhecimentoConsultaResumida {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

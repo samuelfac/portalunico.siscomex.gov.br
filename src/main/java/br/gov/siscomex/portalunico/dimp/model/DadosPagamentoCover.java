@@ -13,7 +13,7 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DadosPagamentoCover", propOrder =
-        {"dataPagamento", "codigoReceita", "banco", "agencia", "conta", "tributo", "valor", "juros"
+        {"dataPagamento", "codigoReceita", "banco", "agencia", "conta", "tributo", "valor", "juros", "multaMora", "multaOficio"
         })
 
 @XmlRootElement(name = "DadosPagamentoCover")
@@ -74,6 +74,16 @@ public class DadosPagamentoCover {
     @ApiModelProperty(value = "")
     @Valid
     private JurosPagamentoCover juros = null;
+
+    @XmlElement(name = "multaMora")
+    @ApiModelProperty(value = "")
+    @Valid
+    private MultaMoraPagamentoCover multaMora = null;
+
+    @XmlElement(name = "multaOficio")
+    @ApiModelProperty(value = "")
+    @Valid
+    private MultaOficioPagamentoCover multaOficio = null;
 
     /**
      * Data e hora do pagamento.&lt;br&gt;Formato: &#39;yyyy-MM-dd&#39;T&#39;HH:mm:ssZ&#39;
@@ -191,6 +201,7 @@ public class DadosPagamentoCover {
 
     /**
      * Valor pago.&lt;br&gt;Tamanho: 17,2&lt;br&gt;Formato: Decimal, com até 2 casas decimais separadas por ponto.
+     *
      * @return valor
      **/
     @JsonProperty("valor")
@@ -226,6 +237,44 @@ public class DadosPagamentoCover {
         return this;
     }
 
+    /**
+     * Get multaMora
+     *
+     * @return multaMora
+     **/
+    @JsonProperty("multaMora")
+    public MultaMoraPagamentoCover getMultaMora() {
+        return multaMora;
+    }
+
+    public void setMultaMora(MultaMoraPagamentoCover multaMora) {
+        this.multaMora = multaMora;
+    }
+
+    public DadosPagamentoCover multaMora(MultaMoraPagamentoCover multaMora) {
+        this.multaMora = multaMora;
+        return this;
+    }
+
+    /**
+     * Get multaOficio
+     *
+     * @return multaOficio
+     **/
+    @JsonProperty("multaOficio")
+    public MultaOficioPagamentoCover getMultaOficio() {
+        return multaOficio;
+    }
+
+    public void setMultaOficio(MultaOficioPagamentoCover multaOficio) {
+        this.multaOficio = multaOficio;
+    }
+
+    public DadosPagamentoCover multaOficio(MultaOficioPagamentoCover multaOficio) {
+        this.multaOficio = multaOficio;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -239,6 +288,8 @@ public class DadosPagamentoCover {
                 "    tributo: " + toIndentedString(tributo) + "\n" +
                 "    valor: " + toIndentedString(valor) + "\n" +
                 "    juros: " + toIndentedString(juros) + "\n" +
+                "    multaMora: " + toIndentedString(multaMora) + "\n" +
+                "    multaOficio: " + toIndentedString(multaOficio) + "\n" +
                 "}";
         return sb;
     }

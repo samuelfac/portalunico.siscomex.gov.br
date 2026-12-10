@@ -15,7 +15,7 @@ import java.math.BigDecimal;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "EstoqueConsultaDetalhada", propOrder =
-        {"cnpjResponsavelAtual", "dataHoraSituacaoAtual", "identificacaoViagem", "numeroDocumentoSaida", "pesoBrutoEstoque", "quantidadeVolumesEstoque", "recintoAduaneiro", "situacaoAtual", "tipoDocumentoSaida", "unidadeRfb"
+        {"cnpjResponsavelAtual", "dataHoraSituacaoAtual", "identificacaoViagem", "numeroDocumentoSaida", "pesoBrutoEstoque", "placa", "quantidadeVolumesEstoque", "recintoAduaneiro", "situacaoAtual", "situacaoCarregamento", "tipoDocumentoSaida", "unidadeRfb"
         })
 
 @XmlRootElement(name = "EstoqueConsultaDetalhada")
@@ -57,6 +57,13 @@ public class EstoqueConsultaDetalhada {
      **/
     private BigDecimal pesoBrutoEstoque = null;
 
+    @XmlElement(name = "placa")
+    @ApiModelProperty(value = "Placa do veiculo que está carregando o estoque (Situação Carregada)")
+    /**
+     * Placa do veiculo que está carregando o estoque (Situação Carregada)
+     **/
+    private String placa = null;
+
     @XmlElement(name = "quantidadeVolumesEstoque")
     @ApiModelProperty(example = "780.348", value = "Quantidade total de volumes transportados. Quando for granel, aqui constará o peso do produto<br/>Tamanho: 10,3<br/> Formato: Decimal, com até 3 casas decimais separadas por ponto. ")
     @Valid
@@ -78,6 +85,56 @@ public class EstoqueConsultaDetalhada {
      * Descrição da situação do estoque da carga<br/>
      **/
     private String situacaoAtual = null;
+
+
+    @XmlType(name = "SituacaoCarregamentoEnum")
+    @XmlEnum(String.class)
+    public enum SituacaoCarregamentoEnum {
+
+        @XmlEnumValue("N")
+        @JsonProperty("N")
+        N("N"),
+
+        @XmlEnumValue("C")
+        @JsonProperty("C")
+        C("C"),
+
+        @XmlEnumValue("D")
+        @JsonProperty("D")
+        D("D");
+
+
+        private final String value;
+
+        SituacaoCarregamentoEnum(String v) {
+            value = v;
+        }
+
+        public String value() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static SituacaoCarregamentoEnum fromValue(String v) {
+            for (SituacaoCarregamentoEnum b : SituacaoCarregamentoEnum.values()) {
+                if (String.valueOf(b.value).equals(v)) {
+                    return b;
+                }
+            }
+            throw new IllegalArgumentException("Unexpected value '" + v + "' to SituacaoCarregamentoEnum");
+        }
+    }
+
+    @XmlElement(name = "situacaoCarregamento")
+    @ApiModelProperty(example = "N", value = "Indicador que relata a situação do carregamento. (N - Não se aplica, C - Carregada, D - Descarregada)")
+    /**
+     * Indicador que relata a situação do carregamento. (N - Não se aplica, C - Carregada, D - Descarregada)
+     **/
+    private SituacaoCarregamentoEnum situacaoCarregamento = null;
 
 
     @XmlType(name = "TipoDocumentoSaidaEnum")
@@ -304,6 +361,25 @@ public class EstoqueConsultaDetalhada {
     }
 
     /**
+     * Placa do veiculo que está carregando o estoque (Situação Carregada)
+     *
+     * @return placa
+     **/
+    @JsonProperty("placa")
+    public String getPlaca() {
+        return placa;
+    }
+
+    public void setPlaca(String placa) {
+        this.placa = placa;
+    }
+
+    public EstoqueConsultaDetalhada placa(String placa) {
+        this.placa = placa;
+        return this;
+    }
+
+    /**
      * Quantidade total de volumes transportados. Quando for granel, aqui constará o peso do produto&lt;br/&gt;Tamanho: 10,3&lt;br/&gt; Formato: Decimal, com até 3 casas decimais separadas por ponto.
      *
      * @return quantidadeVolumesEstoque
@@ -361,6 +437,28 @@ public class EstoqueConsultaDetalhada {
     }
 
     /**
+     * Indicador que relata a situação do carregamento. (N - Não se aplica, C - Carregada, D - Descarregada)
+     *
+     * @return situacaoCarregamento
+     **/
+    @JsonProperty("situacaoCarregamento")
+    public String getSituacaoCarregamento() {
+        if (situacaoCarregamento == null) {
+            return null;
+        }
+        return situacaoCarregamento.value();
+    }
+
+    public void setSituacaoCarregamento(SituacaoCarregamentoEnum situacaoCarregamento) {
+        this.situacaoCarregamento = situacaoCarregamento;
+    }
+
+    public EstoqueConsultaDetalhada situacaoCarregamento(SituacaoCarregamentoEnum situacaoCarregamento) {
+        this.situacaoCarregamento = situacaoCarregamento;
+        return this;
+    }
+
+    /**
      * Tipo de documento de saída&lt;p&gt;Os documentos podem ser:&lt;/p&gt;10 – DI&lt;br/&gt;11 – Processo Digital/Processo Dossiê&lt;br/&gt;12 – E-DMOV&lt;br/&gt;20 – Outros&lt;br/&gt;21 – PMB&lt;br/&gt;22 – PDE/TR&lt;br/&gt;23 – DSI Eletrônica&lt;br/&gt;24 – DSI Formulário&lt;br/&gt;30 – DTA - Entrada comum&lt;br/&gt;31 – DTA - Entrada especial - bagagem desacompanhada&lt;br/&gt;32 – DTA - Entrada especial - mala diplomática&lt;br/&gt;33 – DTA - Entrada especial - urna funerária&lt;br/&gt;34 – DTA - Entrada especial - outras&lt;br/&gt;35 – DTA - Passagem comum&lt;br/&gt;36 – DTA - Passagem especial - bagagem desacompanhada&lt;br/&gt;37 – DTA - Passagem especial - mala diplomática&lt;br/&gt;38 – DTA - Passagem especial - partes e peças&lt;br/&gt;39 – DTA - Passagem especial - urna funerária&lt;br/&gt;40 – DTA - Passagem especial - outras&lt;br/&gt;50 – DTI&lt;br/&gt;99 – DUIMP&lt;br/&gt;
      *
      * @return tipoDocumentoSaida
@@ -384,6 +482,7 @@ public class EstoqueConsultaDetalhada {
 
     /**
      * Código da UL&lt;br/&gt; Tamanho: 7&lt;br/&gt; Formato: AAAAAAA
+     *
      * @return unidadeRfb
      **/
     @JsonProperty("unidadeRfb")
@@ -410,9 +509,11 @@ public class EstoqueConsultaDetalhada {
                 "    identificacaoViagem: " + toIndentedString(identificacaoViagem) + "\n" +
                 "    numeroDocumentoSaida: " + toIndentedString(numeroDocumentoSaida) + "\n" +
                 "    pesoBrutoEstoque: " + toIndentedString(pesoBrutoEstoque) + "\n" +
+                "    placa: " + toIndentedString(placa) + "\n" +
                 "    quantidadeVolumesEstoque: " + toIndentedString(quantidadeVolumesEstoque) + "\n" +
                 "    recintoAduaneiro: " + toIndentedString(recintoAduaneiro) + "\n" +
                 "    situacaoAtual: " + toIndentedString(situacaoAtual) + "\n" +
+                "    situacaoCarregamento: " + toIndentedString(situacaoCarregamento) + "\n" +
                 "    tipoDocumentoSaida: " + toIndentedString(tipoDocumentoSaida) + "\n" +
                 "    unidadeRfb: " + toIndentedString(unidadeRfb) + "\n" +
                 "}";

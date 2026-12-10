@@ -386,6 +386,7 @@ public class DadosDaInspeoNoInvasiva {
 
     /**
      * Código Siscomex do recinto onde ocorreu o evento a ser transmitido.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -429,6 +430,7 @@ public class DadosDaInspeoNoInvasiva {
 
     /**
      * Lista de Chassis. Informar todos os chassis das mercadorias, inclusive o tipo meios próprios (Impo/Expo ônibus, cavalo-trator, semirreboque...).
+     *
      * @return listaChassis
      **/
     @JsonProperty("listaChassis")
@@ -452,6 +454,7 @@ public class DadosDaInspeoNoInvasiva {
 
     /**
      * Lista de chaves das NFE que amparam o transporte.
+     *
      * @return listaNfe
      **/
     @JsonProperty("listaNfe")
@@ -475,6 +478,7 @@ public class DadosDaInspeoNoInvasiva {
 
     /**
      * Lista de identificadores de Carga.
+     *
      * @return listaCarga
      **/
     @JsonProperty("listaCarga")
@@ -546,6 +550,7 @@ public class DadosDaInspeoNoInvasiva {
 
     /**
      * Placa do veículo (Cavalo-trator/truck/locomotiva).&lt;br/&gt;Tamanho: 50
+     *
      * @return placa
      **/
     @JsonProperty("placa")
@@ -564,6 +569,7 @@ public class DadosDaInspeoNoInvasiva {
 
     /**
      * Captura automática da placa. Indica se a placa foi obtida via OCR (Optical Character Recognition)&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório que o atributo &#39;ocrPlaca&#39; seja informado quando o atributo &#39;placa&#39; for informado.
+     *
      * @return ocrPlaca
      **/
     @JsonProperty("ocrPlaca")
@@ -582,6 +588,7 @@ public class DadosDaInspeoNoInvasiva {
 
     /**
      * Vazio.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não Pode ser nulo quando o evento for de exclusão.
+     *
      * @return vazio
      **/
     @JsonProperty("vazio")
@@ -601,6 +608,7 @@ public class DadosDaInspeoNoInvasiva {
 
     /**
      * Get imagemScanner
+     *
      * @return imagemScanner
      **/
     @JsonProperty("imagemScanner")
@@ -620,6 +628,7 @@ public class DadosDaInspeoNoInvasiva {
 
     /**
      * Arquivo gerado que acompanha a imagem do scanner, geralmente um xml&lt;br/&gt;Tamanho: 14000
+     *
      * @return arquivoMetadados
      **/
     @JsonProperty("arquivoMetadados")
@@ -638,6 +647,7 @@ public class DadosDaInspeoNoInvasiva {
 
     /**
      * Identificação do scanner. Usar o protocolo do evento de georreferenciamento relativo ao scanner. Pode ser nulo quando o evento for de exclusão.&lt;br/&gt;Tamanho: 36
+     *
      * @return scanner
      **/
     @JsonProperty("scanner")
@@ -657,6 +667,7 @@ public class DadosDaInspeoNoInvasiva {
 
     /**
      * Lista de identificação das câmeras. Usar o protocolo do evento de georreferenciamento para indicar, nesta lista, todas as câmeras que cobrem a área onde foi realizado o escaneamento.
+     *
      * @return listaCameras
      **/
     @JsonProperty("listaCameras")
@@ -714,9 +725,9 @@ public class DadosDaInspeoNoInvasiva {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

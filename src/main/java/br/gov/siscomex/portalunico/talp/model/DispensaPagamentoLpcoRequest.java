@@ -136,5 +136,5 @@ public class DispensaPagamentoLpcoRequest {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

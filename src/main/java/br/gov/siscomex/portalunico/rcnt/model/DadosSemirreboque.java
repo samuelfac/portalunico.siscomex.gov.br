@@ -96,9 +96,9 @@ public class DadosSemirreboque {
     private List<DadosCliente> listaCliente = null;
 
     @XmlElement(name = "cnpjEstabelecimentoEstufagem")
-    @ApiModelProperty(example = "44444444444444", value = "CNPJ do estabelecimento onde a carga foi estufada.<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'")
+    @ApiModelProperty(example = "A1B2C3D456EF90", value = "CNPJ do estabelecimento onde a carga foi estufada.<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'")
     /**
-     * CNPJ do estabelecimento onde a carga foi estufada.<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'
+     * CNPJ do estabelecimento onde a carga foi estufada.<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'
      **/
     private String cnpjEstabelecimentoEstufagem = null;
 
@@ -279,6 +279,7 @@ public class DadosSemirreboque {
 
     /**
      * Lista de navios.
+     *
      * @return listaNavio
      **/
     @JsonProperty("listaNavio")
@@ -302,6 +303,7 @@ public class DadosSemirreboque {
 
     /**
      * Lista de clientes.
+     *
      * @return listaCliente
      **/
     @JsonProperty("listaCliente")
@@ -324,7 +326,7 @@ public class DadosSemirreboque {
     }
 
     /**
-     * CNPJ do estabelecimento onde a carga foi estufada.&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;NNNNNNNNNNNNNN&#39;
+     * CNPJ do estabelecimento onde a carga foi estufada.&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;AAAAAAAAAAAANN&#39;
      *
      * @return cnpjEstabelecimentoEstufagem
      **/
@@ -387,9 +389,9 @@ public class DadosSemirreboque {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

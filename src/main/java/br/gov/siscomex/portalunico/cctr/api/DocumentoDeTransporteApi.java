@@ -23,7 +23,7 @@ import javax.ws.rs.QueryParam;
 /**
  * CCT Exportação
  *
- * <p><h4>Introdu&ccedil;&atilde;o</h4>  <p>Bem-vindo &agrave; Application Programming Interface (API) do sistema Pucomex - Controle de Cargas e Transito Exporta&ccedil;&atilde;o.<br>Sistema desenvolvido para simplificar o controle de carga e trânsito no processo de Exportação, dando uma única solução e um único fluxo para qualquer tipo de carga e qualquer modal de transporte.  Facilita a organização e realização da recepção, consolidação, trânsito, entrega, carregamento e manifestação de cargas.</p>  <h4>URLs de Acesso</h4>  <p>Para utilizar os servi&ccedil;os dispon&iacute;veis nessa API deve-se seguir o seguinte padr&atilde;o de URL:</p>  <p><em>https://{ambiente}/<strong>cct</strong>/api/{servi&ccedil;o}</em></p>  <p>Onde, em <strong>{ambiente}</strong> deve-se informar o ambiente desejado dentro os ambientes dispon&iacute;veis na tabela abaixo e em <strong>{servi&ccedil;o}</strong> utilizar a URI do servi&ccedil;o desejado.</p>    <style type=\"text/css\">  .tg  {border-collapse:collapse;border-color:#bbb;border-spacing:0;width: 604px;}  .tg td{background-color:#E0FFEB;border-color:#bbb;border-style:solid;border-width:1px;color:#594F4F;    font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;word-break:normal;}  .tg th{background-color:#9DE0AD;border-color:#bbb;border-style:solid;border-width:1px;color:#493F3F;    font-family:Arial, sans-serif;font-size:14px;font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}  .tg .tg-cabecalho{text-align:left;vertical-align:top}  .tg .tg-corpo{border-color:inherit;text-align:left;vertical-align:top}  </style>    <table class=\"tg\" style=\"width: 604px;\">  <thead>    <tr>      <th class=\"tg-cabecalho\"><span style=\"font-weight:bold\">Nome do Ambiente</span></th>      <th class=\"tg-cabecalho\"><span style=\"font-weight:bold\">URL de acesso</span></th>    </tr>  </thead>  <tbody>    <tr>      <td class=\"tg-corpo\">Ambiente de Validação da Empresas</td>      <td class=\"tg-corpo\">val.portalunico.siscomex.gov.br</td>    </tr>    <tr>      <td class=\"\\tg-corpo\">Ambiente de Produção</td>      <td class=\"\\tg-corpo\">portalunico.siscomex.gov.br</td>    </tr>  </tbody>  </table>    <p>&nbsp;</p>  <p><strong>Exemplo:</strong> Para o servi&ccedil;o \"Recepções de Nota Fiscal Eletrônica\" a URI &eacute; \"ext/carga/recepcao-nfe\".</p>  <p>Logo, abaixo temos um exemplo de URL completa considerando o ambiente de Valida&ccedil;&atilde;o, consumindo este servi&ccedil;o </p>  <p><em>https://val.portalunico.siscomex.gov.br/cct/ext/carga/recepcao-nfe</em></p>  
+ * <p><h4>Introdu&ccedil;&atilde;o</h4>  <p>Bem-vindo &agrave; Application Programming Interface (API) do sistema Pucomex - Controle de Cargas e Transito Exporta&ccedil;&atilde;o.<br>Sistema desenvolvido para simplificar o controle de carga e trânsito no processo de Exportação, dando uma única solução e um único fluxo para qualquer tipo de carga e qualquer modal de transporte.  Facilita a organização e realização da recepção, consolidação, trânsito, entrega, carregamento e manifestação de cargas.</p>  <h4>URLs de Acesso</h4>  <p>Para utilizar os servi&ccedil;os dispon&iacute;veis nessa API deve-se seguir o seguinte padr&atilde;o de URL:</p>  <p><em>https://{ambiente}/<strong>cct</strong>/api/{servi&ccedil;o}</em></p>  <p>Onde, em <strong>{ambiente}</strong> deve-se informar o ambiente desejado dentro os ambientes dispon&iacute;veis na tabela abaixo e em <strong>{servi&ccedil;o}</strong> utilizar a URI do servi&ccedil;o desejado.</p>    <style type=\"text/css\">  .tg  {border-collapse:collapse;border-color:#bbb;border-spacing:0;width: 604px;}  .tg td{background-color:#E0FFEB;border-color:#bbb;border-style:solid;border-width:1px;color:#594F4F;    font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;word-break:normal;}  .tg th{background-color:#9DE0AD;border-color:#bbb;border-style:solid;border-width:1px;color:#493F3F;    font-family:Arial, sans-serif;font-size:14px;font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}  .tg .tg-cabecalho{text-align:left;vertical-align:top}  .tg .tg-corpo{border-color:inherit;text-align:left;vertical-align:top}  </style>    <table class=\"tg\" style=\"width: 604px;\">  <thead>    <tr>      <th class=\"tg-cabecalho\"><span style=\"font-weight:bold\">Nome do Ambiente</span></th>      <th class=\"tg-cabecalho\"><span style=\"font-weight:bold\">URL de acesso</span></th>    </tr>  </thead>  <tbody>    <tr>      <td class=\"tg-corpo\">Ambiente de Validação da Empresas</td>      <td class=\"tg-corpo\">val.portalunico.siscomex.gov.br</td>    </tr>    <tr>      <td class=\"\\tg-corpo\">Ambiente de Produção</td>      <td class=\"\\tg-corpo\">portalunico.siscomex.gov.br</td>    </tr>  </tbody>  </table>    <p>&nbsp;</p>  <p><strong>Exemplo:</strong> Para o servi&ccedil;o \"Recepções de Nota Fiscal Eletrônica\" a URI &eacute; \"ext/carga/recepcao-nfe\".</p>  <p>Logo, abaixo temos um exemplo de URL completa considerando o ambiente de Valida&ccedil;&atilde;o, consumindo este servi&ccedil;o </p>  <p><em>https://val.portalunico.siscomex.gov.br/cct/ext/carga/recepcao-nfe</em></p>
  *
  */
 @Path("/")
@@ -32,7 +32,7 @@ public interface DocumentoDeTransporteApi {
 
     /**
      * Consultar uma lista de Documento de Transporte do tipo DAT
-     *
+     * <p>
      * &lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/consultar-dat/\&quot;&gt;Exemplos de Respostas da Consulta DAT&lt;/a&gt;&lt;/p&gt;
      *
      */
@@ -52,7 +52,7 @@ public interface DocumentoDeTransporteApi {
 
     /**
      * Consultar uma lista de Documento de Transporte do tipo DTAI
-     *
+     * <p>
      * &lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/consultar-dtai/\&quot;&gt;Exemplos de Respostas da Consulta DTAI&lt;/a&gt;&lt;/p&gt;
      *
      */
@@ -72,7 +72,7 @@ public interface DocumentoDeTransporteApi {
 
     /**
      * Consultar uma lista de Documento de Transporte do tipo MIC-DTA
-     *
+     * <p>
      * &lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/consultar-mic/\&quot;&gt;Exemplos de Respostas da Consulta MIC&lt;/a&gt;&lt;/p&gt;
      *
      */
@@ -92,7 +92,7 @@ public interface DocumentoDeTransporteApi {
 
     /**
      * Consultar uma lista de Documento de Transporte do tipo TIF-DTA
-     *
+     * <p>
      * &lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/consultar-tif-dta/\&quot;&gt;Exemplos de Respostas da Consulta TIF-DTA&lt;/a&gt;&lt;/p&gt;
      *
      */
@@ -111,15 +111,15 @@ public interface DocumentoDeTransporteApi {
     ListaDocumentosTransporte consultarDocumentoTransporteTIF(@NotNull @ApiParam(value = "Lista de TIF (número do documento,data de emissão) separados por |<br>Tamanho mínimo: 5<br>Tamanho Máximo: 15<br>Formato: AAAAAAAAAAAAAAA<br>ex: 2344234324,08-06-2020|TIF22ABR01,14-05-2022|...", required = true) @QueryParam("documentos") String documentos, @ApiParam(value = "JSON Web Token (JWT) contendo as informações do usuário. Este token é recuperado no parâmetro Set-Token no response da autenticação.", required = true) @HeaderParam("Authorization") String authorization, @ApiParam(value = "Token de prevenção contra ataques CSRF. Este token é recuperado no parâmetro X-CSRF-Token no response da autenticação.", required = true) @HeaderParam("X-CSRF-Token") String xCSRFToken);
 
     /**
-     * Entregar de Documento de Transporte
-     *
-     * &lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/entrega-documento-transporte/\&quot;&gt;Exemplos de Entregas de Documentos de Transporte&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;a href&#x3D;\&quot;../../pages/exemplos/cctr/xsd-cct-exp.zip\&quot;&gt;XSD para download&lt;/a&gt;&lt;/p&gt;
+     * Entregar Documento de Transporte
+     * <p>
+     * &lt;p&gt;O documento de transporte pode ser identificado pela identificação, pelo tipo e pela data de emissão do documento ou, no caso do MIC/DTA, pelo número do RUT (&lt;code&gt;numeroRUT&lt;/code&gt;), que não é um novo tipo de documento de transporte.&lt;/p&gt;&lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/entrega-documento-transporte/\&quot;&gt;Exemplos de Entregas de Documentos de Transporte&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;a href&#x3D;\&quot;../../pages/exemplos/cctr/xsd-cct-exp.zip\&quot;&gt;XSD para download&lt;/a&gt;&lt;/p&gt;
      *
      */
     @POST
     @Path("/ext/documento-transporte/entrega-documento-transporte")
     @Consumes({"application/xml"})
-    @ApiOperation(value = "Entregar de Documento de Transporte", notes = "<p><a rel=\"noopener noreferrer\" target=\"_blank\" href=\"../../pages/exemplos/cctr/entrega-documento-transporte/\">Exemplos de Entregas de Documentos de Transporte</a><br><br><a href=\"../../pages/exemplos/cctr/xsd-cct-exp.zip\">XSD para download</a></p>", tags = {"Documento de Transporte"})
+    @ApiOperation(value = "Entregar Documento de Transporte", notes = "<p>O documento de transporte pode ser identificado pela identificação, pelo tipo e pela data de emissão do documento ou, no caso do MIC/DTA, pelo número do RUT (<code>numeroRUT</code>), que não é um novo tipo de documento de transporte.</p><p><a rel=\"noopener noreferrer\" target=\"_blank\" href=\"../../pages/exemplos/cctr/entrega-documento-transporte/\">Exemplos de Entregas de Documentos de Transporte</a><br><br><a href=\"../../pages/exemplos/cctr/xsd-cct-exp.zip\">XSD para download</a></p>", tags = {"Documento de Transporte"})
     @ApiResponses(value = {
             @ApiResponse(code = 201, message = "Operação realizada com sucesso"),
             @ApiResponse(code = 400, message = "XML não atende as especificações definidas no XSD (requisições com envio de arquivos xml)"),
@@ -132,7 +132,7 @@ public interface DocumentoDeTransporteApi {
 
     /**
      * Manifestar trânsito nacional (DAT)
-     *
+     * <p>
      * &lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/manifestacao-dat/\&quot;&gt;Exemplos de Manifestação de DAT&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;a href&#x3D;\&quot;../../pages/exemplos/cctr/xsd-cct-exp.zip\&quot;&gt;XSD para download&lt;/a&gt;&lt;/p&gt;
      *
      */
@@ -152,14 +152,14 @@ public interface DocumentoDeTransporteApi {
 
     /**
      * Recepcionar Documento de Transporte
-     *
-     * &lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/recepcao-documento-transporte/\&quot;&gt;Exemplos de Recepções de Documentos de Transporte&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;a href&#x3D;\&quot;../../pages/exemplos/cctr/xsd-cct-exp.zip\&quot;&gt;XSD para download&lt;/a&gt;&lt;/p&gt;
+     * <p>
+     * &lt;p&gt;O documento de transporte pode ser identificado pela identificação, pelo tipo e pela data de emissão do documento ou, no caso do MIC/DTA, pelo número do RUT (&lt;code&gt;numeroRUT&lt;/code&gt;), que não é um novo tipo de documento de transporte.&lt;/p&gt;&lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/recepcao-documento-transporte/\&quot;&gt;Exemplos de Recepções de Documentos de Transporte&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;a href&#x3D;\&quot;../../pages/exemplos/cctr/xsd-cct-exp.zip\&quot;&gt;XSD para download&lt;/a&gt;&lt;/p&gt;
      *
      */
     @POST
     @Path("/ext/documento-transporte/recepcao-documento-transporte")
     @Consumes({"application/xml"})
-    @ApiOperation(value = "Recepcionar Documento de Transporte", notes = "<p><a rel=\"noopener noreferrer\" target=\"_blank\" href=\"../../pages/exemplos/cctr/recepcao-documento-transporte/\">Exemplos de Recepções de Documentos de Transporte</a><br><br><a href=\"../../pages/exemplos/cctr/xsd-cct-exp.zip\">XSD para download</a></p>", tags = {"Documento de Transporte"})
+    @ApiOperation(value = "Recepcionar Documento de Transporte", notes = "<p>O documento de transporte pode ser identificado pela identificação, pelo tipo e pela data de emissão do documento ou, no caso do MIC/DTA, pelo número do RUT (<code>numeroRUT</code>), que não é um novo tipo de documento de transporte.</p><p><a rel=\"noopener noreferrer\" target=\"_blank\" href=\"../../pages/exemplos/cctr/recepcao-documento-transporte/\">Exemplos de Recepções de Documentos de Transporte</a><br><br><a href=\"../../pages/exemplos/cctr/xsd-cct-exp.zip\">XSD para download</a></p>", tags = {"Documento de Transporte"})
     @ApiResponses(value = {
             @ApiResponse(code = 201, message = "Operação realizada com sucesso"),
             @ApiResponse(code = 400, message = "XML não atende as especificações definidas no XSD (requisições com envio de arquivos xml)"),
@@ -172,14 +172,14 @@ public interface DocumentoDeTransporteApi {
 
     /**
      * Recepcionar Documento de Transporte
-     *
-     * &lt;p&gt;Recomendamos a utilização da &lt;strong&gt;Recepção Assíncrona&lt;/strong&gt; para o documento MIC/DTA que possui uma quantidade elevada de itens de nota fiscal a serem processados, ou seja, com valor estimado, em testes de stress, superior a 500 itens. Isso porque o processo antigo, realizado de forma síncrona e imediata, muitas vezes impede sua conclusão. Nesse caso, sugerimos o uso deste endereço de &lt;strong&gt;&lt;em&gt;recepção em segundo plano&lt;/em&gt; (Recepção Assíncrona)&lt;/strong&gt; para garantir a conclusão bem-sucedida do processo.&lt;/p&gt;&lt;p&gt;Além disso, para minimizar impactos na utilização da &lt;strong&gt;Recepção Assíncrona por MIC/DTA&lt;/strong&gt;, optamos por manter o mesmo padrão de envio de XML utilizado na &lt;strong&gt;Recepção Síncrona&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/recepcao-documento-transporte/\&quot;&gt;Exemplos de Recepções de Documentos de Transporte&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;a href&#x3D;\&quot;../../pages/exemplos/cctr/xsd-cct-exp.zip\&quot;&gt;XSD para download&lt;/a&gt;&lt;/p&gt;
+     * <p>
+     * &lt;p&gt;Recomendamos a utilização da &lt;strong&gt;Recepção Assíncrona&lt;/strong&gt; para o documento MIC/DTA que possui uma quantidade elevada de itens de nota fiscal a serem processados, ou seja, com valor estimado, em testes de stress, superior a 500 itens. Isso porque o processo antigo, realizado de forma síncrona e imediata, muitas vezes impede sua conclusão. Nesse caso, sugerimos o uso deste endereço de &lt;strong&gt;&lt;em&gt;recepção em segundo plano&lt;/em&gt; (Recepção Assíncrona)&lt;/strong&gt; para garantir a conclusão bem-sucedida do processo.&lt;/p&gt;&lt;p&gt;Além disso, para minimizar impactos na utilização da &lt;strong&gt;Recepção Assíncrona por MIC/DTA&lt;/strong&gt;, optamos por manter o mesmo padrão de envio de XML utilizado na &lt;strong&gt;Recepção Síncrona&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;O documento de transporte pode ser identificado pela identificação, pelo tipo e pela data de emissão do documento ou, no caso do MIC/DTA, pelo número do RUT (&lt;code&gt;numeroRUT&lt;/code&gt;), que não é um novo tipo de documento de transporte.&lt;/p&gt;&lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/recepcao-documento-transporte/\&quot;&gt;Exemplos de Recepções de Documentos de Transporte&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;a href&#x3D;\&quot;../../pages/exemplos/cctr/xsd-cct-exp.zip\&quot;&gt;XSD para download&lt;/a&gt;&lt;/p&gt;
      *
      */
     @POST
     @Path("/ext/documento-transporte/v2/recepcao-documento-transporte")
     @Consumes({"application/xml"})
-    @ApiOperation(value = "Recepcionar Documento de Transporte", notes = "<p>Recomendamos a utilização da <strong>Recepção Assíncrona</strong> para o documento MIC/DTA que possui uma quantidade elevada de itens de nota fiscal a serem processados, ou seja, com valor estimado, em testes de stress, superior a 500 itens. Isso porque o processo antigo, realizado de forma síncrona e imediata, muitas vezes impede sua conclusão. Nesse caso, sugerimos o uso deste endereço de <strong><em>recepção em segundo plano</em> (Recepção Assíncrona)</strong> para garantir a conclusão bem-sucedida do processo.</p><p>Além disso, para minimizar impactos na utilização da <strong>Recepção Assíncrona por MIC/DTA</strong>, optamos por manter o mesmo padrão de envio de XML utilizado na <strong>Recepção Síncrona</strong>.</p><p><a rel=\"noopener noreferrer\" target=\"_blank\" href=\"../../pages/exemplos/cctr/recepcao-documento-transporte/\">Exemplos de Recepções de Documentos de Transporte</a><br><br><a href=\"../../pages/exemplos/cctr/xsd-cct-exp.zip\">XSD para download</a></p>", tags = {"Documento de Transporte"})
+    @ApiOperation(value = "Recepcionar Documento de Transporte", notes = "<p>Recomendamos a utilização da <strong>Recepção Assíncrona</strong> para o documento MIC/DTA que possui uma quantidade elevada de itens de nota fiscal a serem processados, ou seja, com valor estimado, em testes de stress, superior a 500 itens. Isso porque o processo antigo, realizado de forma síncrona e imediata, muitas vezes impede sua conclusão. Nesse caso, sugerimos o uso deste endereço de <strong><em>recepção em segundo plano</em> (Recepção Assíncrona)</strong> para garantir a conclusão bem-sucedida do processo.</p><p>Além disso, para minimizar impactos na utilização da <strong>Recepção Assíncrona por MIC/DTA</strong>, optamos por manter o mesmo padrão de envio de XML utilizado na <strong>Recepção Síncrona</strong>.</p><p>O documento de transporte pode ser identificado pela identificação, pelo tipo e pela data de emissão do documento ou, no caso do MIC/DTA, pelo número do RUT (<code>numeroRUT</code>), que não é um novo tipo de documento de transporte.</p><p><a rel=\"noopener noreferrer\" target=\"_blank\" href=\"../../pages/exemplos/cctr/recepcao-documento-transporte/\">Exemplos de Recepções de Documentos de Transporte</a><br><br><a href=\"../../pages/exemplos/cctr/xsd-cct-exp.zip\">XSD para download</a></p>", tags = {"Documento de Transporte"})
     @ApiResponses(value = {
             @ApiResponse(code = 201, message = "Operação realizada com sucesso"),
             @ApiResponse(code = 400, message = "XML não atende as especificações definidas no XSD (requisições com envio de arquivos xml)"),

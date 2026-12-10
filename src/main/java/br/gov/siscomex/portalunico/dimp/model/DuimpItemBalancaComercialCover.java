@@ -262,6 +262,7 @@ public class DuimpItemBalancaComercialCover {
 
     /**
      * Get lpcos
+     *
      * @return lpcos
      **/
     @JsonProperty("lpcos")
@@ -285,6 +286,7 @@ public class DuimpItemBalancaComercialCover {
 
     /**
      * Get dadosCambiais
+     *
      * @return dadosCambiais
      **/
     @JsonProperty("dadosCambiais")
@@ -303,6 +305,7 @@ public class DuimpItemBalancaComercialCover {
 
     /**
      * Get atributosDuimp
+     *
      * @return atributosDuimp
      **/
     @JsonProperty("atributosDuimp")
@@ -350,6 +353,7 @@ public class DuimpItemBalancaComercialCover {
 
     /**
      * Get tributos
+     *
      * @return tributos
      **/
     @JsonProperty("tributos")

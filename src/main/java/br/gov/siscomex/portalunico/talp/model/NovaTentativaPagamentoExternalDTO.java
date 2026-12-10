@@ -147,5 +147,5 @@ public class NovaTentativaPagamentoExternalDTO {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

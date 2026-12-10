@@ -7,13 +7,15 @@ import javax.validation.Valid;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlEnum;
+import javax.xml.bind.annotation.XmlEnumValue;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.math.BigDecimal;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "EstoqueConsultaResumida", propOrder =
-        {"dataHoraSituacaoAtual", "identificacaoViagem", "pesoBrutoEstoque", "quantidadeVolumesEstoque", "recintoAduaneiro", "situacaoAtual", "unidadeRfb"
+        {"dataHoraSituacaoAtual", "identificacaoViagem", "pesoBrutoEstoque", "placa", "quantidadeVolumesEstoque", "recintoAduaneiro", "situacaoAtual", "situacaoCarregamento", "unidadeRfb"
         })
 
 @XmlRootElement(name = "EstoqueConsultaResumida")
@@ -41,6 +43,13 @@ public class EstoqueConsultaResumida {
      **/
     private BigDecimal pesoBrutoEstoque = null;
 
+    @XmlElement(name = "placa")
+    @ApiModelProperty(value = "Placa do veiculo que está carregando o estoque (Situação Carregada)")
+    /**
+     * Placa do veiculo que está carregando o estoque (Situação Carregada)
+     **/
+    private String placa = null;
+
     @XmlElement(name = "quantidadeVolumesEstoque")
     @ApiModelProperty(example = "780.348", value = "Quantidade total de volumes transportados. Quando for granel, aqui constará o peso do produto<br/>Tamanho: 10,3<br/> Formato: Decimal, com até 3 casas decimais separadas por ponto. ")
     @Valid
@@ -62,6 +71,56 @@ public class EstoqueConsultaResumida {
      * Descrição da situação do estoque da carga<br/>
      **/
     private String situacaoAtual = null;
+
+
+    @XmlType(name = "SituacaoCarregamentoEnum")
+    @XmlEnum(String.class)
+    public enum SituacaoCarregamentoEnum {
+
+        @XmlEnumValue("N")
+        @JsonProperty("N")
+        N("N"),
+
+        @XmlEnumValue("C")
+        @JsonProperty("C")
+        C("C"),
+
+        @XmlEnumValue("D")
+        @JsonProperty("D")
+        D("D");
+
+
+        private final String value;
+
+        SituacaoCarregamentoEnum(String v) {
+            value = v;
+        }
+
+        public String value() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static SituacaoCarregamentoEnum fromValue(String v) {
+            for (SituacaoCarregamentoEnum b : SituacaoCarregamentoEnum.values()) {
+                if (String.valueOf(b.value).equals(v)) {
+                    return b;
+                }
+            }
+            throw new IllegalArgumentException("Unexpected value '" + v + "' to SituacaoCarregamentoEnum");
+        }
+    }
+
+    @XmlElement(name = "situacaoCarregamento")
+    @ApiModelProperty(example = "N", value = "Indicador que relata a situação do carregamento. (N - Não se aplica, C - Carregada, D - Descarregada)")
+    /**
+     * Indicador que relata a situação do carregamento. (N - Não se aplica, C - Carregada, D - Descarregada)
+     **/
+    private SituacaoCarregamentoEnum situacaoCarregamento = null;
 
     @XmlElement(name = "unidadeRfb")
     @ApiModelProperty(example = "0817600", value = "Código da UL<br/> Tamanho: 7<br/> Formato: AAAAAAA")
@@ -128,6 +187,25 @@ public class EstoqueConsultaResumida {
     }
 
     /**
+     * Placa do veiculo que está carregando o estoque (Situação Carregada)
+     *
+     * @return placa
+     **/
+    @JsonProperty("placa")
+    public String getPlaca() {
+        return placa;
+    }
+
+    public void setPlaca(String placa) {
+        this.placa = placa;
+    }
+
+    public EstoqueConsultaResumida placa(String placa) {
+        this.placa = placa;
+        return this;
+    }
+
+    /**
      * Quantidade total de volumes transportados. Quando for granel, aqui constará o peso do produto&lt;br/&gt;Tamanho: 10,3&lt;br/&gt; Formato: Decimal, com até 3 casas decimais separadas por ponto.
      *
      * @return quantidadeVolumesEstoque
@@ -185,6 +263,28 @@ public class EstoqueConsultaResumida {
     }
 
     /**
+     * Indicador que relata a situação do carregamento. (N - Não se aplica, C - Carregada, D - Descarregada)
+     *
+     * @return situacaoCarregamento
+     **/
+    @JsonProperty("situacaoCarregamento")
+    public String getSituacaoCarregamento() {
+        if (situacaoCarregamento == null) {
+            return null;
+        }
+        return situacaoCarregamento.value();
+    }
+
+    public void setSituacaoCarregamento(SituacaoCarregamentoEnum situacaoCarregamento) {
+        this.situacaoCarregamento = situacaoCarregamento;
+    }
+
+    public EstoqueConsultaResumida situacaoCarregamento(SituacaoCarregamentoEnum situacaoCarregamento) {
+        this.situacaoCarregamento = situacaoCarregamento;
+        return this;
+    }
+
+    /**
      * Código da UL&lt;br/&gt; Tamanho: 7&lt;br/&gt; Formato: AAAAAAA
      *
      * @return unidadeRfb
@@ -211,9 +311,11 @@ public class EstoqueConsultaResumida {
                 "    dataHoraSituacaoAtual: " + toIndentedString(dataHoraSituacaoAtual) + "\n" +
                 "    identificacaoViagem: " + toIndentedString(identificacaoViagem) + "\n" +
                 "    pesoBrutoEstoque: " + toIndentedString(pesoBrutoEstoque) + "\n" +
+                "    placa: " + toIndentedString(placa) + "\n" +
                 "    quantidadeVolumesEstoque: " + toIndentedString(quantidadeVolumesEstoque) + "\n" +
                 "    recintoAduaneiro: " + toIndentedString(recintoAduaneiro) + "\n" +
                 "    situacaoAtual: " + toIndentedString(situacaoAtual) + "\n" +
+                "    situacaoCarregamento: " + toIndentedString(situacaoCarregamento) + "\n" +
                 "    unidadeRfb: " + toIndentedString(unidadeRfb) + "\n" +
                 "}";
         return sb;

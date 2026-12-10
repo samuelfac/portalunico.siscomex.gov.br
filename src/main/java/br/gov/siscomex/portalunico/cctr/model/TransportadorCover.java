@@ -32,7 +32,7 @@ public class TransportadorCover {
     private String cnpj = null;
 
     @XmlElement(name = "cpf")
-    @ApiModelProperty(example = "10715312707", value = "CPF do transportador<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Deve ser informado somente quando cnpj e nomeEstrangeiro não forem informados")
+    @ApiModelProperty(example = "99999999999", value = "CPF do transportador<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Deve ser informado somente quando cnpj e nomeEstrangeiro não forem informados")
     /**
      * CPF do transportador<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Deve ser informado somente quando cnpj e nomeEstrangeiro não forem informados
      **/
@@ -46,7 +46,7 @@ public class TransportadorCover {
     private String nomeEstrangeiro = null;
 
     @XmlElement(name = "cpfCondutor")
-    @ApiModelProperty(example = "10715312707", value = "CPF do condutor<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Deve ser informado somente quando nomeCondutorEstrangeiro não for informado. ")
+    @ApiModelProperty(example = "99999999999", value = "CPF do condutor<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Deve ser informado somente quando nomeCondutorEstrangeiro não for informado. ")
     /**
      * CPF do condutor<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Deve ser informado somente quando nomeCondutorEstrangeiro não for informado.
      **/

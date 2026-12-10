@@ -135,9 +135,9 @@ public class DadosRepresentante {
     private String cpfRepresentante = null;
 
     @XmlElement(name = "cnpjRepresentante")
-    @ApiModelProperty(example = "44444444444444", value = "CNPJ representante<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentante OU cnpjRepresentante OU  documentoEstrangeiroRepresentante (número, tipo, país) OU  operadorEstrangeiroRepresentante'.")
+    @ApiModelProperty(example = "A1B2C3D456EF90", value = "CNPJ representante<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentante OU cnpjRepresentante OU  documentoEstrangeiroRepresentante (número, tipo, país) OU  operadorEstrangeiroRepresentante'.")
     /**
-     * CNPJ representante<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentante OU cnpjRepresentante OU  documentoEstrangeiroRepresentante (número, tipo, país) OU  operadorEstrangeiroRepresentante'.
+     * CNPJ representante<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentante OU cnpjRepresentante OU  documentoEstrangeiroRepresentante (número, tipo, país) OU  operadorEstrangeiroRepresentante'.
      **/
     private String cnpjRepresentante = null;
 
@@ -168,9 +168,9 @@ public class DadosRepresentante {
     private String cpfRepresentado = null;
 
     @XmlElement(name = "cnpjRepresentado")
-    @ApiModelProperty(example = "44444444444444", value = "CNPJ representado<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentado OU cnpjRepresentado OU  documentoEstrangeiroRepresentado (número, tipo, país) OU  operadorEstrangeiroRepresentado'.")
+    @ApiModelProperty(example = "A1B2C3D456EF90", value = "CNPJ representado<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentado OU cnpjRepresentado OU  documentoEstrangeiroRepresentado (número, tipo, país) OU  operadorEstrangeiroRepresentado'.")
     /**
-     * CNPJ representado<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentado OU cnpjRepresentado OU  documentoEstrangeiroRepresentado (número, tipo, país) OU  operadorEstrangeiroRepresentado'.
+     * CNPJ representado<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentado OU cnpjRepresentado OU  documentoEstrangeiroRepresentado (número, tipo, país) OU  operadorEstrangeiroRepresentado'.
      **/
     private String cnpjRepresentado = null;
 
@@ -376,6 +376,7 @@ public class DadosRepresentante {
 
     /**
      * Código Siscomex do recinto onde ocorreu o evento a ser transmitido.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -395,6 +396,7 @@ public class DadosRepresentante {
 
     /**
      * CPF representante&lt;br/&gt;Tamanho: 11&lt;br/&gt;Formato: &#39;NNNNNNNNNNN&#39;&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentante OU cnpjRepresentante OU  documentoEstrangeiroRepresentante (número, tipo, país) OU  operadorEstrangeiroRepresentante&#39;.
+     *
      * @return cpfRepresentante
      **/
     @JsonProperty("cpfRepresentante")
@@ -412,7 +414,7 @@ public class DadosRepresentante {
     }
 
     /**
-     * CNPJ representante&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;NNNNNNNNNNNNNN&#39;&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentante OU cnpjRepresentante OU  documentoEstrangeiroRepresentante (número, tipo, país) OU  operadorEstrangeiroRepresentante&#39;.
+     * CNPJ representante&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;AAAAAAAAAAAANN&#39;&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentante OU cnpjRepresentante OU  documentoEstrangeiroRepresentante (número, tipo, país) OU  operadorEstrangeiroRepresentante&#39;.
      *
      * @return cnpjRepresentante
      **/
@@ -470,6 +472,7 @@ public class DadosRepresentante {
 
     /**
      * Nome representante&lt;br/&gt;Tamanho: 100
+     *
      * @return nomeRepresentante
      **/
     @JsonProperty("nomeRepresentante")
@@ -488,6 +491,7 @@ public class DadosRepresentante {
 
     /**
      * CPF representado&lt;br/&gt;Tamanho: 11&lt;br/&gt;Formato: &#39;NNNNNNNNNNN&#39;&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentado OU cnpjRepresentado OU  documentoEstrangeiroRepresentado (número, tipo, país) OU  operadorEstrangeiroRepresentado&#39;.
+     *
      * @return cpfRepresentado
      **/
     @JsonProperty("cpfRepresentado")
@@ -505,7 +509,8 @@ public class DadosRepresentante {
     }
 
     /**
-     * CNPJ representado&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;NNNNNNNNNNNNNN&#39;&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentado OU cnpjRepresentado OU  documentoEstrangeiroRepresentado (número, tipo, país) OU  operadorEstrangeiroRepresentado&#39;.
+     * CNPJ representado&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;AAAAAAAAAAAANN&#39;&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentado OU cnpjRepresentado OU  documentoEstrangeiroRepresentado (número, tipo, país) OU  operadorEstrangeiroRepresentado&#39;.
+     *
      * @return cnpjRepresentado
      **/
     @JsonProperty("cnpjRepresentado")
@@ -543,6 +548,7 @@ public class DadosRepresentante {
 
     /**
      * Identificação fiscal de empresa estrangeira representada&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório que pelo menos um dos seguintes atributos seja informado:  cpfRepresentado OU cnpjRepresentado OU  documentoEstrangeiroRepresentado (número, tipo, país) OU  operadorEstrangeiroRepresentado&#39;.&lt;br/&gt;Tamanho: 50
+     *
      * @return operadorEstrangeiroRepresentado
      **/
     @JsonProperty("operadorEstrangeiroRepresentado")
@@ -561,6 +567,7 @@ public class DadosRepresentante {
 
     /**
      * Nome do representado&lt;br/&gt;Tamanho: 100
+     *
      * @return nomeRepresentado
      **/
     @JsonProperty("nomeRepresentado")
@@ -579,6 +586,7 @@ public class DadosRepresentante {
 
     /**
      * Data Início representação&lt;br/&gt;Formato: &#39;yyyy-MM-ddTHH:mm:ss.SSSZ&#39;
+     *
      * @return dataHoraInicioValidade
      **/
     @JsonProperty("dataHoraInicioValidade")
@@ -597,6 +605,7 @@ public class DadosRepresentante {
 
     /**
      * Data Fim representação, se houver&lt;br/&gt;Formato: &#39;yyyy-MM-ddTHH:mm:ss.SSSZ&#39;
+     *
      * @return dataHoraFimValidade
      **/
     @JsonProperty("dataHoraFimValidade")
@@ -615,6 +624,7 @@ public class DadosRepresentante {
 
     /**
      * Motivo da representação&lt;br/&gt;Tamanho: 100
+     *
      * @return motivo
      **/
     @JsonProperty("motivo")
@@ -667,10 +677,10 @@ public class DadosRepresentante {
      * Convert the given object to string with each line indented by 4 spaces
      * (except the first line).
      */
-  private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+    private static String toIndentedString(java.lang.Object o) {
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

@@ -70,6 +70,18 @@ public class TributoPagamentoRegistroCover {
         @JsonProperty("MULTA_SEM_REDUCAO")
         MULTA_SEM_REDUCAO("MULTA_SEM_REDUCAO"),
 
+        @XmlEnumValue("CBS")
+        @JsonProperty("CBS")
+        CBS("CBS"),
+
+        @XmlEnumValue("IBS_ESTADUAL")
+        @JsonProperty("IBS_ESTADUAL")
+        IBS_ESTADUAL("IBS_ESTADUAL"),
+
+        @XmlEnumValue("IBS_MUNICIPAL")
+        @JsonProperty("IBS_MUNICIPAL")
+        IBS_MUNICIPAL("IBS_MUNICIPAL"),
+
         @XmlEnumValue("TAXA_UTILIZACAO")
         @JsonProperty("TAXA_UTILIZACAO")
         TAXA_UTILIZACAO("TAXA_UTILIZACAO");

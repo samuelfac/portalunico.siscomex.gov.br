@@ -9,29 +9,39 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
-import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ViagemRodoviariaDetalhadaLocalChegada", propOrder =
-        {"dataChegada", "horaChegada", "recintoAduaneiro", "unidadeRFB"
+        {"dataHoraChegada", "listaChassis", "listaPlacas", "observacoes", "recintoAduaneiro", "unidadeRFB"
         })
 
 @XmlRootElement(name = "ViagemRodoviariaDetalhadaLocalChegada")
 public class ViagemRodoviariaDetalhadaLocalChegada {
 
-    @XmlElement(name = "dataChegada")
-    @ApiModelProperty(example = "Fri Aug 07 02:00:00 CEST 2020", value = "Data em que ocorreu a chegada")
+    @XmlElement(name = "dataHoraChegada")
+    @ApiModelProperty(value = "Data/Hora em que ocorreu a chegada")
     /**
-     * Data em que ocorreu a chegada
+     * Data/Hora em que ocorreu a chegada
      **/
-    private LocalDate dataChegada = null;
+    private OffsetDateTime dataHoraChegada = null;
 
-    @XmlElement(name = "horaChegada")
-    @ApiModelProperty(example = "08:54:00", value = "Hora em que aconteceu a chegada")
+    @XmlElement(name = "listaChassis")
+    @ApiModelProperty(value = "")
+    private List<String> listaChassis = null;
+
+    @XmlElement(name = "listaPlacas")
+    @ApiModelProperty(value = "")
+    @Valid
+    private List<ViagemRodoviariaDetalhadaPlacaChegada> listaPlacas = null;
+
+    @XmlElement(name = "observacoes")
+    @ApiModelProperty(value = "Observações da chegada")
     /**
-     * Hora em que aconteceu a chegada
+     * Observações da chegada
      **/
-    private String horaChegada = null;
+    private String observacoes = null;
 
     @XmlElement(name = "recintoAduaneiro")
     @ApiModelProperty(value = "")
@@ -44,40 +54,88 @@ public class ViagemRodoviariaDetalhadaLocalChegada {
     private UnidadeRfb unidadeRFB = null;
 
     /**
-     * Data em que ocorreu a chegada
+     * Data/Hora em que ocorreu a chegada
      *
-     * @return dataChegada
+     * @return dataHoraChegada
      **/
-    @JsonProperty("dataChegada")
-    public LocalDate getDataChegada() {
-        return dataChegada;
+    @JsonProperty("dataHoraChegada")
+    public OffsetDateTime getDataHoraChegada() {
+        return dataHoraChegada;
     }
 
-    public void setDataChegada(LocalDate dataChegada) {
-        this.dataChegada = dataChegada;
+    public void setDataHoraChegada(OffsetDateTime dataHoraChegada) {
+        this.dataHoraChegada = dataHoraChegada;
     }
 
-    public ViagemRodoviariaDetalhadaLocalChegada dataChegada(LocalDate dataChegada) {
-        this.dataChegada = dataChegada;
+    public ViagemRodoviariaDetalhadaLocalChegada dataHoraChegada(OffsetDateTime dataHoraChegada) {
+        this.dataHoraChegada = dataHoraChegada;
         return this;
     }
 
     /**
-     * Hora em que aconteceu a chegada
+     * Get listaChassis
      *
-     * @return horaChegada
+     * @return listaChassis
      **/
-    @JsonProperty("horaChegada")
-    public String getHoraChegada() {
-        return horaChegada;
+    @JsonProperty("listaChassis")
+    public List<String> getListaChassis() {
+        return listaChassis;
     }
 
-    public void setHoraChegada(String horaChegada) {
-        this.horaChegada = horaChegada;
+    public void setListaChassis(List<String> listaChassis) {
+        this.listaChassis = listaChassis;
     }
 
-    public ViagemRodoviariaDetalhadaLocalChegada horaChegada(String horaChegada) {
-        this.horaChegada = horaChegada;
+    public ViagemRodoviariaDetalhadaLocalChegada listaChassis(List<String> listaChassis) {
+        this.listaChassis = listaChassis;
+        return this;
+    }
+
+    public ViagemRodoviariaDetalhadaLocalChegada addListaChassisItem(String listaChassisItem) {
+        this.listaChassis.add(listaChassisItem);
+        return this;
+    }
+
+    /**
+     * Get listaPlacas
+     *
+     * @return listaPlacas
+     **/
+    @JsonProperty("listaPlacas")
+    public List<ViagemRodoviariaDetalhadaPlacaChegada> getListaPlacas() {
+        return listaPlacas;
+    }
+
+    public void setListaPlacas(List<ViagemRodoviariaDetalhadaPlacaChegada> listaPlacas) {
+        this.listaPlacas = listaPlacas;
+    }
+
+    public ViagemRodoviariaDetalhadaLocalChegada listaPlacas(List<ViagemRodoviariaDetalhadaPlacaChegada> listaPlacas) {
+        this.listaPlacas = listaPlacas;
+        return this;
+    }
+
+    public ViagemRodoviariaDetalhadaLocalChegada addListaPlacasItem(ViagemRodoviariaDetalhadaPlacaChegada listaPlacasItem) {
+        this.listaPlacas.add(listaPlacasItem);
+        return this;
+    }
+
+    /**
+     * Observações da chegada
+     *
+     * @return observacoes
+     **/
+    @JsonProperty("observacoes")
+    public String getObservacoes() {
+        return observacoes;
+    }
+
+    public void setObservacoes(String observacoes) {
+        this.observacoes = observacoes;
+    }
+
+    public ViagemRodoviariaDetalhadaLocalChegada observacoes(String observacoes) {
+        this.observacoes = observacoes;
         return this;
     }
 
@@ -124,8 +182,10 @@ public class ViagemRodoviariaDetalhadaLocalChegada {
     public String toString() {
 
         String sb = "class ViagemRodoviariaDetalhadaLocalChegada {\n" +
-                "    dataChegada: " + toIndentedString(dataChegada) + "\n" +
-                "    horaChegada: " + toIndentedString(horaChegada) + "\n" +
+                "    dataHoraChegada: " + toIndentedString(dataHoraChegada) + "\n" +
+                "    listaChassis: " + toIndentedString(listaChassis) + "\n" +
+                "    listaPlacas: " + toIndentedString(listaPlacas) + "\n" +
+                "    observacoes: " + toIndentedString(observacoes) + "\n" +
                 "    recintoAduaneiro: " + toIndentedString(recintoAduaneiro) + "\n" +
                 "    unidadeRFB: " + toIndentedString(unidadeRFB) + "\n" +
                 "}";

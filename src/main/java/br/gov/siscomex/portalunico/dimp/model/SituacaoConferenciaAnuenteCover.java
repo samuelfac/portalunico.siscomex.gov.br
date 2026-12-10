@@ -74,7 +74,11 @@ public class SituacaoConferenciaAnuenteCover {
 
         @XmlEnumValue("CANCELADA")
         @JsonProperty("CANCELADA")
-        CANCELADA("CANCELADA");
+        CANCELADA("CANCELADA"),
+
+        @XmlEnumValue("INTERROMPIDA_ITEM_INDEFERIDO")
+        @JsonProperty("INTERROMPIDA_ITEM_INDEFERIDO")
+        INTERROMPIDA_ITEM_INDEFERIDO("INTERROMPIDA_ITEM_INDEFERIDO");
 
 
         private final String value;

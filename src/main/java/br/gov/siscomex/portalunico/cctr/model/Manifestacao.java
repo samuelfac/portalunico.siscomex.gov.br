@@ -83,7 +83,7 @@ public class Manifestacao {
     private List<Conteiner> conteineres = null;
 
     @XmlElement(name = "pesoBrutoTotalTransportado", required = true)
-    @ApiModelProperty(example = "100.0", required = true, value = "Peso das cargas(sem o veículo)<br>Tamanho: 12.3<br>Formato: NNNNNNNNNNNN.NNN")
+    @ApiModelProperty(example = "999.999", required = true, value = "Peso das cargas(sem o veículo)<br>Tamanho: 12.3<br>Formato: NNNNNNNNNNNN.NNN")
     @Valid
     /**
      * Peso das cargas(sem o veículo)<br>Tamanho: 12.3<br>Formato: NNNNNNNNNNNN.NNN
@@ -295,6 +295,7 @@ public class Manifestacao {
 
     /**
      * Observações&lt;br&gt;Tamanho: 250
+     *
      * @return observacoes
      **/
     @JsonProperty("observacoes")
@@ -332,6 +333,7 @@ public class Manifestacao {
 
     /**
      * Get veiculoRodoviario
+     *
      * @return veiculoRodoviario
      **/
     @JsonProperty("veiculoRodoviario")

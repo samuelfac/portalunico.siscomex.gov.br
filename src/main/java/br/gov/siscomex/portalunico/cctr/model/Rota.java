@@ -15,7 +15,7 @@ import java.math.BigDecimal;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Rota", propOrder =
-        {"tempoPercurso", "descricaoRota", "codigoCidadeEntrada", "codigoAduanaEntrada", "codigoLugarOperativoEntrada", "codigoCidadeDestino", "codigoAduanaDestino", "codigoLugarOperativoDestino", "rotasPassagem"
+        {"tempoPercurso", "descricaoRota", "codigoCidadePartida", "codigoCidadeSaida", "codigoCidadeEntrada", "codigoAduanaEntrada", "codigoLugarOperativoEntrada", "codigoCidadeDestino", "codigoAduanaDestino", "codigoLugarOperativoDestino", "rotasPassagem"
         })
 
 @XmlRootElement(name = "Rota")
@@ -40,8 +40,22 @@ public class Rota {
      **/
     private String descricaoRota = null;
 
+    @XmlElement(name = "codigoCidadePartida", required = true)
+    @ApiModelProperty(example = "BRRIO", required = true, value = "Cidade de partida (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA")
+    /**
+     * Cidade de partida (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA
+     **/
+    private String codigoCidadePartida = null;
+
+    @XmlElement(name = "codigoCidadeSaida", required = true)
+    @ApiModelProperty(example = "BRRIO", required = true, value = "Cidade de saída (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA")
+    /**
+     * Cidade de saída (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA
+     **/
+    private String codigoCidadeSaida = null;
+
     @XmlElement(name = "codigoCidadeEntrada", required = true)
-    @ApiModelProperty(example = "30", required = true, value = "Cidade de entrada (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA")
+    @ApiModelProperty(example = "ARARG", required = true, value = "Cidade de entrada (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA")
     /**
      * Cidade de entrada (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA
      **/
@@ -62,7 +76,7 @@ public class Rota {
     private String codigoLugarOperativoEntrada = null;
 
     @XmlElement(name = "codigoCidadeDestino", required = true)
-    @ApiModelProperty(example = "20", required = true, value = "Cidade de destino (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA")
+    @ApiModelProperty(example = "ARAOL", required = true, value = "Cidade de destino (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA")
     /**
      * Cidade de destino (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA
      **/
@@ -124,6 +138,46 @@ public class Rota {
 
     public Rota descricaoRota(String descricaoRota) {
         this.descricaoRota = descricaoRota;
+        return this;
+    }
+
+    /**
+     * Cidade de partida (UNLOCODE).&lt;br&gt;Tamanho: 5&lt;br&gt;Formato: AAAAA
+     *
+     * @return codigoCidadePartida
+     **/
+    @JsonProperty("codigoCidadePartida")
+    @NotNull
+    public String getCodigoCidadePartida() {
+        return codigoCidadePartida;
+    }
+
+    public void setCodigoCidadePartida(String codigoCidadePartida) {
+        this.codigoCidadePartida = codigoCidadePartida;
+    }
+
+    public Rota codigoCidadePartida(String codigoCidadePartida) {
+        this.codigoCidadePartida = codigoCidadePartida;
+        return this;
+    }
+
+    /**
+     * Cidade de saída (UNLOCODE).&lt;br&gt;Tamanho: 5&lt;br&gt;Formato: AAAAA
+     *
+     * @return codigoCidadeSaida
+     **/
+    @JsonProperty("codigoCidadeSaida")
+    @NotNull
+    public String getCodigoCidadeSaida() {
+        return codigoCidadeSaida;
+    }
+
+    public void setCodigoCidadeSaida(String codigoCidadeSaida) {
+        this.codigoCidadeSaida = codigoCidadeSaida;
+    }
+
+    public Rota codigoCidadeSaida(String codigoCidadeSaida) {
+        this.codigoCidadeSaida = codigoCidadeSaida;
         return this;
     }
 
@@ -249,6 +303,7 @@ public class Rota {
 
     /**
      * Get rotasPassagem
+     *
      * @return rotasPassagem
      **/
     @JsonProperty("rotasPassagem")
@@ -272,6 +327,8 @@ public class Rota {
         String sb = "class Rota {\n" +
                 "    tempoPercurso: " + toIndentedString(tempoPercurso) + "\n" +
                 "    descricaoRota: " + toIndentedString(descricaoRota) + "\n" +
+                "    codigoCidadePartida: " + toIndentedString(codigoCidadePartida) + "\n" +
+                "    codigoCidadeSaida: " + toIndentedString(codigoCidadeSaida) + "\n" +
                 "    codigoCidadeEntrada: " + toIndentedString(codigoCidadeEntrada) + "\n" +
                 "    codigoAduanaEntrada: " + toIndentedString(codigoAduanaEntrada) + "\n" +
                 "    codigoLugarOperativoEntrada: " + toIndentedString(codigoLugarOperativoEntrada) + "\n" +

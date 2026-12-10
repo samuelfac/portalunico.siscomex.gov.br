@@ -34,7 +34,7 @@ public class IdentificadorDuimpCover {
     /**
      * Versão da Duimp.<br>Valor mínimo: 0<br>Valor máximo: 9999
      **/
-    private String versao = null;
+    private Integer versao = null;
 
     /**
      * Número da Duimp.&lt;br&gt;Tamanho: 15&lt;br&gt;Formato: &#39;AABRSSSSSSSSSSD&#39;&lt;br&gt;Lei de formação. O número da Duimp é composto por: &lt;br&gt;* AA &#x3D; Corresponde ao ano do registro da Declaração. &lt;br&gt;* BR &#x3D; Corresponde à sigla do país de emissão do documento (BR).&lt;br&gt;* SSSSSSSSSS &#x3D; 10 caracteres numéricos. Número sequencial da Duimp dentro do ano.&lt;br&gt;* D &#x3D; 1 caracter numérico. DV para todos os demais caracteres numéricos (Módulo 11)
@@ -61,15 +61,15 @@ public class IdentificadorDuimpCover {
      * @return versao
      **/
     @JsonProperty("versao")
-    public String getVersao() {
+    public Integer getVersao() {
         return versao;
     }
 
-    public void setVersao(String versao) {
+    public void setVersao(Integer versao) {
         this.versao = versao;
     }
 
-    public IdentificadorDuimpCover versao(String versao) {
+    public IdentificadorDuimpCover versao(Integer versao) {
         this.versao = versao;
         return this;
     }

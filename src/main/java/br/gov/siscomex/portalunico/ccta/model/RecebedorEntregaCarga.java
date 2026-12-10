@@ -3,6 +3,7 @@ package br.gov.siscomex.portalunico.ccta.model;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModelProperty;
 
+import javax.validation.constraints.NotNull;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
@@ -26,8 +27,8 @@ public class RecebedorEntregaCarga {
      **/
     private String nome = null;
 
-    @XmlElement(name = "numeroDocumento")
-    @ApiModelProperty(example = "12345678901", value = "Número do documento do recebedor conforme tipo de documento:<br><ul><li><em>CPF</em> Número do CPF - Tamanho: 11 sem formatação</li><li><em>PASSAPORTE</em> Número do passaporte - Tamanho máximo: 35 sem formatação</li></ul>")
+    @XmlElement(name = "numeroDocumento", required = true)
+    @ApiModelProperty(example = "12345678901", required = true, value = "Número do documento do recebedor conforme tipo de documento:<br><ul><li><em>CPF</em> Número do CPF - Tamanho: 11 sem formatação</li><li><em>PASSAPORTE</em> Número do passaporte - Tamanho máximo: 35 sem formatação</li></ul>")
     /**
      * Número do documento do recebedor conforme tipo de documento:<br><ul><li><em>CPF</em> Número do CPF - Tamanho: 11 sem formatação</li><li><em>PASSAPORTE</em> Número do passaporte - Tamanho máximo: 35 sem formatação</li></ul>
      **/
@@ -72,8 +73,8 @@ public class RecebedorEntregaCarga {
         }
     }
 
-    @XmlElement(name = "tipoDocumento")
-    @ApiModelProperty(example = "CPF", value = "Tipo de documento do recebedor da carga")
+    @XmlElement(name = "tipoDocumento", required = true)
+    @ApiModelProperty(example = "CPF", required = true, value = "Tipo de documento do recebedor da carga")
     /**
      * Tipo de documento do recebedor da carga
      **/
@@ -104,6 +105,7 @@ public class RecebedorEntregaCarga {
      * @return numeroDocumento
      **/
     @JsonProperty("numeroDocumento")
+    @NotNull
     public String getNumeroDocumento() {
         return numeroDocumento;
     }
@@ -123,6 +125,7 @@ public class RecebedorEntregaCarga {
      * @return tipoDocumento
      **/
     @JsonProperty("tipoDocumento")
+    @NotNull
     public String getTipoDocumento() {
         if (tipoDocumento == null) {
             return null;

@@ -14,7 +14,7 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ValorPagamentoRegistroCover", propOrder =
-        {"tributo", "valor", "juros"
+        {"tributo", "valor", "juros", "multaMora", "multaOficio"
         })
 
 @XmlRootElement(name = "ValorPagamentoRegistroCover")
@@ -42,6 +42,20 @@ public class ValorPagamentoRegistroCover {
      * Valor do pagamento de juros em R$ (Reais).<br>Tamanho: 13,2<br>Formato: Decimal, com até 2 casas decimais separadas por ponto.
      **/
     private Double juros = null;
+
+    @XmlElement(name = "multaMora")
+    @ApiModelProperty(example = "10.12", value = "Valor de multa de mora.<br>Tamanho: 17,2<br>Formato: Decimal, com até 2 casas decimais separadas por ponto.")
+    /**
+     * Valor de multa de mora.<br>Tamanho: 17,2<br>Formato: Decimal, com até 2 casas decimais separadas por ponto.
+     **/
+    private Double multaMora = null;
+
+    @XmlElement(name = "multaOficio")
+    @ApiModelProperty(example = "10.12", value = "Valor de multa de ofício.<br>Tamanho: 17,2<br>Formato: Decimal, com até 2 casas decimais separadas por ponto.")
+    /**
+     * Valor de multa de ofício.<br>Tamanho: 17,2<br>Formato: Decimal, com até 2 casas decimais separadas por ponto.
+     **/
+    private Double multaOficio = null;
 
     /**
      * Get tributo
@@ -102,6 +116,44 @@ public class ValorPagamentoRegistroCover {
         return this;
     }
 
+    /**
+     * Valor de multa de mora.&lt;br&gt;Tamanho: 17,2&lt;br&gt;Formato: Decimal, com até 2 casas decimais separadas por ponto.
+     *
+     * @return multaMora
+     **/
+    @JsonProperty("multaMora")
+    public Double getMultaMora() {
+        return multaMora;
+    }
+
+    public void setMultaMora(Double multaMora) {
+        this.multaMora = multaMora;
+    }
+
+    public ValorPagamentoRegistroCover multaMora(Double multaMora) {
+        this.multaMora = multaMora;
+        return this;
+    }
+
+    /**
+     * Valor de multa de ofício.&lt;br&gt;Tamanho: 17,2&lt;br&gt;Formato: Decimal, com até 2 casas decimais separadas por ponto.
+     *
+     * @return multaOficio
+     **/
+    @JsonProperty("multaOficio")
+    public Double getMultaOficio() {
+        return multaOficio;
+    }
+
+    public void setMultaOficio(Double multaOficio) {
+        this.multaOficio = multaOficio;
+    }
+
+    public ValorPagamentoRegistroCover multaOficio(Double multaOficio) {
+        this.multaOficio = multaOficio;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -110,6 +162,8 @@ public class ValorPagamentoRegistroCover {
                 "    tributo: " + toIndentedString(tributo) + "\n" +
                 "    valor: " + toIndentedString(valor) + "\n" +
                 "    juros: " + toIndentedString(juros) + "\n" +
+                "    multaMora: " + toIndentedString(multaMora) + "\n" +
+                "    multaOficio: " + toIndentedString(multaOficio) + "\n" +
                 "}";
         return sb;
     }

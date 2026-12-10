@@ -14,7 +14,7 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ItemTratamentoAdministrativoCover", propOrder =
-        {"numeroItemDuimp", "tipoTratamento", "descricao", "orgao", "lpco", "observacoes"
+        {"numeroItemDuimp", "tipoTratamento", "numeroTA", "descricao", "orgao", "numeroLPCO", "observacoes"
         })
 
 @XmlRootElement(name = "ItemTratamentoAdministrativoCover")
@@ -25,11 +25,11 @@ import javax.xml.bind.annotation.XmlType;
 public class ItemTratamentoAdministrativoCover {
 
     @XmlElement(name = "numeroItemDuimp")
-    @ApiModelProperty(example = "1.0", value = "Identificação de cada item de Duimp que possui TA (número sequencial).<br>Tamanho: 15")
+    @ApiModelProperty(example = "1", value = "Identificação de cada item de Duimp que possui TA (número sequencial).<br>Tamanho: 15")
     /**
      * Identificação de cada item de Duimp que possui TA (número sequencial).<br>Tamanho: 15
      **/
-    private Double numeroItemDuimp = null;
+    private Integer numeroItemDuimp = null;
 
 
     @XmlType(name = "TipoTratamentoEnum")
@@ -81,6 +81,13 @@ public class ItemTratamentoAdministrativoCover {
      **/
     private TipoTratamentoEnum tipoTratamento = null;
 
+    @XmlElement(name = "numeroTA")
+    @ApiModelProperty(example = "I0074", value = "Número único do tratamento administrativo (TA). <br>Tamanho: 5 <br>Formato: 'INNNN'")
+    /**
+     * Número único do tratamento administrativo (TA). <br>Tamanho: 5 <br>Formato: 'INNNN'
+     **/
+    private String numeroTA = null;
+
     @XmlElement(name = "descricao")
     @ApiModelProperty(example = "ALERTA", value = "Descrição do código de retorno do item do TA.<br>Tamanho mínimo: 0<br>Tamanho máximo: 4000")
     /**
@@ -95,12 +102,12 @@ public class ItemTratamentoAdministrativoCover {
      **/
     private String orgao = null;
 
-    @XmlElement(name = "lpco")
-    @ApiModelProperty(example = "21255555555", value = "Número único do LPCO associado ao item de TA.<br>Tamanho: 11")
+    @XmlElement(name = "numeroLPCO")
+    @ApiModelProperty(example = "I2000000063", value = "Número do um LPCO.<br>Tamanho: 11<br>Formato: 'OAANNNNNNNN'<br>Lei de formação. O número do LPCO é composto por: <br>* O = Operação (E para exportação, I para importação).<br>* AA = Ano do registro do LPCO.<br>* NNNNNNNN = 8 caracteres númericos. Número sequencial do LPCO no ano.")
     /**
-     * Número único do LPCO associado ao item de TA.<br>Tamanho: 11
+     * Número do um LPCO.<br>Tamanho: 11<br>Formato: 'OAANNNNNNNN'<br>Lei de formação. O número do LPCO é composto por: <br>* O = Operação (E para exportação, I para importação).<br>* AA = Ano do registro do LPCO.<br>* NNNNNNNN = 8 caracteres númericos. Número sequencial do LPCO no ano.
      **/
-    private String lpco = null;
+    private String numeroLPCO = null;
 
     @XmlElement(name = "observacoes")
     @ApiModelProperty(example = "Texto de observação.", value = "Observação cadastrada no Sistema TA/LPCO para este tratamento admnistrativo.<br>Tamanho mínimo: 0<br>Tamanho máximo: 4000")
@@ -115,15 +122,15 @@ public class ItemTratamentoAdministrativoCover {
      * @return numeroItemDuimp
      **/
     @JsonProperty("numeroItemDuimp")
-    public Double getNumeroItemDuimp() {
+    public Integer getNumeroItemDuimp() {
         return numeroItemDuimp;
     }
 
-    public void setNumeroItemDuimp(Double numeroItemDuimp) {
+    public void setNumeroItemDuimp(Integer numeroItemDuimp) {
         this.numeroItemDuimp = numeroItemDuimp;
     }
 
-    public ItemTratamentoAdministrativoCover numeroItemDuimp(Double numeroItemDuimp) {
+    public ItemTratamentoAdministrativoCover numeroItemDuimp(Integer numeroItemDuimp) {
         this.numeroItemDuimp = numeroItemDuimp;
         return this;
     }
@@ -147,6 +154,25 @@ public class ItemTratamentoAdministrativoCover {
 
     public ItemTratamentoAdministrativoCover tipoTratamento(TipoTratamentoEnum tipoTratamento) {
         this.tipoTratamento = tipoTratamento;
+        return this;
+    }
+
+    /**
+     * Número único do tratamento administrativo (TA). &lt;br&gt;Tamanho: 5 &lt;br&gt;Formato: &#39;INNNN&#39;
+     *
+     * @return numeroTA
+     **/
+    @JsonProperty("numeroTA")
+    public String getNumeroTA() {
+        return numeroTA;
+    }
+
+    public void setNumeroTA(String numeroTA) {
+        this.numeroTA = numeroTA;
+    }
+
+    public ItemTratamentoAdministrativoCover numeroTA(String numeroTA) {
+        this.numeroTA = numeroTA;
         return this;
     }
 
@@ -189,21 +215,21 @@ public class ItemTratamentoAdministrativoCover {
     }
 
     /**
-     * Número único do LPCO associado ao item de TA.&lt;br&gt;Tamanho: 11
+     * Número do um LPCO.&lt;br&gt;Tamanho: 11&lt;br&gt;Formato: &#39;OAANNNNNNNN&#39;&lt;br&gt;Lei de formação. O número do LPCO é composto por: &lt;br&gt;* O &#x3D; Operação (E para exportação, I para importação).&lt;br&gt;* AA &#x3D; Ano do registro do LPCO.&lt;br&gt;* NNNNNNNN &#x3D; 8 caracteres númericos. Número sequencial do LPCO no ano.
      *
-     * @return lpco
+     * @return numeroLPCO
      **/
-    @JsonProperty("lpco")
-    public String getLpco() {
-        return lpco;
+    @JsonProperty("numeroLPCO")
+    public String getNumeroLPCO() {
+        return numeroLPCO;
     }
 
-    public void setLpco(String lpco) {
-        this.lpco = lpco;
+    public void setNumeroLPCO(String numeroLPCO) {
+        this.numeroLPCO = numeroLPCO;
     }
 
-    public ItemTratamentoAdministrativoCover lpco(String lpco) {
-        this.lpco = lpco;
+    public ItemTratamentoAdministrativoCover numeroLPCO(String numeroLPCO) {
+        this.numeroLPCO = numeroLPCO;
         return this;
     }
 
@@ -233,9 +259,10 @@ public class ItemTratamentoAdministrativoCover {
         String sb = "class ItemTratamentoAdministrativoCover {\n" +
                 "    numeroItemDuimp: " + toIndentedString(numeroItemDuimp) + "\n" +
                 "    tipoTratamento: " + toIndentedString(tipoTratamento) + "\n" +
+                "    numeroTA: " + toIndentedString(numeroTA) + "\n" +
                 "    descricao: " + toIndentedString(descricao) + "\n" +
                 "    orgao: " + toIndentedString(orgao) + "\n" +
-                "    lpco: " + toIndentedString(lpco) + "\n" +
+                "    numeroLPCO: " + toIndentedString(numeroLPCO) + "\n" +
                 "    observacoes: " + toIndentedString(observacoes) + "\n" +
                 "}";
         return sb;

@@ -13,11 +13,18 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "RespostaApiDiagnosticoRegistro", propOrder =
-        {"message", "identificacao", "situacao", "links"
+        {"internalCode", "message", "identificacao", "situacao", "links"
         })
 
 @XmlRootElement(name = "RespostaApiDiagnosticoRegistro")
 public class RespostaApiDiagnosticoRegistro {
+
+    @XmlElement(name = "internal-code")
+    @ApiModelProperty(example = "DIMP-ER0001", value = "Código Interno da resposta. Não precisa ser manipulado pelo client. Utilize-o apenas para fornecer informações ao Portal em caso de problemas")
+    /**
+     * Código Interno da resposta. Não precisa ser manipulado pelo client. Utilize-o apenas para fornecer informações ao Portal em caso de problemas
+     **/
+    private String internalCode = null;
 
     @XmlElement(name = "message")
     @ApiModelProperty(example = "Mensagem de exemplo.", value = "Mensagem de resposta do resultado da operação.")
@@ -45,6 +52,25 @@ public class RespostaApiDiagnosticoRegistro {
      * Operações disponíveis sobre o recurso.<br>Lista devolvida apenas quando a operação realizada sobre um recurso permite a realização de operações relacionadas.
      **/
     private List<LinkCover> links = null;
+
+    /**
+     * Código Interno da resposta. Não precisa ser manipulado pelo client. Utilize-o apenas para fornecer informações ao Portal em caso de problemas
+     *
+     * @return internalCode
+     **/
+    @JsonProperty("internal-code")
+    public String getInternalCode() {
+        return internalCode;
+    }
+
+    public void setInternalCode(String internalCode) {
+        this.internalCode = internalCode;
+    }
+
+    public RespostaApiDiagnosticoRegistro internalCode(String internalCode) {
+        this.internalCode = internalCode;
+        return this;
+    }
 
     /**
      * Mensagem de resposta do resultado da operação.
@@ -132,6 +158,7 @@ public class RespostaApiDiagnosticoRegistro {
     public String toString() {
 
         String sb = "class RespostaApiDiagnosticoRegistro {\n" +
+                "    internalCode: " + toIndentedString(internalCode) + "\n" +
                 "    message: " + toIndentedString(message) + "\n" +
                 "    identificacao: " + toIndentedString(identificacao) + "\n" +
                 "    situacao: " + toIndentedString(situacao) + "\n" +

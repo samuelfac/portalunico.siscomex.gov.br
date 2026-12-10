@@ -38,9 +38,9 @@ public class SefazProdutoCover {
     private String versaoProduto = null;
 
     @XmlElement(name = "niResponsavelProduto")
-    @ApiModelProperty(example = "00000000", value = "Número de Identificação  do operador estrangeiro<br>Caso seja CNPJ (Raiz): <br>Tamanho: 8<br>Formato: 'NNNNNNNN'<br>Caso seja CPF: <br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'")
+    @ApiModelProperty(example = "00000000", value = "Número de Identificação  do operador estrangeiro<br>Caso seja CNPJ (Raiz): <br>Tamanho: 8<br>Formato: 'AAAAAAAA'<br>Caso seja CPF: <br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'")
     /**
-     * Número de Identificação  do operador estrangeiro<br>Caso seja CNPJ (Raiz): <br>Tamanho: 8<br>Formato: 'NNNNNNNN'<br>Caso seja CPF: <br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'
+     * Número de Identificação  do operador estrangeiro<br>Caso seja CNPJ (Raiz): <br>Tamanho: 8<br>Formato: 'AAAAAAAA'<br>Caso seja CPF: <br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'
      **/
     private String niResponsavelProduto = null;
 
@@ -95,7 +95,7 @@ public class SefazProdutoCover {
     }
 
     /**
-     * Número de Identificação  do operador estrangeiro&lt;br&gt;Caso seja CNPJ (Raiz): &lt;br&gt;Tamanho: 8&lt;br&gt;Formato: &#39;NNNNNNNN&#39;&lt;br&gt;Caso seja CPF: &lt;br&gt;Tamanho: 11&lt;br&gt;Formato: &#39;NNNNNNNNNNN&#39;
+     * Número de Identificação  do operador estrangeiro&lt;br&gt;Caso seja CNPJ (Raiz): &lt;br&gt;Tamanho: 8&lt;br&gt;Formato: &#39;AAAAAAAA&#39;&lt;br&gt;Caso seja CPF: &lt;br&gt;Tamanho: 11&lt;br&gt;Formato: &#39;NNNNNNNNNNN&#39;
      *
      * @return niResponsavelProduto
      **/

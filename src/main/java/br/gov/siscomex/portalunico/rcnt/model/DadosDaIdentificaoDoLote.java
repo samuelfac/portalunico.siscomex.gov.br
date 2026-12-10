@@ -91,5 +91,5 @@ public class DadosDaIdentificaoDoLote {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

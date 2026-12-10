@@ -63,7 +63,19 @@ public class TributoCover {
 
         @XmlEnumValue("MULTA")
         @JsonProperty("MULTA")
-        MULTA("MULTA");
+        MULTA("MULTA"),
+
+        @XmlEnumValue("CBS")
+        @JsonProperty("CBS")
+        CBS("CBS"),
+
+        @XmlEnumValue("IBS_ESTADUAL")
+        @JsonProperty("IBS_ESTADUAL")
+        IBS_ESTADUAL("IBS_ESTADUAL"),
+
+        @XmlEnumValue("IBS_MUNICIPAL")
+        @JsonProperty("IBS_MUNICIPAL")
+        IBS_MUNICIPAL("IBS_MUNICIPAL");
 
 
         private final String value;

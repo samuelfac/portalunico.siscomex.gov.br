@@ -32,7 +32,19 @@ public class SituacaoRetificacaoLpco {
 
         @XmlEnumValue("PARA_ANALISE")
         @JsonProperty("PARA_ANALISE")
-        PARA_ANALISE("PARA_ANALISE");
+        PARA_ANALISE("PARA_ANALISE"),
+
+        @XmlEnumValue("AGUARDANDO_PAGAMENTO")
+        @JsonProperty("AGUARDANDO_PAGAMENTO")
+        AGUARDANDO_PAGAMENTO("AGUARDANDO_PAGAMENTO"),
+
+        @XmlEnumValue("DEFERIDO")
+        @JsonProperty("DEFERIDO")
+        DEFERIDO("DEFERIDO"),
+
+        @XmlEnumValue("INDEFERIDO")
+        @JsonProperty("INDEFERIDO")
+        INDEFERIDO("INDEFERIDO");
 
 
         private final String value;
@@ -74,7 +86,19 @@ public class SituacaoRetificacaoLpco {
 
         @XmlEnumValue("Para análise")
         @JsonProperty("Para análise")
-        PARA_AN_LISE("Para análise");
+        PARA_AN_LISE("Para análise"),
+
+        @XmlEnumValue("Aguardando pagamento")
+        @JsonProperty("Aguardando pagamento")
+        AGUARDANDO_PAGAMENTO("Aguardando pagamento"),
+
+        @XmlEnumValue("Deferido")
+        @JsonProperty("Deferido")
+        DEFERIDO("Deferido"),
+
+        @XmlEnumValue("Indeferido")
+        @JsonProperty("Indeferido")
+        INDEFERIDO("Indeferido");
 
 
         private final String value;
@@ -87,10 +111,10 @@ public class SituacaoRetificacaoLpco {
             return value;
         }
 
-    @Override
-    public String toString() {
-        return String.valueOf(value);
-    }
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
 
         public static DescricaoEnum fromValue(String v) {
             for (DescricaoEnum b : DescricaoEnum.values()) {
@@ -174,5 +198,5 @@ public class SituacaoRetificacaoLpco {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

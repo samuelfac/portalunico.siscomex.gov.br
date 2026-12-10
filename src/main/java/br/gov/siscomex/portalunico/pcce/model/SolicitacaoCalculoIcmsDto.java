@@ -17,7 +17,7 @@ import java.math.BigDecimal;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SolicitacaoCalculoIcmsDto", propOrder =
-        {"cnaeAdquirente", "cnaeImportador", "codMunicipioDesembaracoPretendido", "cpfSolicitante", "descricaoDespesasAduaneiras", "informacoesComplementares", "numeroDeclaracao", "opcaoIcms", "tipoDeclaracao", "tipoSolicitacao", "tipoTratamento", "ufAdquirente", "ufFavorecida", "ufImportador", "valorAfrmm", "valorDespesasAduaneiras", "versaoDeclaracao"
+        {"cnaeAdquirente", "cnaeImportador", "codMunicipioDesembaracoPretendido", "cpfSolicitante", "descricaoDespesasAduaneiras", "informacoesComplementares", "numeroDeclaracao", "opcaoIcms", "tipoDeclaracao", "tipoSolicitacao", "tipoTratamento", "ufAdquirente", "ufFavorecida", "ufImportador", "valorAfrmm", "valorAfrmmSemTum", "valorDespesasAduaneiras", "valorTum", "versaoDeclaracao"
         })
 
 @XmlRootElement(name = "SolicitacaoCalculoIcmsDto")
@@ -681,6 +681,14 @@ public class SolicitacaoCalculoIcmsDto {
      **/
     private BigDecimal valorAfrmm = null;
 
+    @XmlElement(name = "valorAfrmmSemTum")
+    @ApiModelProperty(example = "75.8", value = "Valor do AFRMM sem o valor da TUM<br>Formato: Decimal, com 2 casas decimais separadas por ponto.<br>Tamanho: 15,2")
+    @Valid
+    /**
+     * Valor do AFRMM sem o valor da TUM<br>Formato: Decimal, com 2 casas decimais separadas por ponto.<br>Tamanho: 15,2
+     **/
+    private BigDecimal valorAfrmmSemTum = null;
+
     @XmlElement(name = "valorDespesasAduaneiras")
     @ApiModelProperty(example = "162.57", value = "Valor das demais despesas aduaneiras<br>Formato: Decimal, com 2 casas decimais separadas por ponto.<br>Tamanho: 15,2")
     @Valid
@@ -688,6 +696,14 @@ public class SolicitacaoCalculoIcmsDto {
      * Valor das demais despesas aduaneiras<br>Formato: Decimal, com 2 casas decimais separadas por ponto.<br>Tamanho: 15,2
      **/
     private BigDecimal valorDespesasAduaneiras = null;
+
+    @XmlElement(name = "valorTum")
+    @ApiModelProperty(example = "20.0", value = "Valor da TUM<br>Formato: Decimal, com 2 casas decimais separadas por ponto.<br>Tamanho: 15,2")
+    @Valid
+    /**
+     * Valor da TUM<br>Formato: Decimal, com 2 casas decimais separadas por ponto.<br>Tamanho: 15,2
+     **/
+    private BigDecimal valorTum = null;
 
     @XmlElement(name = "versaoDeclaracao", required = true)
     @ApiModelProperty(example = "1", required = true, value = "Versão da declaração<br>Valor mínimo: 1<br>Valor máximo: 9999")
@@ -1009,6 +1025,25 @@ public class SolicitacaoCalculoIcmsDto {
     }
 
     /**
+     * Valor do AFRMM sem o valor da TUM&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
+     * @return valorAfrmmSemTum
+     **/
+    @JsonProperty("valorAfrmmSemTum")
+    public BigDecimal getValorAfrmmSemTum() {
+        return valorAfrmmSemTum;
+    }
+
+    public void setValorAfrmmSemTum(BigDecimal valorAfrmmSemTum) {
+        this.valorAfrmmSemTum = valorAfrmmSemTum;
+    }
+
+    public SolicitacaoCalculoIcmsDto valorAfrmmSemTum(BigDecimal valorAfrmmSemTum) {
+        this.valorAfrmmSemTum = valorAfrmmSemTum;
+        return this;
+    }
+
+    /**
      * Valor das demais despesas aduaneiras&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
      *
      * @return valorDespesasAduaneiras
@@ -1024,6 +1059,25 @@ public class SolicitacaoCalculoIcmsDto {
 
     public SolicitacaoCalculoIcmsDto valorDespesasAduaneiras(BigDecimal valorDespesasAduaneiras) {
         this.valorDespesasAduaneiras = valorDespesasAduaneiras;
+        return this;
+    }
+
+    /**
+     * Valor da TUM&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
+     * @return valorTum
+     **/
+    @JsonProperty("valorTum")
+    public BigDecimal getValorTum() {
+        return valorTum;
+    }
+
+    public void setValorTum(BigDecimal valorTum) {
+        this.valorTum = valorTum;
+    }
+
+    public SolicitacaoCalculoIcmsDto valorTum(BigDecimal valorTum) {
+        this.valorTum = valorTum;
         return this;
     }
 
@@ -1067,7 +1121,9 @@ public class SolicitacaoCalculoIcmsDto {
                 "    ufFavorecida: " + toIndentedString(ufFavorecida) + "\n" +
                 "    ufImportador: " + toIndentedString(ufImportador) + "\n" +
                 "    valorAfrmm: " + toIndentedString(valorAfrmm) + "\n" +
+                "    valorAfrmmSemTum: " + toIndentedString(valorAfrmmSemTum) + "\n" +
                 "    valorDespesasAduaneiras: " + toIndentedString(valorDespesasAduaneiras) + "\n" +
+                "    valorTum: " + toIndentedString(valorTum) + "\n" +
                 "    versaoDeclaracao: " + toIndentedString(versaoDeclaracao) + "\n" +
                 "}";
         return sb;

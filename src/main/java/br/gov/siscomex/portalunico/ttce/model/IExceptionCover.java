@@ -15,7 +15,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "IExceptionCover", propOrder =
-        {"path", "info", "field", "message", "date", "severity", "tag", "status", "code", "detail"
+        {"path", "field", "message", "date", "severity", "tag", "info", "status", "code", "detail"
         })
 
 @XmlRootElement(name = "IExceptionCover")
@@ -24,11 +24,6 @@ public class IExceptionCover {
     @XmlElement(name = "path")
     @ApiModelProperty(value = "")
     private String path = null;
-
-    @XmlElement(name = "info")
-    @ApiModelProperty(value = "")
-    @Valid
-    private DiagnosticInfo info = null;
 
     @XmlElement(name = "field")
     @ApiModelProperty(value = "")
@@ -93,6 +88,11 @@ public class IExceptionCover {
     @ApiModelProperty(value = "")
     private String tag = null;
 
+    @XmlElement(name = "info")
+    @ApiModelProperty(value = "")
+    @Valid
+    private DiagnosticInfo info = null;
+
     @XmlElement(name = "status")
     @ApiModelProperty(value = "")
     private Integer status = null;
@@ -122,25 +122,6 @@ public class IExceptionCover {
 
     public IExceptionCover path(String path) {
         this.path = path;
-        return this;
-    }
-
-    /**
-     * Get info
-     *
-     * @return info
-     **/
-    @JsonProperty("info")
-    public DiagnosticInfo getInfo() {
-        return info;
-    }
-
-    public void setInfo(DiagnosticInfo info) {
-        this.info = info;
-    }
-
-    public IExceptionCover info(DiagnosticInfo info) {
-        this.info = info;
         return this;
     }
 
@@ -225,6 +206,7 @@ public class IExceptionCover {
 
     /**
      * Get tag
+     *
      * @return tag
      **/
     @JsonProperty("tag")
@@ -242,7 +224,27 @@ public class IExceptionCover {
     }
 
     /**
+     * Get info
+     *
+     * @return info
+     **/
+    @JsonProperty("info")
+    public DiagnosticInfo getInfo() {
+        return info;
+    }
+
+    public void setInfo(DiagnosticInfo info) {
+        this.info = info;
+    }
+
+    public IExceptionCover info(DiagnosticInfo info) {
+        this.info = info;
+        return this;
+    }
+
+    /**
      * Get status
+     *
      * @return status
      **/
     @JsonProperty("status")
@@ -261,6 +263,7 @@ public class IExceptionCover {
 
     /**
      * Get code
+     *
      * @return code
      **/
     @JsonProperty("code")
@@ -307,12 +310,12 @@ public class IExceptionCover {
 
         String sb = "class IExceptionCover {\n" +
                 "    path: " + toIndentedString(path) + "\n" +
-                "    info: " + toIndentedString(info) + "\n" +
                 "    field: " + toIndentedString(field) + "\n" +
                 "    message: " + toIndentedString(message) + "\n" +
                 "    date: " + toIndentedString(date) + "\n" +
                 "    severity: " + toIndentedString(severity) + "\n" +
                 "    tag: " + toIndentedString(tag) + "\n" +
+                "    info: " + toIndentedString(info) + "\n" +
                 "    status: " + toIndentedString(status) + "\n" +
                 "    code: " + toIndentedString(code) + "\n" +
                 "    detail: " + toIndentedString(detail) + "\n" +
@@ -326,8 +329,8 @@ public class IExceptionCover {
      */
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
-      return "null";
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

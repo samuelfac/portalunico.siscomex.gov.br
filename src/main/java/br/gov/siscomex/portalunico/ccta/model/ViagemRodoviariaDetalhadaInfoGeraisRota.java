@@ -14,7 +14,7 @@ import java.time.LocalDate;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ViagemRodoviariaDetalhadaInfoGeraisRota", propOrder =
-        {"alfandegaPartida", "cidadeDestinoFinal", "cidadePartida", "dataPrevistaDestinoFinal", "dataPrevistaEntrada", "descricaoRotaInternacional", "numeroDTAExterior", "paisDestinoFinal", "paisPartida", "recintoAduaneiroEntrada", "unidadeRFBEntrada"
+        {"alfandegaPartida", "cidadeDestinoFinal", "cidadePartida", "dataPrevistaDestinoFinal", "dataPrevistaEntrada", "descricaoRotaInternacional", "numeroDTAExterior", "paisDestinoFinal", "paisPartida", "recintoAduaneiroEntrada", "recintoPartida", "unidadeRFBEntrada"
         })
 
 @XmlRootElement(name = "ViagemRodoviariaDetalhadaInfoGeraisRota")
@@ -23,7 +23,7 @@ public class ViagemRodoviariaDetalhadaInfoGeraisRota {
     @XmlElement(name = "alfandegaPartida")
     @ApiModelProperty(value = "")
     @Valid
-    private Recinto alfandegaPartida = null;
+    private Alfandega alfandegaPartida = null;
 
     @XmlElement(name = "cidadeDestinoFinal")
     @ApiModelProperty(value = "")
@@ -78,6 +78,11 @@ public class ViagemRodoviariaDetalhadaInfoGeraisRota {
     @Valid
     private Recinto recintoAduaneiroEntrada = null;
 
+    @XmlElement(name = "recintoPartida")
+    @ApiModelProperty(value = "")
+    @Valid
+    private Recinto recintoPartida = null;
+
     @XmlElement(name = "unidadeRFBEntrada")
     @ApiModelProperty(value = "")
     @Valid
@@ -89,15 +94,15 @@ public class ViagemRodoviariaDetalhadaInfoGeraisRota {
      * @return alfandegaPartida
      **/
     @JsonProperty("alfandegaPartida")
-    public Recinto getAlfandegaPartida() {
+    public Alfandega getAlfandegaPartida() {
         return alfandegaPartida;
     }
 
-    public void setAlfandegaPartida(Recinto alfandegaPartida) {
+    public void setAlfandegaPartida(Alfandega alfandegaPartida) {
         this.alfandegaPartida = alfandegaPartida;
     }
 
-    public ViagemRodoviariaDetalhadaInfoGeraisRota alfandegaPartida(Recinto alfandegaPartida) {
+    public ViagemRodoviariaDetalhadaInfoGeraisRota alfandegaPartida(Alfandega alfandegaPartida) {
         this.alfandegaPartida = alfandegaPartida;
         return this;
     }
@@ -238,6 +243,7 @@ public class ViagemRodoviariaDetalhadaInfoGeraisRota {
 
     /**
      * Get paisPartida
+     *
      * @return paisPartida
      **/
     @JsonProperty("paisPartida")
@@ -274,7 +280,27 @@ public class ViagemRodoviariaDetalhadaInfoGeraisRota {
     }
 
     /**
+     * Get recintoPartida
+     *
+     * @return recintoPartida
+     **/
+    @JsonProperty("recintoPartida")
+    public Recinto getRecintoPartida() {
+        return recintoPartida;
+    }
+
+    public void setRecintoPartida(Recinto recintoPartida) {
+        this.recintoPartida = recintoPartida;
+    }
+
+    public ViagemRodoviariaDetalhadaInfoGeraisRota recintoPartida(Recinto recintoPartida) {
+        this.recintoPartida = recintoPartida;
+        return this;
+    }
+
+    /**
      * Get unidadeRFBEntrada
+     *
      * @return unidadeRFBEntrada
      **/
     @JsonProperty("unidadeRFBEntrada")
@@ -306,6 +332,7 @@ public class ViagemRodoviariaDetalhadaInfoGeraisRota {
                 "    paisDestinoFinal: " + toIndentedString(paisDestinoFinal) + "\n" +
                 "    paisPartida: " + toIndentedString(paisPartida) + "\n" +
                 "    recintoAduaneiroEntrada: " + toIndentedString(recintoAduaneiroEntrada) + "\n" +
+                "    recintoPartida: " + toIndentedString(recintoPartida) + "\n" +
                 "    unidadeRFBEntrada: " + toIndentedString(unidadeRFBEntrada) + "\n" +
                 "}";
         return sb;

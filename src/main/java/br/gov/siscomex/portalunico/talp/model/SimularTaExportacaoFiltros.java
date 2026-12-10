@@ -60,7 +60,7 @@ public class SimularTaExportacaoFiltros {
     /**
      * Lista de atributos do NCM
      **/
-    private List<AtributoNcmValorDTO> atributos = new ArrayList<>();
+    private List<CodigoValorAtributoExternalDTO> atributos = new ArrayList<>();
 
     /**
      * Código do país em Iso2
@@ -149,20 +149,20 @@ public class SimularTaExportacaoFiltros {
      **/
     @JsonProperty("atributos")
     @NotNull
-    public List<AtributoNcmValorDTO> getAtributos() {
+    public List<CodigoValorAtributoExternalDTO> getAtributos() {
         return atributos;
     }
 
-    public void setAtributos(List<AtributoNcmValorDTO> atributos) {
+    public void setAtributos(List<CodigoValorAtributoExternalDTO> atributos) {
         this.atributos = atributos;
     }
 
-    public SimularTaExportacaoFiltros atributos(List<AtributoNcmValorDTO> atributos) {
+    public SimularTaExportacaoFiltros atributos(List<CodigoValorAtributoExternalDTO> atributos) {
         this.atributos = atributos;
         return this;
     }
 
-    public SimularTaExportacaoFiltros addAtributosItem(AtributoNcmValorDTO atributosItem) {
+    public SimularTaExportacaoFiltros addAtributosItem(CodigoValorAtributoExternalDTO atributosItem) {
         this.atributos.add(atributosItem);
         return this;
     }
@@ -188,7 +188,7 @@ public class SimularTaExportacaoFiltros {
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
             return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

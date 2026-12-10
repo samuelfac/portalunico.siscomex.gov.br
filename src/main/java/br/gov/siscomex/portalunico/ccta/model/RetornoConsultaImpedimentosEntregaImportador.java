@@ -16,7 +16,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "RetornoConsultaImpedimentosEntregaImportador", propOrder =
-        {"condicoes", "entregaAutorizada", "identificacaoCarga", "impedimentos", "numeroDocumentoSaida", "tipoCarga", "tipoDocumentoSaida"
+        {"condicoes", "entregaAutorizada", "identificacaoCarga", "impedimentoTotal", "impedimentos", "numeroDocumentoSaida", "tipoCarga", "tipoDocumentoSaida"
         })
 
 @XmlRootElement(name = "RetornoConsultaImpedimentosEntregaImportador")
@@ -47,6 +47,13 @@ public class RetornoConsultaImpedimentosEntregaImportador {
      * Identificação da carga (AWB/MAWB/HAWB/DSIC/CRT)<br/>Tamanho mínimo: 1<br/>Tamanho máximo: 35
      **/
     private String identificacaoCarga = null;
+
+    @XmlElement(name = "impedimentoTotal")
+    @ApiModelProperty(example = "false", value = "Indicador informando que a entrega tem impedimento total. Se há somente impedimentos parciais, o valor é FALSE e parte da carga pode ser entregue. Se houver pelo menos um impedimento total, o valor é TRUE e nenhuma parte da carga pode ser entregue. Utilizado somente para carga rodoviária CRT")
+    /**
+     * Indicador informando que a entrega tem impedimento total. Se há somente impedimentos parciais, o valor é FALSE e parte da carga pode ser entregue. Se houver pelo menos um impedimento total, o valor é TRUE e nenhuma parte da carga pode ser entregue. Utilizado somente para carga rodoviária CRT
+     **/
+    private Boolean impedimentoTotal = null;
 
     @XmlElement(name = "impedimentos")
     @ApiModelProperty(value = "Lista de impedimentos da entrega da carga ao importador")
@@ -115,9 +122,9 @@ public class RetornoConsultaImpedimentosEntregaImportador {
     }
 
     @XmlElement(name = "tipoCarga")
-    @ApiModelProperty(example = "740", value = "Tipo de carga. <p>Os tipos podem ser:</p><ul><li><em>740</em> – Air Waybill.</li><li><em>741</em> – Master Air Waybill.</li><li><em>703</em> – House Air Waybill.</li><li><em>14</em> – DSIC - Documento Subsidiário de Identificação de Carga.</li><li><em>13</em> – CRT - Conhecimento Rodoviário de Trânsito.</li></ul>")
+    @ApiModelProperty(example = "740", value = "Tipo de carga. <p>Os tipos podem ser:</p><ul><li><em>740</em> – Air Waybill.</li><li><em>741</em> – Master Air Waybill.</li><li><em>703</em> – House Air Waybill.</li><li><em>14</em> – DSIC - Documento Subsidiário de Identificação de Carga.</li><li><em>13</em> – CRT - Conhecimento Internacional de Transporte Rodoviário.</li></ul>")
     /**
-     * Tipo de carga. <p>Os tipos podem ser:</p><ul><li><em>740</em> – Air Waybill.</li><li><em>741</em> – Master Air Waybill.</li><li><em>703</em> – House Air Waybill.</li><li><em>14</em> – DSIC - Documento Subsidiário de Identificação de Carga.</li><li><em>13</em> – CRT - Conhecimento Rodoviário de Trânsito.</li></ul>
+     * Tipo de carga. <p>Os tipos podem ser:</p><ul><li><em>740</em> – Air Waybill.</li><li><em>741</em> – Master Air Waybill.</li><li><em>703</em> – House Air Waybill.</li><li><em>14</em> – DSIC - Documento Subsidiário de Identificação de Carga.</li><li><em>13</em> – CRT - Conhecimento Internacional de Transporte Rodoviário.</li></ul>
      **/
     private TipoCargaEnum tipoCarga = null;
 
@@ -258,6 +265,25 @@ public class RetornoConsultaImpedimentosEntregaImportador {
     }
 
     /**
+     * Indicador informando que a entrega tem impedimento total. Se há somente impedimentos parciais, o valor é FALSE e parte da carga pode ser entregue. Se houver pelo menos um impedimento total, o valor é TRUE e nenhuma parte da carga pode ser entregue. Utilizado somente para carga rodoviária CRT
+     *
+     * @return impedimentoTotal
+     **/
+    @JsonProperty("impedimentoTotal")
+    public Boolean isisImpedimentoTotal() {
+        return impedimentoTotal;
+    }
+
+    public void setImpedimentoTotal(Boolean impedimentoTotal) {
+        this.impedimentoTotal = impedimentoTotal;
+    }
+
+    public RetornoConsultaImpedimentosEntregaImportador impedimentoTotal(Boolean impedimentoTotal) {
+        this.impedimentoTotal = impedimentoTotal;
+        return this;
+    }
+
+    /**
      * Lista de impedimentos da entrega da carga ao importador
      *
      * @return impedimentos
@@ -301,7 +327,7 @@ public class RetornoConsultaImpedimentosEntregaImportador {
     }
 
     /**
-     * Tipo de carga. &lt;p&gt;Os tipos podem ser:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;em&gt;740&lt;/em&gt; – Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;741&lt;/em&gt; – Master Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;703&lt;/em&gt; – House Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;14&lt;/em&gt; – DSIC - Documento Subsidiário de Identificação de Carga.&lt;/li&gt;&lt;li&gt;&lt;em&gt;13&lt;/em&gt; – CRT - Conhecimento Rodoviário de Trânsito.&lt;/li&gt;&lt;/ul&gt;
+     * Tipo de carga. &lt;p&gt;Os tipos podem ser:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;em&gt;740&lt;/em&gt; – Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;741&lt;/em&gt; – Master Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;703&lt;/em&gt; – House Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;14&lt;/em&gt; – DSIC - Documento Subsidiário de Identificação de Carga.&lt;/li&gt;&lt;li&gt;&lt;em&gt;13&lt;/em&gt; – CRT - Conhecimento Internacional de Transporte Rodoviário.&lt;/li&gt;&lt;/ul&gt;
      *
      * @return tipoCarga
      **/
@@ -352,6 +378,7 @@ public class RetornoConsultaImpedimentosEntregaImportador {
                 "    condicoes: " + toIndentedString(condicoes) + "\n" +
                 "    entregaAutorizada: " + toIndentedString(entregaAutorizada) + "\n" +
                 "    identificacaoCarga: " + toIndentedString(identificacaoCarga) + "\n" +
+                "    impedimentoTotal: " + toIndentedString(impedimentoTotal) + "\n" +
                 "    impedimentos: " + toIndentedString(impedimentos) + "\n" +
                 "    numeroDocumentoSaida: " + toIndentedString(numeroDocumentoSaida) + "\n" +
                 "    tipoCarga: " + toIndentedString(tipoCarga) + "\n" +

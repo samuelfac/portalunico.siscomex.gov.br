@@ -103,10 +103,10 @@ public class SituacaoPagamentoTaxa {
             return value;
         }
 
-    @Override
-    public String toString() {
-        return String.valueOf(value);
-    }
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
 
         public static DescricaoEnum fromValue(String v) {
             for (DescricaoEnum b : DescricaoEnum.values()) {
@@ -190,5 +190,5 @@ public class SituacaoPagamentoTaxa {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

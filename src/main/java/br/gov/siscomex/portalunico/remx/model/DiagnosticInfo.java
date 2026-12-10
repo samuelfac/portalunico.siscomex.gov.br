@@ -11,19 +11,11 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DiagnosticInfo", propOrder =
-        {"ambiente", "fluxo", "mnemonico", "sistema", "trackerId", "url", "usuario", "visao"
+        {"mnemonico", "sistema", "ambiente", "visao", "usuario", "url", "fluxo", "trackerId"
         })
 
 @XmlRootElement(name = "DiagnosticInfo")
 public class DiagnosticInfo {
-
-    @XmlElement(name = "ambiente")
-    @ApiModelProperty(value = "")
-    private String ambiente = null;
-
-    @XmlElement(name = "fluxo")
-    @ApiModelProperty(value = "")
-    private String fluxo = null;
 
     @XmlElement(name = "mnemonico")
     @ApiModelProperty(value = "")
@@ -33,59 +25,29 @@ public class DiagnosticInfo {
     @ApiModelProperty(value = "")
     private String sistema = null;
 
-    @XmlElement(name = "trackerId")
+    @XmlElement(name = "ambiente")
     @ApiModelProperty(value = "")
-    private String trackerId = null;
-
-    @XmlElement(name = "url")
-    @ApiModelProperty(value = "")
-    private String url = null;
-
-    @XmlElement(name = "usuario")
-    @ApiModelProperty(value = "")
-    private String usuario = null;
+    private String ambiente = null;
 
     @XmlElement(name = "visao")
     @ApiModelProperty(value = "")
     private String visao = null;
 
-    /**
-     * Get ambiente
-     *
-     * @return ambiente
-     **/
-    @JsonProperty("ambiente")
-    public String getAmbiente() {
-        return ambiente;
-    }
+    @XmlElement(name = "usuario")
+    @ApiModelProperty(value = "")
+    private String usuario = null;
 
-    public void setAmbiente(String ambiente) {
-        this.ambiente = ambiente;
-    }
+    @XmlElement(name = "url")
+    @ApiModelProperty(value = "")
+    private String url = null;
 
-    public DiagnosticInfo ambiente(String ambiente) {
-        this.ambiente = ambiente;
-        return this;
-    }
+    @XmlElement(name = "fluxo")
+    @ApiModelProperty(value = "")
+    private String fluxo = null;
 
-    /**
-     * Get fluxo
-     *
-     * @return fluxo
-     **/
-    @JsonProperty("fluxo")
-    public String getFluxo() {
-        return fluxo;
-    }
-
-    public void setFluxo(String fluxo) {
-        this.fluxo = fluxo;
-    }
-
-    public DiagnosticInfo fluxo(String fluxo) {
-        this.fluxo = fluxo;
-        return this;
-    }
+    @XmlElement(name = "trackerId")
+    @ApiModelProperty(value = "")
+    private String trackerId = null;
 
     /**
      * Get mnemonico
@@ -126,21 +88,59 @@ public class DiagnosticInfo {
     }
 
     /**
-     * Get trackerId
+     * Get ambiente
      *
-     * @return trackerId
+     * @return ambiente
      **/
-    @JsonProperty("trackerId")
-    public String getTrackerId() {
-        return trackerId;
+    @JsonProperty("ambiente")
+    public String getAmbiente() {
+        return ambiente;
     }
 
-    public void setTrackerId(String trackerId) {
-        this.trackerId = trackerId;
+    public void setAmbiente(String ambiente) {
+        this.ambiente = ambiente;
     }
 
-    public DiagnosticInfo trackerId(String trackerId) {
-        this.trackerId = trackerId;
+    public DiagnosticInfo ambiente(String ambiente) {
+        this.ambiente = ambiente;
+        return this;
+    }
+
+    /**
+     * Get visao
+     *
+     * @return visao
+     **/
+    @JsonProperty("visao")
+    public String getVisao() {
+        return visao;
+    }
+
+    public void setVisao(String visao) {
+        this.visao = visao;
+    }
+
+    public DiagnosticInfo visao(String visao) {
+        this.visao = visao;
+        return this;
+    }
+
+    /**
+     * Get usuario
+     *
+     * @return usuario
+     **/
+    @JsonProperty("usuario")
+    public String getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(String usuario) {
+        this.usuario = usuario;
+    }
+
+    public DiagnosticInfo usuario(String usuario) {
+        this.usuario = usuario;
         return this;
     }
 
@@ -164,38 +164,40 @@ public class DiagnosticInfo {
     }
 
     /**
-     * Get usuario
-     * @return usuario
+     * Get fluxo
+     *
+     * @return fluxo
      **/
-    @JsonProperty("usuario")
-    public String getUsuario() {
-        return usuario;
+    @JsonProperty("fluxo")
+    public String getFluxo() {
+        return fluxo;
     }
 
-    public void setUsuario(String usuario) {
-        this.usuario = usuario;
+    public void setFluxo(String fluxo) {
+        this.fluxo = fluxo;
     }
 
-    public DiagnosticInfo usuario(String usuario) {
-        this.usuario = usuario;
+    public DiagnosticInfo fluxo(String fluxo) {
+        this.fluxo = fluxo;
         return this;
     }
 
     /**
-     * Get visao
-     * @return visao
+     * Get trackerId
+     *
+     * @return trackerId
      **/
-    @JsonProperty("visao")
-    public String getVisao() {
-        return visao;
+    @JsonProperty("trackerId")
+    public String getTrackerId() {
+        return trackerId;
     }
 
-    public void setVisao(String visao) {
-        this.visao = visao;
+    public void setTrackerId(String trackerId) {
+        this.trackerId = trackerId;
     }
 
-    public DiagnosticInfo visao(String visao) {
-        this.visao = visao;
+    public DiagnosticInfo trackerId(String trackerId) {
+        this.trackerId = trackerId;
         return this;
     }
 
@@ -204,14 +206,14 @@ public class DiagnosticInfo {
     public String toString() {
 
         String sb = "class DiagnosticInfo {\n" +
-                "    ambiente: " + toIndentedString(ambiente) + "\n" +
-                "    fluxo: " + toIndentedString(fluxo) + "\n" +
                 "    mnemonico: " + toIndentedString(mnemonico) + "\n" +
                 "    sistema: " + toIndentedString(sistema) + "\n" +
-                "    trackerId: " + toIndentedString(trackerId) + "\n" +
-                "    url: " + toIndentedString(url) + "\n" +
-                "    usuario: " + toIndentedString(usuario) + "\n" +
+                "    ambiente: " + toIndentedString(ambiente) + "\n" +
                 "    visao: " + toIndentedString(visao) + "\n" +
+                "    usuario: " + toIndentedString(usuario) + "\n" +
+                "    url: " + toIndentedString(url) + "\n" +
+                "    fluxo: " + toIndentedString(fluxo) + "\n" +
+                "    trackerId: " + toIndentedString(trackerId) + "\n" +
                 "}";
         return sb;
     }
@@ -222,8 +224,8 @@ public class DiagnosticInfo {
      */
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
-      return "null";
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

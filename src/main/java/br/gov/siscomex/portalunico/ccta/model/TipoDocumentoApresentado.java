@@ -18,16 +18,16 @@ import javax.xml.bind.annotation.XmlType;
 public class TipoDocumentoApresentado {
 
     @XmlElement(name = "codigo")
-    @ApiModelProperty(example = "48", value = "Código do Tipo do documento que será apresentado na fronteira para esta carga nesta viagem.")
+    @ApiModelProperty(example = "49", value = "Código do Tipo do documento que será apresentado na fronteira para esta carga nesta viagem.")
     /**
      * Código do Tipo do documento que será apresentado na fronteira para esta carga nesta viagem.
      **/
     private String codigo = null;
 
     @XmlElement(name = "descricao")
-    @ApiModelProperty(example = "Estatística oficial", value = "Descrição código do Tipo do documento que será apresentado na fronteira para esta carga nesta viagem.")
+    @ApiModelProperty(example = "Estatística oficial", value = "Descrição do Tipo do documento que será apresentado na fronteira para esta carga nesta viagem.")
     /**
-     * Descrição código do Tipo do documento que será apresentado na fronteira para esta carga nesta viagem.
+     * Descrição do Tipo do documento que será apresentado na fronteira para esta carga nesta viagem.
      **/
     private String descricao = null;
 
@@ -51,7 +51,7 @@ public class TipoDocumentoApresentado {
     }
 
     /**
-     * Descrição código do Tipo do documento que será apresentado na fronteira para esta carga nesta viagem.
+     * Descrição do Tipo do documento que será apresentado na fronteira para esta carga nesta viagem.
      *
      * @return descricao
      **/

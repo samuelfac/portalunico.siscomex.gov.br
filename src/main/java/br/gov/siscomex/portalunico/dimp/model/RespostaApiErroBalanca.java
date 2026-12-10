@@ -13,11 +13,18 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "RespostaApiErroBalanca", propOrder =
-        {"message", "errors"
+        {"internalCode", "message", "errors"
         })
 
 @XmlRootElement(name = "RespostaApiErroBalanca")
 public class RespostaApiErroBalanca {
+
+    @XmlElement(name = "internal-code")
+    @ApiModelProperty(example = "DIMP-ER0001", value = "Código Interno da resposta. Não precisa ser manipulado pelo client. Utilize-o apenas para fornecer informações ao Portal em caso de problemas")
+    /**
+     * Código Interno da resposta. Não precisa ser manipulado pelo client. Utilize-o apenas para fornecer informações ao Portal em caso de problemas
+     **/
+    private String internalCode = null;
 
     @XmlElement(name = "message")
     @ApiModelProperty(example = "Mensagem de exemplo.", value = "Mensagem de resposta do resultado da operação.")
@@ -33,6 +40,25 @@ public class RespostaApiErroBalanca {
      * Conjunto de erros de validação dos campos. Atributo devolvido apenas para erros HTTP 422. <br> Esta é uma lista opcional e fornece o detalhamento de todos os erros que deram origem ao erro 422<br> Quando houver mais de um erro, essa lista será preenchida com cada um dos erros<br> <b>Exemplo:</b> A lista detalhada dos problemas encontrados em um item, quando for gerado um erro 422 ao validar a inclusão de um item.
      **/
     private List<DuimpApiMessageCover> errors = null;
+
+    /**
+     * Código Interno da resposta. Não precisa ser manipulado pelo client. Utilize-o apenas para fornecer informações ao Portal em caso de problemas
+     *
+     * @return internalCode
+     **/
+    @JsonProperty("internal-code")
+    public String getInternalCode() {
+        return internalCode;
+    }
+
+    public void setInternalCode(String internalCode) {
+        this.internalCode = internalCode;
+    }
+
+    public RespostaApiErroBalanca internalCode(String internalCode) {
+        this.internalCode = internalCode;
+        return this;
+    }
 
     /**
      * Mensagem de resposta do resultado da operação.
@@ -82,6 +108,7 @@ public class RespostaApiErroBalanca {
     public String toString() {
 
         String sb = "class RespostaApiErroBalanca {\n" +
+                "    internalCode: " + toIndentedString(internalCode) + "\n" +
                 "    message: " + toIndentedString(message) + "\n" +
                 "    errors: " + toIndentedString(errors) + "\n" +
                 "}";

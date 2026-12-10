@@ -16,7 +16,7 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "CargaCover", propOrder =
-        {"tipoIdentificacaoCarga", "identificacao", "unidadeDeclarada", "motivoSituacaoEspecial", "seguro", "frete", "paisProcedencia"
+        {"tipoIdentificacaoCarga", "identificacao", "unidadeDeclarada", "motivoSituacaoEspecial", "seguro", "frete", "paisProcedencia", "multiplosConhecimentosCarga", "indicadores", "recintoEntregaMotivo"
         })
 
 @XmlRootElement(name = "CargaCover")
@@ -85,9 +85,9 @@ public class CargaCover {
     private UnidadeDeclaradaCover unidadeDeclarada = null;
 
     @XmlElement(name = "motivoSituacaoEspecial")
-    @ApiModelProperty(value = "Código do motivo da situação especial de despacho no sistema.<br>Tamanho: 5<br>Formato: 'NNNNN'<br>Origem: Sistema de Tabelas Aduaneiras - https://api-docs.portalunico.siscomex.gov.br/")
+    @ApiModelProperty(value = "Código do motivo da situação especial de despacho no sistema.<br>Tamanho: 5<br>Formato: 'NNNNN'<br>Origem: Sistema Tabelas Comex - https://api-docs.portalunico.siscomex.gov.br/")
     /**
-     * Código do motivo da situação especial de despacho no sistema.<br>Tamanho: 5<br>Formato: 'NNNNN'<br>Origem: Sistema de Tabelas Aduaneiras - https://api-docs.portalunico.siscomex.gov.br/
+     * Código do motivo da situação especial de despacho no sistema.<br>Tamanho: 5<br>Formato: 'NNNNN'<br>Origem: Sistema Tabelas Comex - https://api-docs.portalunico.siscomex.gov.br/
      **/
     private String motivoSituacaoEspecial = null;
 
@@ -105,6 +105,23 @@ public class CargaCover {
     @ApiModelProperty(value = "")
     @Valid
     private PaisProcedenciaCover paisProcedencia = null;
+
+    @XmlElement(name = "multiplosConhecimentosCarga")
+    @ApiModelProperty(value = "")
+    @Valid
+    private MultiplosConhecimentosCargaCover multiplosConhecimentosCarga = null;
+
+    @XmlElement(name = "indicadores")
+    @ApiModelProperty(value = "")
+    @Valid
+    private CargaIndicadoresCover indicadores = null;
+
+    @XmlElement(name = "recintoEntregaMotivo")
+    @ApiModelProperty(value = "Código de recinto onde será feita a entrega pelo número Duimp, cujo motivo de situação especial de despacho gere a necessidade de realizar a entrega pelo número da declaração<br> - Tamanho: 7")
+    /**
+     * Código de recinto onde será feita a entrega pelo número Duimp, cujo motivo de situação especial de despacho gere a necessidade de realizar a entrega pelo número da declaração<br> - Tamanho: 7
+     **/
+    private String recintoEntregaMotivo = null;
 
     /**
      * Descreve se a identificação da carga é do tipo CE ou RUC
@@ -168,7 +185,7 @@ public class CargaCover {
     }
 
     /**
-     * Código do motivo da situação especial de despacho no sistema.&lt;br&gt;Tamanho: 5&lt;br&gt;Formato: &#39;NNNNN&#39;&lt;br&gt;Origem: Sistema de Tabelas Aduaneiras - https://api-docs.portalunico.siscomex.gov.br/
+     * Código do motivo da situação especial de despacho no sistema.&lt;br&gt;Tamanho: 5&lt;br&gt;Formato: &#39;NNNNN&#39;&lt;br&gt;Origem: Sistema Tabelas Comex - https://api-docs.portalunico.siscomex.gov.br/
      *
      * @return motivoSituacaoEspecial
      **/
@@ -243,6 +260,63 @@ public class CargaCover {
         return this;
     }
 
+    /**
+     * Get multiplosConhecimentosCarga
+     *
+     * @return multiplosConhecimentosCarga
+     **/
+    @JsonProperty("multiplosConhecimentosCarga")
+    public MultiplosConhecimentosCargaCover getMultiplosConhecimentosCarga() {
+        return multiplosConhecimentosCarga;
+    }
+
+    public void setMultiplosConhecimentosCarga(MultiplosConhecimentosCargaCover multiplosConhecimentosCarga) {
+        this.multiplosConhecimentosCarga = multiplosConhecimentosCarga;
+    }
+
+    public CargaCover multiplosConhecimentosCarga(MultiplosConhecimentosCargaCover multiplosConhecimentosCarga) {
+        this.multiplosConhecimentosCarga = multiplosConhecimentosCarga;
+        return this;
+    }
+
+    /**
+     * Get indicadores
+     *
+     * @return indicadores
+     **/
+    @JsonProperty("indicadores")
+    public CargaIndicadoresCover getIndicadores() {
+        return indicadores;
+    }
+
+    public void setIndicadores(CargaIndicadoresCover indicadores) {
+        this.indicadores = indicadores;
+    }
+
+    public CargaCover indicadores(CargaIndicadoresCover indicadores) {
+        this.indicadores = indicadores;
+        return this;
+    }
+
+    /**
+     * Código de recinto onde será feita a entrega pelo número Duimp, cujo motivo de situação especial de despacho gere a necessidade de realizar a entrega pelo número da declaração&lt;br&gt; - Tamanho: 7
+     *
+     * @return recintoEntregaMotivo
+     **/
+    @JsonProperty("recintoEntregaMotivo")
+    public String getRecintoEntregaMotivo() {
+        return recintoEntregaMotivo;
+    }
+
+    public void setRecintoEntregaMotivo(String recintoEntregaMotivo) {
+        this.recintoEntregaMotivo = recintoEntregaMotivo;
+    }
+
+    public CargaCover recintoEntregaMotivo(String recintoEntregaMotivo) {
+        this.recintoEntregaMotivo = recintoEntregaMotivo;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -255,6 +329,9 @@ public class CargaCover {
                 "    seguro: " + toIndentedString(seguro) + "\n" +
                 "    frete: " + toIndentedString(frete) + "\n" +
                 "    paisProcedencia: " + toIndentedString(paisProcedencia) + "\n" +
+                "    multiplosConhecimentosCarga: " + toIndentedString(multiplosConhecimentosCarga) + "\n" +
+                "    indicadores: " + toIndentedString(indicadores) + "\n" +
+                "    recintoEntregaMotivo: " + toIndentedString(recintoEntregaMotivo) + "\n" +
                 "}";
         return sb;
     }

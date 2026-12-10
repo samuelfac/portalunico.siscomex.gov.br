@@ -170,7 +170,7 @@ public class DadosContinerUldInspeoNoInvasiva {
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
             return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

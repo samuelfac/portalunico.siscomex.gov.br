@@ -80,13 +80,12 @@ public class OpcaoIcmsAlteracaoDto {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("class OpcaoIcmsAlteracaoDto {\n");
 
-        sb.append("    ativa: ").append(toIndentedString(ativa)).append("\n");
-        sb.append("    descricaoOpcao: ").append(toIndentedString(descricaoOpcao)).append("\n");
-        sb.append("}");
-        return sb.toString();
+        String sb = "class OpcaoIcmsAlteracaoDto {\n" +
+                "    ativa: " + toIndentedString(ativa) + "\n" +
+                "    descricaoOpcao: " + toIndentedString(descricaoOpcao) + "\n" +
+                "}";
+        return sb;
     }
 
     /**

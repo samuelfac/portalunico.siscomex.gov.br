@@ -133,15 +133,14 @@ public class FundamentoLegalOpcionalDTO {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("class FundamentoLegalOpcionalDTO {\n");
 
-        sb.append("    codigoTributo: ").append(toIndentedString(codigoTributo)).append("\n");
-        sb.append("    codigoRegime: ").append(toIndentedString(codigoRegime)).append("\n");
-        sb.append("    codigoFundamentoLegal: ").append(toIndentedString(codigoFundamentoLegal)).append("\n");
-        sb.append("    codigoNomenclaturaAlternativa: ").append(toIndentedString(codigoNomenclaturaAlternativa)).append("\n");
-        sb.append("}");
-        return sb.toString();
+        String sb = "class FundamentoLegalOpcionalDTO {\n" +
+                "    codigoTributo: " + toIndentedString(codigoTributo) + "\n" +
+                "    codigoRegime: " + toIndentedString(codigoRegime) + "\n" +
+                "    codigoFundamentoLegal: " + toIndentedString(codigoFundamentoLegal) + "\n" +
+                "    codigoNomenclaturaAlternativa: " + toIndentedString(codigoNomenclaturaAlternativa) + "\n" +
+                "}";
+        return sb;
     }
 
     /**
@@ -152,6 +151,6 @@ public class FundamentoLegalOpcionalDTO {
         if (o == null) {
             return "null";
         }
-    return o.toString().replace("\n", "\n    ");
-  }
+        return o.toString().replace("\n", "\n    ");
+    }
 }

@@ -9,11 +9,12 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ProdutoIntegracaoResponseDTO", propOrder =
-        {"descricao", "denominacao", "modalidade", "ncm", "atributos", "atributosMultivalorados", "atributosCompostos", "atributosCompostosMultivalorados", "codigosInterno", "cpfCnpjRaiz", "codigo", "versao", "situacao"
+        {"descricao", "denominacao", "modalidade", "ncm", "atributos", "atributosMultivalorados", "atributosCompostos", "atributosCompostosMultivalorados", "codigosInterno", "inicioVigencia", "fimVigencia", "cpfCnpjRaiz", "codigo", "versao", "situacao"
         })
 
 @XmlRootElement(name = "ProdutoIntegracaoResponseDTO")
@@ -85,6 +86,20 @@ public class ProdutoIntegracaoResponseDTO {
      * Lista de códigos internos do produto do Exportador/Importador<br>Tamanho: 60
      **/
     private List<String> codigosInterno = null;
+
+    @XmlElement(name = "inicioVigencia")
+    @ApiModelProperty(value = "Data de inicio de vigência. Não informar, campo usuado somente para retorno.<br>Tamanho: 10<br>Formato: 'yyyy-MM-dd'")
+    /**
+     * Data de inicio de vigência. Não informar, campo usuado somente para retorno.<br>Tamanho: 10<br>Formato: 'yyyy-MM-dd'
+     **/
+    private OffsetDateTime inicioVigencia = null;
+
+    @XmlElement(name = "fimVigencia")
+    @ApiModelProperty(value = "Data de fim de vigência. Não informar, campo usuado somente para retorno.<br>Tamanho: 10<br>Formato: 'yyyy-MM-dd'")
+    /**
+     * Data de fim de vigência. Não informar, campo usuado somente para retorno.<br>Tamanho: 10<br>Formato: 'yyyy-MM-dd'
+     **/
+    private OffsetDateTime fimVigencia = null;
 
     @XmlElement(name = "cpfCnpjRaiz")
     @ApiModelProperty(example = "00000000", value = "CPF ou CNPJ raiz da empresa responsável. Informar os 8 primeiros dígitos do CNPJ, suprimindo os pontos<br>Tamanho: 8<br>Formato: 'NNNNNNNN'<br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'")
@@ -288,6 +303,7 @@ public class ProdutoIntegracaoResponseDTO {
 
     /**
      * Lista de códigos internos do produto do Exportador/Importador&lt;br&gt;Tamanho: 60
+     *
      * @return codigosInterno
      **/
     @JsonProperty("codigosInterno")
@@ -310,7 +326,46 @@ public class ProdutoIntegracaoResponseDTO {
     }
 
     /**
+     * Data de inicio de vigência. Não informar, campo usuado somente para retorno.&lt;br&gt;Tamanho: 10&lt;br&gt;Formato: &#39;yyyy-MM-dd&#39;
+     *
+     * @return inicioVigencia
+     **/
+    @JsonProperty("inicioVigencia")
+    public OffsetDateTime getInicioVigencia() {
+        return inicioVigencia;
+    }
+
+    public void setInicioVigencia(OffsetDateTime inicioVigencia) {
+        this.inicioVigencia = inicioVigencia;
+    }
+
+    public ProdutoIntegracaoResponseDTO inicioVigencia(OffsetDateTime inicioVigencia) {
+        this.inicioVigencia = inicioVigencia;
+        return this;
+    }
+
+    /**
+     * Data de fim de vigência. Não informar, campo usuado somente para retorno.&lt;br&gt;Tamanho: 10&lt;br&gt;Formato: &#39;yyyy-MM-dd&#39;
+     *
+     * @return fimVigencia
+     **/
+    @JsonProperty("fimVigencia")
+    public OffsetDateTime getFimVigencia() {
+        return fimVigencia;
+    }
+
+    public void setFimVigencia(OffsetDateTime fimVigencia) {
+        this.fimVigencia = fimVigencia;
+    }
+
+    public ProdutoIntegracaoResponseDTO fimVigencia(OffsetDateTime fimVigencia) {
+        this.fimVigencia = fimVigencia;
+        return this;
+    }
+
+    /**
      * CPF ou CNPJ raiz da empresa responsável. Informar os 8 primeiros dígitos do CNPJ, suprimindo os pontos&lt;br&gt;Tamanho: 8&lt;br&gt;Formato: &#39;NNNNNNNN&#39;&lt;br&gt;Tamanho: 11&lt;br&gt;Formato: &#39;NNNNNNNNNNN&#39;
+     *
      * @return cpfCnpjRaiz
      **/
     @JsonProperty("cpfCnpjRaiz")
@@ -329,6 +384,7 @@ public class ProdutoIntegracaoResponseDTO {
 
     /**
      * Código do produto. Informar somente quando for alterar/retificar um produto já cadastrado&lt;br&gt;Tamanho: 10&lt;br&gt;Formato: &#39;NNNNNNNNNN&#39;
+     *
      * @return codigo
      **/
     @JsonProperty("codigo")
@@ -347,6 +403,7 @@ public class ProdutoIntegracaoResponseDTO {
 
     /**
      * Versão do produto (exemplo: &#39;1&#39;) ou versão retificada do produto (exemplo: &#39;1.1&#39;). &lt;br&gt;Tamanho máximo: 8
+     *
      * @return versao
      **/
     @JsonProperty("versao")
@@ -365,6 +422,7 @@ public class ProdutoIntegracaoResponseDTO {
 
     /**
      * Código e descrição da situação do produto &lt;br&gt;Domínio: &lt;br&gt;(ATIVADO &lt;br&gt;DESATIVADO &lt;br&gt;RASCUNHO)
+     *
      * @return situacao
      **/
     @JsonProperty("situacao")
@@ -395,6 +453,8 @@ public class ProdutoIntegracaoResponseDTO {
                 "    atributosCompostos: " + toIndentedString(atributosCompostos) + "\n" +
                 "    atributosCompostosMultivalorados: " + toIndentedString(atributosCompostosMultivalorados) + "\n" +
                 "    codigosInterno: " + toIndentedString(codigosInterno) + "\n" +
+                "    inicioVigencia: " + toIndentedString(inicioVigencia) + "\n" +
+                "    fimVigencia: " + toIndentedString(fimVigencia) + "\n" +
                 "    cpfCnpjRaiz: " + toIndentedString(cpfCnpjRaiz) + "\n" +
                 "    codigo: " + toIndentedString(codigo) + "\n" +
                 "    versao: " + toIndentedString(versao) + "\n" +

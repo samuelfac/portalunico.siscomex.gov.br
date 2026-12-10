@@ -165,6 +165,7 @@ public class DiagnosticInfo {
 
     /**
      * Get usuario
+     *
      * @return usuario
      **/
     @JsonProperty("usuario")
@@ -183,6 +184,7 @@ public class DiagnosticInfo {
 
     /**
      * Get visao
+     *
      * @return visao
      **/
     @JsonProperty("visao")
@@ -222,8 +224,8 @@ public class DiagnosticInfo {
      */
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
-      return "null";
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

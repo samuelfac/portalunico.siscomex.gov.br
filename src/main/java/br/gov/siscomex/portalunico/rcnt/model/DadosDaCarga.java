@@ -91,5 +91,5 @@ public class DadosDaCarga {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

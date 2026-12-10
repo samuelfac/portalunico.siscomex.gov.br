@@ -14,10 +14,11 @@ import javax.xml.bind.annotation.XmlEnumValue;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.math.BigDecimal;
+import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DeclaracaoIcmsDTO", propOrder =
-        {"cpfSolicitante", "descricaoDespesasAduaneiras", "informacoesComplementares", "numMandadoJudicial", "numeroDuimp", "opcaoIcms", "periodoReferencia", "situacaoSolicitacao", "status", "tipoDeclaracao", "tipoTratamento", "ufFavorecida", "valorAfrmm", "valorCIFExonerado", "valorCIFPagamento", "valorDespesasAduaneiras", "valorIcms", "valorPagarIcms", "valorPagoIcms", "versaoDuimp"
+        {"cpfSolicitante", "descricaoDespesasAduaneiras", "guias", "informacoesComplementares", "numMandadoJudicial", "numeroDuimp", "opcaoIcms", "periodoReferencia", "situacaoSolicitacao", "status", "tipoDeclaracao", "tipoTratamento", "ufFavorecida", "valorAfrmm", "valorAfrmmSemTum", "valorCIFExonerado", "valorCIFPagamento", "valorDespesasAduaneiras", "valorIcms", "valorPagarIcms", "valorPagoIcms", "valorTum", "versaoDuimp"
         })
 
 @XmlRootElement(name = "DeclaracaoIcmsDTO")
@@ -40,6 +41,14 @@ public class DeclaracaoIcmsDTO {
      * Descrição das demais despesas aduaneiras <br>Tamanho máximo: 400
      **/
     private String descricaoDespesasAduaneiras = null;
+
+    @XmlElement(name = "guias")
+    @ApiModelProperty(value = "Lista de guias de pagamento de ICMS (não canceladas)")
+    @Valid
+    /**
+     * Lista de guias de pagamento de ICMS (não canceladas)
+     **/
+    private List<GuiaIcmsIntervenientesDTO> guias = null;
 
     @XmlElement(name = "informacoesComplementares")
     @ApiModelProperty(value = "Texto livre com informações complementares pertinentes <br>Tamanho máximo: 400")
@@ -445,6 +454,14 @@ public class DeclaracaoIcmsDTO {
      **/
     private BigDecimal valorAfrmm = null;
 
+    @XmlElement(name = "valorAfrmmSemTum")
+    @ApiModelProperty(example = "75.8", value = "Valor do AFRMM sem o valor da TUM<br>Formato: Decimal, com 2 casas decimais separadas por ponto.<br>Tamanho: 15,2")
+    @Valid
+    /**
+     * Valor do AFRMM sem o valor da TUM<br>Formato: Decimal, com 2 casas decimais separadas por ponto.<br>Tamanho: 15,2
+     **/
+    private BigDecimal valorAfrmmSemTum = null;
+
     @XmlElement(name = "valorCIFExonerado")
     @ApiModelProperty(example = "60.33", value = "Valor CIF considerado para exoneração (abatido da base de cálculo de ICMS)<br>Formato: Decimal, com 2 casas decimais separadas por ponto.<br>Tamanho: 15,2<br/>(*) Obrigatório se tipoSolicitacao = 'EXONERACAO_PAG_PARCIAL_DUIMP' ou 'EXONERACAO_INTEGRAL_DUIMP' e tipo de tratamento != 'CALCULO_SEFAZ'.")
     @Valid
@@ -493,6 +510,14 @@ public class DeclaracaoIcmsDTO {
      **/
     private BigDecimal valorPagoIcms = null;
 
+    @XmlElement(name = "valorTum")
+    @ApiModelProperty(example = "20.0", value = "Valor da TUM<br>Formato: Decimal, com 2 casas decimais separadas por ponto.<br>Tamanho: 15,2")
+    @Valid
+    /**
+     * Valor da TUM<br>Formato: Decimal, com 2 casas decimais separadas por ponto.<br>Tamanho: 15,2
+     **/
+    private BigDecimal valorTum = null;
+
     @XmlElement(name = "versaoDuimp", required = true)
     @ApiModelProperty(example = "1", required = true, value = "Versão da Duimp<br>Valor mínimo: 1<br>Valor máximo: 9999")
     /**
@@ -536,6 +561,30 @@ public class DeclaracaoIcmsDTO {
 
     public DeclaracaoIcmsDTO descricaoDespesasAduaneiras(String descricaoDespesasAduaneiras) {
         this.descricaoDespesasAduaneiras = descricaoDespesasAduaneiras;
+        return this;
+    }
+
+    /**
+     * Lista de guias de pagamento de ICMS (não canceladas)
+     *
+     * @return guias
+     **/
+    @JsonProperty("guias")
+    public List<GuiaIcmsIntervenientesDTO> getGuias() {
+        return guias;
+    }
+
+    public void setGuias(List<GuiaIcmsIntervenientesDTO> guias) {
+        this.guias = guias;
+    }
+
+    public DeclaracaoIcmsDTO guias(List<GuiaIcmsIntervenientesDTO> guias) {
+        this.guias = guias;
+        return this;
+    }
+
+    public DeclaracaoIcmsDTO addGuiasItem(GuiaIcmsIntervenientesDTO guiasItem) {
+        this.guias.add(guiasItem);
         return this;
     }
 
@@ -661,6 +710,7 @@ public class DeclaracaoIcmsDTO {
 
     /**
      * Observação, conforme o tipo de tratamento
+     *
      * @return status
      **/
     @JsonProperty("status")
@@ -748,6 +798,7 @@ public class DeclaracaoIcmsDTO {
 
     /**
      * Equivale ao somatório dos valores do AFRMM e da TUM que foram efetivamente considerados na base de cálculo do ICMS&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2&lt;br/&gt;(*) Obrigatório para Duimp de modal marítmo.
+     *
      * @return valorAfrmm
      **/
     @JsonProperty("valorAfrmm")
@@ -765,7 +816,27 @@ public class DeclaracaoIcmsDTO {
     }
 
     /**
+     * Valor do AFRMM sem o valor da TUM&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
+     * @return valorAfrmmSemTum
+     **/
+    @JsonProperty("valorAfrmmSemTum")
+    public BigDecimal getValorAfrmmSemTum() {
+        return valorAfrmmSemTum;
+    }
+
+    public void setValorAfrmmSemTum(BigDecimal valorAfrmmSemTum) {
+        this.valorAfrmmSemTum = valorAfrmmSemTum;
+    }
+
+    public DeclaracaoIcmsDTO valorAfrmmSemTum(BigDecimal valorAfrmmSemTum) {
+        this.valorAfrmmSemTum = valorAfrmmSemTum;
+        return this;
+    }
+
+    /**
      * Valor CIF considerado para exoneração (abatido da base de cálculo de ICMS)&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2&lt;br/&gt;(*) Obrigatório se tipoSolicitacao &#x3D; &#39;EXONERACAO_PAG_PARCIAL_DUIMP&#39; ou &#39;EXONERACAO_INTEGRAL_DUIMP&#39; e tipo de tratamento !&#x3D; &#39;CALCULO_SEFAZ&#39;.
+     *
      * @return valorCIFExonerado
      **/
     @JsonProperty("valorCIFExonerado")
@@ -784,6 +855,7 @@ public class DeclaracaoIcmsDTO {
 
     /**
      * Valor considerado para a base de cálculo do ICMS quando a declaração for um pagamento parcial&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2&lt;br/&gt;(*) Obrigatório se tipoSolicitacao &#x3D; &#39;PAGAMENTO_PARCIAL_DUIMP&#39; ou &#39;EXONERACAO_PAG_PARCIAL_DUIMP&#39; e tipo de tratamento !&#x3D; &#39;CALCULO_SEFAZ&#39;.
+     *
      * @return valorCIFPagamento
      **/
     @JsonProperty("valorCIFPagamento")
@@ -802,6 +874,7 @@ public class DeclaracaoIcmsDTO {
 
     /**
      * Valor das demais despesas aduaneiras&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
      * @return valorDespesasAduaneiras
      **/
     @JsonProperty("valorDespesasAduaneiras")
@@ -820,6 +893,7 @@ public class DeclaracaoIcmsDTO {
 
     /**
      * Valor do ICMS importação&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2&lt;br/&gt;(*) Obrigatório se tipoSolicitacao &#x3D; &#39;PAGAMENTO_INTEGRAL_DUIMP&#39; ou &#39;PAGAMENTO_PARCIAL_DUIMP&#39; ou &#39;EXONERACAO_PAG_PARCIAL_DUIMP&#39; e tipo de tratamento !&#x3D; &#39;CALCULO_SEFAZ&#39;.
+     *
      * @return valorIcms
      **/
     @JsonProperty("valorIcms")
@@ -838,6 +912,7 @@ public class DeclaracaoIcmsDTO {
 
     /**
      * Valor a pagar do ICMS&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
      * @return valorPagarIcms
      **/
     @JsonProperty("valorPagarIcms")
@@ -876,7 +951,27 @@ public class DeclaracaoIcmsDTO {
     }
 
     /**
+     * Valor da TUM&lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
+     * @return valorTum
+     **/
+    @JsonProperty("valorTum")
+    public BigDecimal getValorTum() {
+        return valorTum;
+    }
+
+    public void setValorTum(BigDecimal valorTum) {
+        this.valorTum = valorTum;
+    }
+
+    public DeclaracaoIcmsDTO valorTum(BigDecimal valorTum) {
+        this.valorTum = valorTum;
+        return this;
+    }
+
+    /**
      * Versão da Duimp&lt;br&gt;Valor mínimo: 1&lt;br&gt;Valor máximo: 9999
+     *
      * @return versaoDuimp
      **/
     @JsonProperty("versaoDuimp")
@@ -901,6 +996,7 @@ public class DeclaracaoIcmsDTO {
         String sb = "class DeclaracaoIcmsDTO {\n" +
                 "    cpfSolicitante: " + toIndentedString(cpfSolicitante) + "\n" +
                 "    descricaoDespesasAduaneiras: " + toIndentedString(descricaoDespesasAduaneiras) + "\n" +
+                "    guias: " + toIndentedString(guias) + "\n" +
                 "    informacoesComplementares: " + toIndentedString(informacoesComplementares) + "\n" +
                 "    numMandadoJudicial: " + toIndentedString(numMandadoJudicial) + "\n" +
                 "    numeroDuimp: " + toIndentedString(numeroDuimp) + "\n" +
@@ -912,12 +1008,14 @@ public class DeclaracaoIcmsDTO {
                 "    tipoTratamento: " + toIndentedString(tipoTratamento) + "\n" +
                 "    ufFavorecida: " + toIndentedString(ufFavorecida) + "\n" +
                 "    valorAfrmm: " + toIndentedString(valorAfrmm) + "\n" +
+                "    valorAfrmmSemTum: " + toIndentedString(valorAfrmmSemTum) + "\n" +
                 "    valorCIFExonerado: " + toIndentedString(valorCIFExonerado) + "\n" +
                 "    valorCIFPagamento: " + toIndentedString(valorCIFPagamento) + "\n" +
                 "    valorDespesasAduaneiras: " + toIndentedString(valorDespesasAduaneiras) + "\n" +
                 "    valorIcms: " + toIndentedString(valorIcms) + "\n" +
                 "    valorPagarIcms: " + toIndentedString(valorPagarIcms) + "\n" +
                 "    valorPagoIcms: " + toIndentedString(valorPagoIcms) + "\n" +
+                "    valorTum: " + toIndentedString(valorTum) + "\n" +
                 "    versaoDuimp: " + toIndentedString(versaoDuimp) + "\n" +
                 "}";
         return sb;
@@ -932,5 +1030,5 @@ public class DeclaracaoIcmsDTO {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

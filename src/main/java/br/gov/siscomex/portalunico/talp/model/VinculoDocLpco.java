@@ -300,6 +300,7 @@ public class VinculoDocLpco {
 
     /**
      * Se o LPCO  tiver um campo com código VMLE, este campo indicará qual é a quantidade da cota definida pelo LPCO que foi consumida por este vínculo&lt;br&gt;Formato: número com precisão máxima de 2 casas decimais
+     *
      * @return vmle
      **/
     @JsonProperty("vmle")
@@ -341,9 +342,9 @@ public class VinculoDocLpco {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

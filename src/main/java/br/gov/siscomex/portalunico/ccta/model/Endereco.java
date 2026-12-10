@@ -38,9 +38,9 @@ public class Endereco {
     private Cidade cidade = null;
 
     @XmlElement(name = "estado")
-    @ApiModelProperty(value = "Estado do endereço")
+    @ApiModelProperty(value = "Estado ou província do endereço")
     /**
-     * Estado do endereço
+     * Estado ou província do endereço
      **/
     private String estado = null;
 
@@ -114,7 +114,7 @@ public class Endereco {
     }
 
     /**
-     * Estado do endereço
+     * Estado ou província do endereço
      *
      * @return estado
      **/

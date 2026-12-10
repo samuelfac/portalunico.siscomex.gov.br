@@ -31,7 +31,7 @@ public class Recebedor {
     private String cnpj = null;
 
     @XmlElement(name = "cpf")
-    @ApiModelProperty(example = "15573459106", value = "CPF do recebedor<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Informado apenas quando o recebedor for nacional e pessoa física.")
+    @ApiModelProperty(example = "99999999999", value = "CPF do recebedor<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Informado apenas quando o recebedor for nacional e pessoa física.")
     /**
      * CPF do recebedor<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Informado apenas quando o recebedor for nacional e pessoa física.
      **/
@@ -131,14 +131,15 @@ public class Recebedor {
 
     @Override
     public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("class Recebedor {\n");
 
-        String sb = "class Recebedor {\n" +
-                "    cnpj: " + toIndentedString(cnpj) + "\n" +
-                "    cpf: " + toIndentedString(cpf) + "\n" +
-                "    nomeEstrangeiro: " + toIndentedString(nomeEstrangeiro) + "\n" +
-                "    viaTransporte: " + toIndentedString(viaTransporte) + "\n" +
-                "}";
-        return sb;
+        sb.append("    cnpj: ").append(toIndentedString(cnpj)).append("\n");
+        sb.append("    cpf: ").append(toIndentedString(cpf)).append("\n");
+        sb.append("    nomeEstrangeiro: ").append(toIndentedString(nomeEstrangeiro)).append("\n");
+        sb.append("    viaTransporte: ").append(toIndentedString(viaTransporte)).append("\n");
+        sb.append("}");
+        return sb.toString();
     }
 
     /**

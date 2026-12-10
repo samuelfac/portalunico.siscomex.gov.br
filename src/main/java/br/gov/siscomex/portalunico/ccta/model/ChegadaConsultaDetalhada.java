@@ -13,7 +13,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ChegadaConsultaDetalhada", propOrder =
-        {"codigoAeroportoChegada", "dataHoraChegadaEfetiva", "dataHoraChegadaPrevista", "dataHoraPartidaPrevista", "prefixoAeronaveChegadaEfetiva", "recintoAduaneiroChegada", "termoEntrada", "uldBlks"
+        {"codigoAeroportoChegada", "codigoAvanac", "dataHoraChegadaEfetiva", "dataHoraChegadaPrevista", "dataHoraPartidaPrevista", "prefixoAeronaveChegadaEfetiva", "recintoAduaneiroChegada", "termoEntrada", "uldBlks"
         })
 
 @XmlRootElement(name = "ChegadaConsultaDetalhada")
@@ -25,6 +25,13 @@ public class ChegadaConsultaDetalhada {
      * Código IATA do aeroporto<br/>Tamanho: 3
      **/
     private String codigoAeroportoChegada = null;
+
+    @XmlElement(name = "codigoAvanac")
+    @ApiModelProperty(example = "xxxx", value = "Codigo Avanac")
+    /**
+     * Codigo Avanac
+     **/
+    private String codigoAvanac = null;
 
     @XmlElement(name = "dataHoraChegadaEfetiva")
     @ApiModelProperty(example = "2020-08-07T15:45:38-03:00", value = "Data/Hora de chegada efetiva.<br/> Formato: yyyy-MM-dd'T'HH:mm:ssZ")
@@ -92,6 +99,25 @@ public class ChegadaConsultaDetalhada {
 
     public ChegadaConsultaDetalhada codigoAeroportoChegada(String codigoAeroportoChegada) {
         this.codigoAeroportoChegada = codigoAeroportoChegada;
+        return this;
+    }
+
+    /**
+     * Codigo Avanac
+     *
+     * @return codigoAvanac
+     **/
+    @JsonProperty("codigoAvanac")
+    public String getCodigoAvanac() {
+        return codigoAvanac;
+    }
+
+    public void setCodigoAvanac(String codigoAvanac) {
+        this.codigoAvanac = codigoAvanac;
+    }
+
+    public ChegadaConsultaDetalhada codigoAvanac(String codigoAvanac) {
+        this.codigoAvanac = codigoAvanac;
         return this;
     }
 
@@ -239,6 +265,7 @@ public class ChegadaConsultaDetalhada {
 
         String sb = "class ChegadaConsultaDetalhada {\n" +
                 "    codigoAeroportoChegada: " + toIndentedString(codigoAeroportoChegada) + "\n" +
+                "    codigoAvanac: " + toIndentedString(codigoAvanac) + "\n" +
                 "    dataHoraChegadaEfetiva: " + toIndentedString(dataHoraChegadaEfetiva) + "\n" +
                 "    dataHoraChegadaPrevista: " + toIndentedString(dataHoraChegadaPrevista) + "\n" +
                 "    dataHoraPartidaPrevista: " + toIndentedString(dataHoraPartidaPrevista) + "\n" +

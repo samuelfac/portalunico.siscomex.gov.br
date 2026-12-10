@@ -26,7 +26,7 @@ public interface ServicosExternosSefazApi {
 
     /**
      * Consultar os dados de uma versão especificada de uma DUIMP registrada.
-     *
+     * <p>
      * Use esta funcionalidade para consultar os dados completos (dados gerais e itens) de uma versão específica de uma Duimp registrada.
      *
      */
@@ -46,7 +46,7 @@ public interface ServicosExternosSefazApi {
 
     /**
      * Consultar os dados da versão vigente de uma DUIMP registrada.
-     *
+     * <p>
      * Use esta funcionalidade para consultar os dados completos (dados gerais e itens) da versão vigente de uma Duimp registrada.
      *
      */

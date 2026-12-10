@@ -15,7 +15,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ItemCover", propOrder =
-        {"identificacao", "produto", "caracterizacaoImportacao", "indicadorExportadorFabricante", "fabricante", "exportador", "indicadorCompradorVendedor", "mercadoria", "condicaoVenda", "lpcos", "certificadoMercosul", "declaracoesVinculadas", "dadosCambiais", "atributosDuimp", "atributosFundamentoLegalDuimp", "tributos"
+        {"identificacao", "produto", "caracterizacaoImportacao", "indicadorExportadorFabricante", "fabricante", "exportador", "indicadorCompradorVendedor", "mercadoria", "condicaoVenda", "lpcos", "certificadoMercosul", "declaracoesVinculadas", "dadosCambiais", "atributosDuimp", "atributosFundamentoLegalDuimp", "tributos", "utilizacaoProcesso", "localConsumo"
         })
 
 @XmlRootElement(name = "ItemCover")
@@ -104,6 +104,16 @@ public class ItemCover {
     @ApiModelProperty(value = "")
     @Valid
     private List<TributoItemCover> tributos = null;
+
+    @XmlElement(name = "utilizacaoProcesso")
+    @ApiModelProperty(value = "")
+    @Valid
+    private UtilizacaoProcessoItemCover utilizacaoProcesso = null;
+
+    @XmlElement(name = "localConsumo")
+    @ApiModelProperty(value = "")
+    @Valid
+    private LocalConsumoItemCover localConsumo = null;
 
     /**
      * Get identificacao
@@ -285,6 +295,7 @@ public class ItemCover {
 
     /**
      * Get lpcos
+     *
      * @return lpcos
      **/
     @JsonProperty("lpcos")
@@ -356,6 +367,7 @@ public class ItemCover {
 
     /**
      * Get dadosCambiais
+     *
      * @return dadosCambiais
      **/
     @JsonProperty("dadosCambiais")
@@ -375,6 +387,7 @@ public class ItemCover {
 
     /**
      * Get atributosDuimp
+     *
      * @return atributosDuimp
      **/
     @JsonProperty("atributosDuimp")
@@ -444,6 +457,44 @@ public class ItemCover {
         return this;
     }
 
+    /**
+     * Get utilizacaoProcesso
+     *
+     * @return utilizacaoProcesso
+     **/
+    @JsonProperty("utilizacaoProcesso")
+    public UtilizacaoProcessoItemCover getUtilizacaoProcesso() {
+        return utilizacaoProcesso;
+    }
+
+    public void setUtilizacaoProcesso(UtilizacaoProcessoItemCover utilizacaoProcesso) {
+        this.utilizacaoProcesso = utilizacaoProcesso;
+    }
+
+    public ItemCover utilizacaoProcesso(UtilizacaoProcessoItemCover utilizacaoProcesso) {
+        this.utilizacaoProcesso = utilizacaoProcesso;
+        return this;
+    }
+
+    /**
+     * Get localConsumo
+     *
+     * @return localConsumo
+     **/
+    @JsonProperty("localConsumo")
+    public LocalConsumoItemCover getLocalConsumo() {
+        return localConsumo;
+    }
+
+    public void setLocalConsumo(LocalConsumoItemCover localConsumo) {
+        this.localConsumo = localConsumo;
+    }
+
+    public ItemCover localConsumo(LocalConsumoItemCover localConsumo) {
+        this.localConsumo = localConsumo;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -465,6 +516,8 @@ public class ItemCover {
                 "    atributosDuimp: " + toIndentedString(atributosDuimp) + "\n" +
                 "    atributosFundamentoLegalDuimp: " + toIndentedString(atributosFundamentoLegalDuimp) + "\n" +
                 "    tributos: " + toIndentedString(tributos) + "\n" +
+                "    utilizacaoProcesso: " + toIndentedString(utilizacaoProcesso) + "\n" +
+                "    localConsumo: " + toIndentedString(localConsumo) + "\n" +
                 "}";
         return sb;
     }

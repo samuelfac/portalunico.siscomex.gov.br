@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
-import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
@@ -13,41 +13,37 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Local", propOrder =
-        {"codigoURF", "codigoRA", "coordenadas"
+        {"codigoURF", "codigoRA"
         })
 
 @XmlRootElement(name = "Local")
 /**
- * Dados do local da entrega
+ * Dados do local da recepção
  **/
-@ApiModel(description = "Dados do local da entrega")
+@ApiModel(description = "Dados do local da recepção")
 public class Local {
 
-    @XmlElement(name = "codigoURF")
-    @ApiModelProperty(example = "0717600", value = "Código da unidade da Receita Federal onde a recepção está sendo efetuada<br>Tamanho: 7<br>Formato: NNNNNNN<br>Domínio: Tabela de Unidades da RFB.<br>Deve ser informado apenas quando o receptor não for um depositário.")
+    @XmlElement(name = "codigoURF", required = true)
+    @ApiModelProperty(example = "0817600", required = true, value = "Código da Unidade da Receita Federal de Despacho<br>Tamanho: 7<br>Formato: NNNNNNN<br>Domínio: Tabela de Unidades da RFB de Despacho")
     /**
-     * Código da unidade da Receita Federal onde a recepção está sendo efetuada<br>Tamanho: 7<br>Formato: NNNNNNN<br>Domínio: Tabela de Unidades da RFB.<br>Deve ser informado apenas quando o receptor não for um depositário.
+     * Código da Unidade da Receita Federal de Despacho<br>Tamanho: 7<br>Formato: NNNNNNN<br>Domínio: Tabela de Unidades da RFB de Despacho
      **/
     private String codigoURF = null;
 
-    @XmlElement(name = "codigoRA")
-    @ApiModelProperty(example = "7911101", value = "Código do recinto alfandegado onde a recepção está sendo efetuada<br>Tamanho: 7<br>Formato: NNNNNNN<br>Domínio: Tabela de recintos aduaneiros<br>Deve ser informado apenas quando o receptor for um depositário.")
+    @XmlElement(name = "codigoRA", required = true)
+    @ApiModelProperty(example = "8911101", required = true, value = "Código do Recinto Alfandegado<br>Tamanho: 7<br>Formato: NNNNNNN<br>Domínio: Tabela de Recintos Alfandegados.<br>Deve ser informado somente quando o atributo coordenadas não for informado.")
     /**
-     * Código do recinto alfandegado onde a recepção está sendo efetuada<br>Tamanho: 7<br>Formato: NNNNNNN<br>Domínio: Tabela de recintos aduaneiros<br>Deve ser informado apenas quando o receptor for um depositário.
+     * Código do Recinto Alfandegado<br>Tamanho: 7<br>Formato: NNNNNNN<br>Domínio: Tabela de Recintos Alfandegados.<br>Deve ser informado somente quando o atributo coordenadas não for informado.
      **/
     private String codigoRA = null;
 
-    @XmlElement(name = "coordenadas")
-    @ApiModelProperty(value = "")
-    @Valid
-    private Coordenadas coordenadas = null;
-
     /**
-     * Código da unidade da Receita Federal onde a recepção está sendo efetuada&lt;br&gt;Tamanho: 7&lt;br&gt;Formato: NNNNNNN&lt;br&gt;Domínio: Tabela de Unidades da RFB.&lt;br&gt;Deve ser informado apenas quando o receptor não for um depositário.
+     * Código da Unidade da Receita Federal de Despacho&lt;br&gt;Tamanho: 7&lt;br&gt;Formato: NNNNNNN&lt;br&gt;Domínio: Tabela de Unidades da RFB de Despacho
      *
      * @return codigoURF
      **/
     @JsonProperty("codigoURF")
+    @NotNull
     public String getCodigoURF() {
         return codigoURF;
     }
@@ -62,11 +58,12 @@ public class Local {
     }
 
     /**
-     * Código do recinto alfandegado onde a recepção está sendo efetuada&lt;br&gt;Tamanho: 7&lt;br&gt;Formato: NNNNNNN&lt;br&gt;Domínio: Tabela de recintos aduaneiros&lt;br&gt;Deve ser informado apenas quando o receptor for um depositário.
+     * Código do Recinto Alfandegado&lt;br&gt;Tamanho: 7&lt;br&gt;Formato: NNNNNNN&lt;br&gt;Domínio: Tabela de Recintos Alfandegados.&lt;br&gt;Deve ser informado somente quando o atributo coordenadas não for informado.
      *
      * @return codigoRA
      **/
     @JsonProperty("codigoRA")
+    @NotNull
     public String getCodigoRA() {
         return codigoRA;
     }
@@ -80,25 +77,6 @@ public class Local {
         return this;
     }
 
-    /**
-     * Get coordenadas
-     *
-     * @return coordenadas
-     **/
-    @JsonProperty("coordenadas")
-    public Coordenadas getCoordenadas() {
-        return coordenadas;
-    }
-
-    public void setCoordenadas(Coordenadas coordenadas) {
-        this.coordenadas = coordenadas;
-    }
-
-    public Local coordenadas(Coordenadas coordenadas) {
-        this.coordenadas = coordenadas;
-        return this;
-    }
-
 
     @Override
     public String toString() {
@@ -106,7 +84,6 @@ public class Local {
         String sb = "class Local {\n" +
                 "    codigoURF: " + toIndentedString(codigoURF) + "\n" +
                 "    codigoRA: " + toIndentedString(codigoRA) + "\n" +
-                "    coordenadas: " + toIndentedString(coordenadas) + "\n" +
                 "}";
         return sb;
     }

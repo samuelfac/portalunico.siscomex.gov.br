@@ -15,33 +15,15 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "IExceptionCover", propOrder =
-        {"code", "date", "detail", "field", "info", "message", "path", "severity", "status", "tag"
+        {"field", "message", "path", "date", "severity", "info", "status", "tag", "detail", "code"
         })
 
 @XmlRootElement(name = "IExceptionCover")
 public class IExceptionCover {
 
-    @XmlElement(name = "code")
-    @ApiModelProperty(value = "")
-    private String code = null;
-
-    @XmlElement(name = "date")
-    @ApiModelProperty(value = "")
-    private String date = null;
-
-    @XmlElement(name = "detail")
-    @ApiModelProperty(value = "")
-    @Valid
-    private List<IExceptionCover> detail = null;
-
     @XmlElement(name = "field")
     @ApiModelProperty(value = "")
     private String field = null;
-
-    @XmlElement(name = "info")
-    @ApiModelProperty(value = "")
-    @Valid
-    private DiagnosticInfo info = null;
 
     @XmlElement(name = "message")
     @ApiModelProperty(value = "")
@@ -51,18 +33,22 @@ public class IExceptionCover {
     @ApiModelProperty(value = "")
     private String path = null;
 
+    @XmlElement(name = "date")
+    @ApiModelProperty(value = "")
+    private String date = null;
+
 
     @XmlType(name = "SeverityEnum")
     @XmlEnum(String.class)
     public enum SeverityEnum {
 
-        @XmlEnumValue("ALERT")
-        @JsonProperty("ALERT")
-        ALERT("ALERT"),
-
         @XmlEnumValue("ERROR")
         @JsonProperty("ERROR")
         ERROR("ERROR"),
+
+        @XmlEnumValue("ALERT")
+        @JsonProperty("ALERT")
+        ALERT("ALERT"),
 
         @XmlEnumValue("INFO")
         @JsonProperty("INFO")
@@ -98,6 +84,11 @@ public class IExceptionCover {
     @ApiModelProperty(value = "")
     private SeverityEnum severity = null;
 
+    @XmlElement(name = "info")
+    @ApiModelProperty(value = "")
+    @Valid
+    private DiagnosticInfo info = null;
+
     @XmlElement(name = "status")
     @ApiModelProperty(value = "")
     private Integer status = null;
@@ -106,22 +97,69 @@ public class IExceptionCover {
     @ApiModelProperty(value = "")
     private String tag = null;
 
+    @XmlElement(name = "detail")
+    @ApiModelProperty(value = "")
+    @Valid
+    private List<IExceptionCover> detail = null;
+
+    @XmlElement(name = "code")
+    @ApiModelProperty(value = "")
+    private String code = null;
+
     /**
-     * Get code
+     * Get field
      *
-     * @return code
+     * @return field
      **/
-    @JsonProperty("code")
-    public String getCode() {
-        return code;
+    @JsonProperty("field")
+    public String getField() {
+        return field;
     }
 
-    public void setCode(String code) {
-        this.code = code;
+    public void setField(String field) {
+        this.field = field;
     }
 
-    public IExceptionCover code(String code) {
-        this.code = code;
+    public IExceptionCover field(String field) {
+        this.field = field;
+        return this;
+    }
+
+    /**
+     * Get message
+     *
+     * @return message
+     **/
+    @JsonProperty("message")
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public IExceptionCover message(String message) {
+        this.message = message;
+        return this;
+    }
+
+    /**
+     * Get path
+     *
+     * @return path
+     **/
+    @JsonProperty("path")
+    public String getPath() {
+        return path;
+    }
+
+    public void setPath(String path) {
+        this.path = path;
+    }
+
+    public IExceptionCover path(String path) {
+        this.path = path;
         return this;
     }
 
@@ -141,6 +179,85 @@ public class IExceptionCover {
 
     public IExceptionCover date(String date) {
         this.date = date;
+        return this;
+    }
+
+    /**
+     * Get severity
+     *
+     * @return severity
+     **/
+    @JsonProperty("severity")
+    public String getSeverity() {
+        if (severity == null) {
+            return null;
+        }
+        return severity.value();
+    }
+
+    public void setSeverity(SeverityEnum severity) {
+        this.severity = severity;
+    }
+
+    public IExceptionCover severity(SeverityEnum severity) {
+        this.severity = severity;
+        return this;
+    }
+
+    /**
+     * Get info
+     *
+     * @return info
+     **/
+    @JsonProperty("info")
+    public DiagnosticInfo getInfo() {
+        return info;
+    }
+
+    public void setInfo(DiagnosticInfo info) {
+        this.info = info;
+    }
+
+    public IExceptionCover info(DiagnosticInfo info) {
+        this.info = info;
+        return this;
+    }
+
+    /**
+     * Get status
+     *
+     * @return status
+     **/
+    @JsonProperty("status")
+    public Integer getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = status;
+    }
+
+    public IExceptionCover status(Integer status) {
+        this.status = status;
+        return this;
+    }
+
+    /**
+     * Get tag
+     *
+     * @return tag
+     **/
+    @JsonProperty("tag")
+    public String getTag() {
+        return tag;
+    }
+
+    public void setTag(String tag) {
+        this.tag = tag;
+    }
+
+    public IExceptionCover tag(String tag) {
+        this.tag = tag;
         return this;
     }
 
@@ -169,135 +286,21 @@ public class IExceptionCover {
     }
 
     /**
-     * Get field
+     * Get code
      *
-     * @return field
+     * @return code
      **/
-    @JsonProperty("field")
-    public String getField() {
-        return field;
+    @JsonProperty("code")
+    public String getCode() {
+        return code;
     }
 
-    public void setField(String field) {
-        this.field = field;
+    public void setCode(String code) {
+        this.code = code;
     }
 
-    public IExceptionCover field(String field) {
-        this.field = field;
-        return this;
-    }
-
-    /**
-     * Get info
-     *
-     * @return info
-     **/
-    @JsonProperty("info")
-    public DiagnosticInfo getInfo() {
-        return info;
-    }
-
-    public void setInfo(DiagnosticInfo info) {
-        this.info = info;
-    }
-
-    public IExceptionCover info(DiagnosticInfo info) {
-        this.info = info;
-        return this;
-    }
-
-    /**
-     * Get message
-     *
-     * @return message
-     **/
-    @JsonProperty("message")
-    public String getMessage() {
-        return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
-    }
-
-    public IExceptionCover message(String message) {
-        this.message = message;
-        return this;
-    }
-
-    /**
-     * Get path
-     * @return path
-     **/
-    @JsonProperty("path")
-    public String getPath() {
-        return path;
-    }
-
-    public void setPath(String path) {
-        this.path = path;
-    }
-
-    public IExceptionCover path(String path) {
-        this.path = path;
-        return this;
-    }
-
-    /**
-     * Get severity
-     *
-     * @return severity
-     **/
-    @JsonProperty("severity")
-    public String getSeverity() {
-        if (severity == null) {
-            return null;
-        }
-        return severity.value();
-    }
-
-    public void setSeverity(SeverityEnum severity) {
-        this.severity = severity;
-    }
-
-    public IExceptionCover severity(SeverityEnum severity) {
-        this.severity = severity;
-        return this;
-    }
-
-    /**
-     * Get status
-     * @return status
-     **/
-    @JsonProperty("status")
-    public Integer getStatus() {
-        return status;
-    }
-
-    public void setStatus(Integer status) {
-        this.status = status;
-    }
-
-    public IExceptionCover status(Integer status) {
-        this.status = status;
-        return this;
-    }
-
-    /**
-     * Get tag
-     * @return tag
-     **/
-    @JsonProperty("tag")
-    public String getTag() {
-        return tag;
-    }
-
-    public void setTag(String tag) {
-        this.tag = tag;
-    }
-
-    public IExceptionCover tag(String tag) {
-        this.tag = tag;
+    public IExceptionCover code(String code) {
+        this.code = code;
         return this;
     }
 
@@ -306,16 +309,16 @@ public class IExceptionCover {
     public String toString() {
 
         String sb = "class IExceptionCover {\n" +
-                "    code: " + toIndentedString(code) + "\n" +
-                "    date: " + toIndentedString(date) + "\n" +
-                "    detail: " + toIndentedString(detail) + "\n" +
                 "    field: " + toIndentedString(field) + "\n" +
-                "    info: " + toIndentedString(info) + "\n" +
                 "    message: " + toIndentedString(message) + "\n" +
                 "    path: " + toIndentedString(path) + "\n" +
+                "    date: " + toIndentedString(date) + "\n" +
                 "    severity: " + toIndentedString(severity) + "\n" +
+                "    info: " + toIndentedString(info) + "\n" +
                 "    status: " + toIndentedString(status) + "\n" +
                 "    tag: " + toIndentedString(tag) + "\n" +
+                "    detail: " + toIndentedString(detail) + "\n" +
+                "    code: " + toIndentedString(code) + "\n" +
                 "}";
         return sb;
     }
@@ -326,8 +329,8 @@ public class IExceptionCover {
      */
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
-      return "null";
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

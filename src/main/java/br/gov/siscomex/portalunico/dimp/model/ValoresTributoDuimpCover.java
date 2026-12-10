@@ -11,7 +11,7 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ValoresTributoDuimpCover", propOrder =
-        {"calculado", "aReduzir", "devido", "suspenso", "aRecolher", "recolhido", "complementar", "juros"
+        {"calculado", "aReduzir", "devido", "suspenso", "aRecolher", "recolhido", "diferido", "complementar", "juros", "multaOficio"
         })
 
 @XmlRootElement(name = "ValoresTributoDuimpCover")
@@ -59,6 +59,13 @@ public class ValoresTributoDuimpCover {
      **/
     private Double recolhido = null;
 
+    @XmlElement(name = "diferido")
+    @ApiModelProperty(example = "16.7", value = "Valores Diferidos do Tributo.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.")
+    /**
+     * Valores Diferidos do Tributo.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     **/
+    private Double diferido = null;
+
     @XmlElement(name = "complementar")
     @ApiModelProperty(example = "16.7", value = "Valores complementares para pagamento por tributos.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.")
     /**
@@ -72,6 +79,13 @@ public class ValoresTributoDuimpCover {
      * Valores de cálculo de juros.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.
      **/
     private Double juros = null;
+
+    @XmlElement(name = "multaOficio")
+    @ApiModelProperty(example = "16.7", value = "Valores de cálculo de multa Ofício.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.")
+    /**
+     * Valores de cálculo de multa Ofício.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     **/
+    private Double multaOficio = null;
 
     /**
      * Valor do tributo calculado em R$ (Reais).Para Duimp COM situação especial de despacho, cujo motivo (da situação especial de despacho) indique cobrança de tributo suspenso, este valor corresponde ao somatório dos valores \&quot;originalmente devidos\&quot; dos itens.&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
@@ -188,6 +202,25 @@ public class ValoresTributoDuimpCover {
     }
 
     /**
+     * Valores Diferidos do Tributo.&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     *
+     * @return diferido
+     **/
+    @JsonProperty("diferido")
+    public Double getDiferido() {
+        return diferido;
+    }
+
+    public void setDiferido(Double diferido) {
+        this.diferido = diferido;
+    }
+
+    public ValoresTributoDuimpCover diferido(Double diferido) {
+        this.diferido = diferido;
+        return this;
+    }
+
+    /**
      * Valores complementares para pagamento por tributos.&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
      *
      * @return complementar
@@ -208,6 +241,7 @@ public class ValoresTributoDuimpCover {
 
     /**
      * Valores de cálculo de juros.&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     *
      * @return juros
      **/
     @JsonProperty("juros")
@@ -224,6 +258,25 @@ public class ValoresTributoDuimpCover {
         return this;
     }
 
+    /**
+     * Valores de cálculo de multa Ofício.&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     *
+     * @return multaOficio
+     **/
+    @JsonProperty("multaOficio")
+    public Double getMultaOficio() {
+        return multaOficio;
+    }
+
+    public void setMultaOficio(Double multaOficio) {
+        this.multaOficio = multaOficio;
+    }
+
+    public ValoresTributoDuimpCover multaOficio(Double multaOficio) {
+        this.multaOficio = multaOficio;
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -235,8 +288,10 @@ public class ValoresTributoDuimpCover {
                 "    suspenso: " + toIndentedString(suspenso) + "\n" +
                 "    aRecolher: " + toIndentedString(aRecolher) + "\n" +
                 "    recolhido: " + toIndentedString(recolhido) + "\n" +
+                "    diferido: " + toIndentedString(diferido) + "\n" +
                 "    complementar: " + toIndentedString(complementar) + "\n" +
                 "    juros: " + toIndentedString(juros) + "\n" +
+                "    multaOficio: " + toIndentedString(multaOficio) + "\n" +
                 "}";
         return sb;
     }

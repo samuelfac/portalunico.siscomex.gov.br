@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlType;
 public class InfoGeral {
 
     @XmlElement(name = "cpfManifestador")
-    @ApiModelProperty(example = "15573459106", value = "CPF do Manifestador<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Informado e obrigatório apenas para transportador nacional do tipo pessoa física.")
+    @ApiModelProperty(example = "99999999999", value = "CPF do Manifestador<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Informado e obrigatório apenas para transportador nacional do tipo pessoa física.")
     /**
      * CPF do Manifestador<br>Tamanho: 11<br>Formato: NNNNNNNNNNN<br>Informado e obrigatório apenas para transportador nacional do tipo pessoa física.
      **/
@@ -276,6 +276,7 @@ public class InfoGeral {
 
     /**
      * Observações&lt;br&gt;Tamanho: 250
+     *
      * @return observacoes
      **/
     @JsonProperty("observacoes")

@@ -163,5 +163,5 @@ public class CampoOrdenacaoApiRepresentation {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

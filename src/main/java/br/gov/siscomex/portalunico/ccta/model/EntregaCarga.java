@@ -18,16 +18,16 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "EntregaCarga", propOrder =
-        {"cnpjResponsavelArquivo", "cnpjResponsavelEntrega", "comprovanteIcmsApresentado", "contingencia", "dataEmissao", "dataHoraEntrega", "documentosTransporte", "identificacaoCarga", "numeroDocumentoSaida", "observacoes", "pesoEntrega", "recebedor", "recintoAduaneiro", "tipoCarga", "tipoDocumentoSaida", "tipoEntrega", "unidadeRFB", "volumeEntrega"
+        {"cnpjResponsavelArquivo", "cnpjResponsavelEntrega", "comprovanteIcmsApresentado", "contingencia", "dataEmissao", "dataHoraEntrega", "documentosTransporte", "estoqueDescarregado", "identificacaoCarga", "numeroDocumentoSaida", "observacoes", "pesoEntrega", "recebedor", "recintoAduaneiro", "tipoCarga", "tipoDocumentoSaida", "tipoEntrega", "unidadeRFB", "volumeEntrega"
         })
 
 @XmlRootElement(name = "EntregaCarga")
 public class EntregaCarga {
 
     @XmlElement(name = "cnpjResponsavelArquivo")
-    @ApiModelProperty(example = "00000000000191", value = "CNPJ do responsável pelo arquivo do conhecimento de carga.<br/>Somente deve ser informado para conhecimentos do tipo HAWB<br/>Tamanho: 8<br/>Formato: NNNNNNNN ou <br/>Tamanho: 14<br/>Formato: NNNNNNNNNNNNNN")
+    @ApiModelProperty(example = "00000000000191", value = "CNPJ do responsável pelo arquivo do conhecimento de carga.<br/>Somente deve ser informado para conhecimentos do tipo HAWB<br/>Tamanho: 8<br/>Formato: NNNNNNNN ou <br/>Tamanho: 14<br/>Formato: NNNNNNNNNNNNNN<p>Não informar para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.</p>")
     /**
-     * CNPJ do responsável pelo arquivo do conhecimento de carga.<br/>Somente deve ser informado para conhecimentos do tipo HAWB<br/>Tamanho: 8<br/>Formato: NNNNNNNN ou <br/>Tamanho: 14<br/>Formato: NNNNNNNNNNNNNN
+     * CNPJ do responsável pelo arquivo do conhecimento de carga.<br/>Somente deve ser informado para conhecimentos do tipo HAWB<br/>Tamanho: 8<br/>Formato: NNNNNNNN ou <br/>Tamanho: 14<br/>Formato: NNNNNNNNNNNNNN<p>Não informar para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.</p>
      **/
     private String cnpjResponsavelArquivo = null;
 
@@ -53,9 +53,9 @@ public class EntregaCarga {
     private Boolean contingencia = null;
 
     @XmlElement(name = "dataEmissao")
-    @ApiModelProperty(example = "2020-08-07", value = "Data da emissão do conhecimento.<br/>Obrigatório para tipos de conhecimento AWB, MAWB, HAWB (conhecimentos do aéreo) e CRT (Conhecimento Rodoviário de Trânsito).<br/>Para o tipo DSIC não deve ser informado.<br/>Formato: yyyy-MM-dd<br/>Formato: yyyy-MM-dd")
+    @ApiModelProperty(example = "2020-08-07", value = "Data da emissão do conhecimento.<br/>Obrigatório para tipos de conhecimento AWB, MAWB, HAWB (conhecimentos do aéreo) e CRT (Conhecimento Internacional de Transporte Rodoviário).<br/>Para o tipo DSIC não deve ser informado.<br/>Formato: yyyy-MM-dd<p>Não informar para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.</p>")
     /**
-     * Data da emissão do conhecimento.<br/>Obrigatório para tipos de conhecimento AWB, MAWB, HAWB (conhecimentos do aéreo) e CRT (Conhecimento Rodoviário de Trânsito).<br/>Para o tipo DSIC não deve ser informado.<br/>Formato: yyyy-MM-dd<br/>Formato: yyyy-MM-dd
+     * Data da emissão do conhecimento.<br/>Obrigatório para tipos de conhecimento AWB, MAWB, HAWB (conhecimentos do aéreo) e CRT (Conhecimento Internacional de Transporte Rodoviário).<br/>Para o tipo DSIC não deve ser informado.<br/>Formato: yyyy-MM-dd<p>Não informar para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.</p>
      **/
     private String dataEmissao = null;
 
@@ -72,12 +72,17 @@ public class EntregaCarga {
     /**
      * Lista de identificação MIC/DTA - Manifesto Internacional de Carga / Declaração de Trânsito Aduaneiro.
      **/
-    private List<DocumentoTransporteRepresentation> documentosTransporte = null;
+    private List<DocumentoTransporteCommand> documentosTransporte = null;
 
-    @XmlElement(name = "identificacaoCarga", required = true)
-    @ApiModelProperty(example = "43NQKMM8KNT", required = true, value = "Identificação da carga (AWB/MAWB/HAWB/DSIC/CRT)<br/>Tamanho mínimo: 1<br/>Tamanho máximo: 35")
+    @XmlElement(name = "estoqueDescarregado")
+    @ApiModelProperty(value = "")
+    @Valid
+    private List<EntregaEstoqueCommand> estoqueDescarregado = null;
+
+    @XmlElement(name = "identificacaoCarga")
+    @ApiModelProperty(example = "43NQKMM8KNT", value = "Identificação da carga (AWB/MAWB/HAWB/DSIC/CRT)<br/>Tamanho mínimo: 1<br/>Tamanho máximo: 35<p>Não informar para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.</p>")
     /**
-     * Identificação da carga (AWB/MAWB/HAWB/DSIC/CRT)<br/>Tamanho mínimo: 1<br/>Tamanho máximo: 35
+     * Identificação da carga (AWB/MAWB/HAWB/DSIC/CRT)<br/>Tamanho mínimo: 1<br/>Tamanho máximo: 35<p>Não informar para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.</p>
      **/
     private String identificacaoCarga = null;
 
@@ -166,10 +171,10 @@ public class EntregaCarga {
         }
     }
 
-    @XmlElement(name = "tipoCarga", required = true)
-    @ApiModelProperty(example = "740", required = true, value = "Tipo de carga. <p>Os tipos podem ser:</p><ul><li><em>740</em> – Air Waybill.</li><li><em>741</em> – Master Air Waybill.</li><li><em>703</em> – House Air Waybill.</li><li><em>14</em> – DSIC - Documento Subsidiário de Identificação de Carga.</li><li><em>13</em> – CRT - Conhecimento Rodoviário de Trânsito.</li></ul>")
+    @XmlElement(name = "tipoCarga")
+    @ApiModelProperty(example = "740", value = "Tipo de carga. <p>Os tipos podem ser:</p><ul><li><em>740</em> – Air Waybill.</li><li><em>741</em> – Master Air Waybill.</li><li><em>703</em> – House Air Waybill.</li><li><em>14</em> – DSIC - Documento Subsidiário de Identificação de Carga.</li><li><em>13</em> – CRT - Conhecimento Internacional de Transporte Rodoviário.</li></ul><p>Não informar para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.</p>")
     /**
-     * Tipo de carga. <p>Os tipos podem ser:</p><ul><li><em>740</em> – Air Waybill.</li><li><em>741</em> – Master Air Waybill.</li><li><em>703</em> – House Air Waybill.</li><li><em>14</em> – DSIC - Documento Subsidiário de Identificação de Carga.</li><li><em>13</em> – CRT - Conhecimento Rodoviário de Trânsito.</li></ul>
+     * Tipo de carga. <p>Os tipos podem ser:</p><ul><li><em>740</em> – Air Waybill.</li><li><em>741</em> – Master Air Waybill.</li><li><em>703</em> – House Air Waybill.</li><li><em>14</em> – DSIC - Documento Subsidiário de Identificação de Carga.</li><li><em>13</em> – CRT - Conhecimento Internacional de Transporte Rodoviário.</li></ul><p>Não informar para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.</p>
      **/
     private TipoCargaEnum tipoCarga = null;
 
@@ -287,9 +292,9 @@ public class EntregaCarga {
     }
 
     @XmlElement(name = "tipoEntrega", required = true)
-    @ApiModelProperty(example = "TOTAL", required = true, value = "Indicador para entrega parcial ou total")
+    @ApiModelProperty(example = "TOTAL", required = true, value = "Indicador para entrega parcial ou total<p>Informar 'TOTAL' para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.</p>")
     /**
-     * Indicador para entrega parcial ou total
+     * Indicador para entrega parcial ou total<p>Informar 'TOTAL' para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.</p>
      **/
     private TipoEntregaEnum tipoEntrega = null;
 
@@ -308,7 +313,7 @@ public class EntregaCarga {
     private Long volumeEntrega = null;
 
     /**
-     * CNPJ do responsável pelo arquivo do conhecimento de carga.&lt;br/&gt;Somente deve ser informado para conhecimentos do tipo HAWB&lt;br/&gt;Tamanho: 8&lt;br/&gt;Formato: NNNNNNNN ou &lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: NNNNNNNNNNNNNN
+     * CNPJ do responsável pelo arquivo do conhecimento de carga.&lt;br/&gt;Somente deve ser informado para conhecimentos do tipo HAWB&lt;br/&gt;Tamanho: 8&lt;br/&gt;Formato: NNNNNNNN ou &lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: NNNNNNNNNNNNNN&lt;p&gt;Não informar para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.&lt;/p&gt;
      *
      * @return cnpjResponsavelArquivo
      **/
@@ -387,7 +392,7 @@ public class EntregaCarga {
     }
 
     /**
-     * Data da emissão do conhecimento.&lt;br/&gt;Obrigatório para tipos de conhecimento AWB, MAWB, HAWB (conhecimentos do aéreo) e CRT (Conhecimento Rodoviário de Trânsito).&lt;br/&gt;Para o tipo DSIC não deve ser informado.&lt;br/&gt;Formato: yyyy-MM-dd&lt;br/&gt;Formato: yyyy-MM-dd
+     * Data da emissão do conhecimento.&lt;br/&gt;Obrigatório para tipos de conhecimento AWB, MAWB, HAWB (conhecimentos do aéreo) e CRT (Conhecimento Internacional de Transporte Rodoviário).&lt;br/&gt;Para o tipo DSIC não deve ser informado.&lt;br/&gt;Formato: yyyy-MM-dd&lt;p&gt;Não informar para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.&lt;/p&gt;
      *
      * @return dataEmissao
      **/
@@ -430,31 +435,54 @@ public class EntregaCarga {
      * @return documentosTransporte
      **/
     @JsonProperty("documentosTransporte")
-    public List<DocumentoTransporteRepresentation> getDocumentosTransporte() {
+    public List<DocumentoTransporteCommand> getDocumentosTransporte() {
         return documentosTransporte;
     }
 
-    public void setDocumentosTransporte(List<DocumentoTransporteRepresentation> documentosTransporte) {
+    public void setDocumentosTransporte(List<DocumentoTransporteCommand> documentosTransporte) {
         this.documentosTransporte = documentosTransporte;
     }
 
-    public EntregaCarga documentosTransporte(List<DocumentoTransporteRepresentation> documentosTransporte) {
+    public EntregaCarga documentosTransporte(List<DocumentoTransporteCommand> documentosTransporte) {
         this.documentosTransporte = documentosTransporte;
         return this;
     }
 
-    public EntregaCarga addDocumentosTransporteItem(DocumentoTransporteRepresentation documentosTransporteItem) {
+    public EntregaCarga addDocumentosTransporteItem(DocumentoTransporteCommand documentosTransporteItem) {
         this.documentosTransporte.add(documentosTransporteItem);
         return this;
     }
 
     /**
-     * Identificação da carga (AWB/MAWB/HAWB/DSIC/CRT)&lt;br/&gt;Tamanho mínimo: 1&lt;br/&gt;Tamanho máximo: 35
+     * Get estoqueDescarregado
+     *
+     * @return estoqueDescarregado
+     **/
+    @JsonProperty("estoqueDescarregado")
+    public List<EntregaEstoqueCommand> getEstoqueDescarregado() {
+        return estoqueDescarregado;
+    }
+
+    public void setEstoqueDescarregado(List<EntregaEstoqueCommand> estoqueDescarregado) {
+        this.estoqueDescarregado = estoqueDescarregado;
+    }
+
+    public EntregaCarga estoqueDescarregado(List<EntregaEstoqueCommand> estoqueDescarregado) {
+        this.estoqueDescarregado = estoqueDescarregado;
+        return this;
+    }
+
+    public EntregaCarga addEstoqueDescarregadoItem(EntregaEstoqueCommand estoqueDescarregadoItem) {
+        this.estoqueDescarregado.add(estoqueDescarregadoItem);
+        return this;
+    }
+
+    /**
+     * Identificação da carga (AWB/MAWB/HAWB/DSIC/CRT)&lt;br/&gt;Tamanho mínimo: 1&lt;br/&gt;Tamanho máximo: 35&lt;p&gt;Não informar para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.&lt;/p&gt;
      *
      * @return identificacaoCarga
      **/
     @JsonProperty("identificacaoCarga")
-    @NotNull
     public String getIdentificacaoCarga() {
         return identificacaoCarga;
     }
@@ -490,6 +518,7 @@ public class EntregaCarga {
 
     /**
      * Observações sobre a entrega&lt;br/&gt;Tamanho máximo: 300
+     *
      * @return observacoes
      **/
     @JsonProperty("observacoes")
@@ -508,6 +537,7 @@ public class EntregaCarga {
 
     /**
      * Peso em Kg&lt;br/&gt;Tamanho: 7,3&lt;br/&gt;Formato: Decimal, com até 3 casas decimais separadas por ponto.
+     *
      * @return pesoEntrega
      **/
     @JsonProperty("pesoEntrega")
@@ -526,6 +556,7 @@ public class EntregaCarga {
 
     /**
      * Get recebedor
+     *
      * @return recebedor
      **/
     @JsonProperty("recebedor")
@@ -545,6 +576,7 @@ public class EntregaCarga {
 
     /**
      * Recinto Aduaneiro do Depositário responsável pela entrega.&lt;br/&gt;Este campo é obrigatório para o Depositário e não deve ser informado para outros intervenientes.
+     *
      * @return recintoAduaneiro
      **/
     @JsonProperty("recintoAduaneiro")
@@ -562,12 +594,11 @@ public class EntregaCarga {
     }
 
     /**
-     * Tipo de carga. &lt;p&gt;Os tipos podem ser:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;em&gt;740&lt;/em&gt; – Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;741&lt;/em&gt; – Master Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;703&lt;/em&gt; – House Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;14&lt;/em&gt; – DSIC - Documento Subsidiário de Identificação de Carga.&lt;/li&gt;&lt;li&gt;&lt;em&gt;13&lt;/em&gt; – CRT - Conhecimento Rodoviário de Trânsito.&lt;/li&gt;&lt;/ul&gt;
+     * Tipo de carga. &lt;p&gt;Os tipos podem ser:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;em&gt;740&lt;/em&gt; – Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;741&lt;/em&gt; – Master Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;703&lt;/em&gt; – House Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;14&lt;/em&gt; – DSIC - Documento Subsidiário de Identificação de Carga.&lt;/li&gt;&lt;li&gt;&lt;em&gt;13&lt;/em&gt; – CRT - Conhecimento Internacional de Transporte Rodoviário.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Não informar para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.&lt;/p&gt;
      *
      * @return tipoCarga
      **/
     @JsonProperty("tipoCarga")
-    @NotNull
     public String getTipoCarga() {
         if (tipoCarga == null) {
             return null;
@@ -608,7 +639,7 @@ public class EntregaCarga {
     }
 
     /**
-     * Indicador para entrega parcial ou total
+     * Indicador para entrega parcial ou total&lt;p&gt;Informar &#39;TOTAL&#39; para Duimp do tipo SED Entrada/Saída Ficta ou de SED Nacionalização Entreposto.&lt;/p&gt;
      *
      * @return tipoEntrega
      **/
@@ -632,6 +663,7 @@ public class EntregaCarga {
 
     /**
      * Unidade da RFB da Cia. Aérea ou Depositário responsável pela entrega&lt;br/&gt;Este campo é obrigatório para Cia. Aérea e opcional para o Depositário.
+     *
      * @return unidadeRFB
      **/
     @JsonProperty("unidadeRFB")
@@ -680,6 +712,7 @@ public class EntregaCarga {
                 "    dataEmissao: " + toIndentedString(dataEmissao) + "\n" +
                 "    dataHoraEntrega: " + toIndentedString(dataHoraEntrega) + "\n" +
                 "    documentosTransporte: " + toIndentedString(documentosTransporte) + "\n" +
+                "    estoqueDescarregado: " + toIndentedString(estoqueDescarregado) + "\n" +
                 "    identificacaoCarga: " + toIndentedString(identificacaoCarga) + "\n" +
                 "    numeroDocumentoSaida: " + toIndentedString(numeroDocumentoSaida) + "\n" +
                 "    observacoes: " + toIndentedString(observacoes) + "\n" +
@@ -704,5 +737,5 @@ public class EntregaCarga {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

@@ -41,7 +41,7 @@ public class EntregaConteiner {
     private String identificacaoPessoaJuridica = null;
 
     @XmlElement(name = "identificacaoPessoaFisica", required = true)
-    @ApiModelProperty(example = "15573459106", required = true, value = "CPF do responsável pela recepção<br>Tamanho: 11<br>Formato: NNNNNNNNNNN")
+    @ApiModelProperty(example = "99999999999", required = true, value = "CPF do responsável pela recepção<br>Tamanho: 11<br>Formato: NNNNNNNNNNN")
     /**
      * CPF do responsável pela recepção<br>Tamanho: 11<br>Formato: NNNNNNNNNNN
      **/

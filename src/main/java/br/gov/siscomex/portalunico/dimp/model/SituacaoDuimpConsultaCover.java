@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
+import javax.validation.Valid;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
@@ -12,10 +13,11 @@ import javax.xml.bind.annotation.XmlEnumValue;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.time.OffsetDateTime;
+import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SituacaoDuimpConsultaCover", propOrder =
-        {"situacaoDuimp", "dataDesembaraco"
+        {"situacaoDuimp", "dataDesembaraco", "situacaoAnaliseRetificacao", "situacaoLicenciamento", "situacaoConferenciaAduaneira", "situacaoConferenciaAnuente"
         })
 
 @XmlRootElement(name = "SituacaoDuimpConsultaCover")
@@ -170,6 +172,140 @@ public class SituacaoDuimpConsultaCover {
      **/
     private OffsetDateTime dataDesembaraco = null;
 
+
+    @XmlType(name = "SituacaoAnaliseRetificacaoEnum")
+    @XmlEnum(String.class)
+    public enum SituacaoAnaliseRetificacaoEnum {
+
+        @XmlEnumValue("NA")
+        @JsonProperty("NA")
+        NA("NA"),
+
+        @XmlEnumValue("PENDENTE_AGUARDANDO_ANALISE_RISCO")
+        @JsonProperty("PENDENTE_AGUARDANDO_ANALISE_RISCO")
+        PENDENTE_AGUARDANDO_ANALISE_RISCO("PENDENTE_AGUARDANDO_ANALISE_RISCO"),
+
+        @XmlEnumValue("PENDENTE_AGUARDANDO_ANALISE_MANUAL")
+        @JsonProperty("PENDENTE_AGUARDANDO_ANALISE_MANUAL")
+        PENDENTE_AGUARDANDO_ANALISE_MANUAL("PENDENTE_AGUARDANDO_ANALISE_MANUAL"),
+
+        @XmlEnumValue("DEFERIDA")
+        @JsonProperty("DEFERIDA")
+        DEFERIDA("DEFERIDA"),
+
+        @XmlEnumValue("DEFERIDA_COM_EXIGENCIA")
+        @JsonProperty("DEFERIDA_COM_EXIGENCIA")
+        DEFERIDA_COM_EXIGENCIA("DEFERIDA_COM_EXIGENCIA"),
+
+        @XmlEnumValue("SEM_ANALISE")
+        @JsonProperty("SEM_ANALISE")
+        SEM_ANALISE("SEM_ANALISE"),
+
+        @XmlEnumValue("SEM_ANALISE_POR_CANCELAMENTO")
+        @JsonProperty("SEM_ANALISE_POR_CANCELAMENTO")
+        SEM_ANALISE_POR_CANCELAMENTO("SEM_ANALISE_POR_CANCELAMENTO"),
+
+        @XmlEnumValue("DEFERIDA_AUTOMATICAMENTE")
+        @JsonProperty("DEFERIDA_AUTOMATICAMENTE")
+        DEFERIDA_AUTOMATICAMENTE("DEFERIDA_AUTOMATICAMENTE");
+
+
+        private final String value;
+
+        SituacaoAnaliseRetificacaoEnum(String v) {
+            value = v;
+        }
+
+        public String value() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static SituacaoAnaliseRetificacaoEnum fromValue(String v) {
+            for (SituacaoAnaliseRetificacaoEnum b : SituacaoAnaliseRetificacaoEnum.values()) {
+                if (String.valueOf(b.value).equals(v)) {
+                    return b;
+                }
+            }
+            throw new IllegalArgumentException("Unexpected value '" + v + "' to SituacaoAnaliseRetificacaoEnum");
+        }
+    }
+
+    @XmlElement(name = "situacaoAnaliseRetificacao")
+    @ApiModelProperty(value = "Situação da versão vigente da Duimp.<br>Domínio:")
+    /**
+     * Situação da versão vigente da Duimp.<br>Domínio:
+     **/
+    private SituacaoAnaliseRetificacaoEnum situacaoAnaliseRetificacao = null;
+
+
+    @XmlType(name = "SituacaoLicenciamentoEnum")
+    @XmlEnum(String.class)
+    public enum SituacaoLicenciamentoEnum {
+
+        @XmlEnumValue("DISPENSADO")
+        @JsonProperty("DISPENSADO")
+        DISPENSADO("DISPENSADO"),
+
+        @XmlEnumValue("DEFERIDO")
+        @JsonProperty("DEFERIDO")
+        DEFERIDO("DEFERIDO"),
+
+        @XmlEnumValue("PENDENTE")
+        @JsonProperty("PENDENTE")
+        PENDENTE("PENDENTE"),
+
+        @XmlEnumValue("IMPEDIDO")
+        @JsonProperty("IMPEDIDO")
+        IMPEDIDO("IMPEDIDO");
+
+
+        private final String value;
+
+        SituacaoLicenciamentoEnum(String v) {
+            value = v;
+        }
+
+        public String value() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static SituacaoLicenciamentoEnum fromValue(String v) {
+            for (SituacaoLicenciamentoEnum b : SituacaoLicenciamentoEnum.values()) {
+                if (String.valueOf(b.value).equals(v)) {
+                    return b;
+                }
+            }
+            throw new IllegalArgumentException("Unexpected value '" + v + "' to SituacaoLicenciamentoEnum");
+        }
+    }
+
+    @XmlElement(name = "situacaoLicenciamento")
+    @ApiModelProperty(example = "DISPENSADO", value = "Tipos de situações do licenciamento.<br>Domínio:")
+    /**
+     * Tipos de situações do licenciamento.<br>Domínio:
+     **/
+    private SituacaoLicenciamentoEnum situacaoLicenciamento = null;
+
+    @XmlElement(name = "situacaoConferenciaAduaneira")
+    @ApiModelProperty(value = "")
+    @Valid
+    private List<SituacaoConferenciaAduaneiraCover> situacaoConferenciaAduaneira = null;
+
+    @XmlElement(name = "situacaoConferenciaAnuente")
+    @ApiModelProperty(value = "")
+    @Valid
+    private List<SituacaoConferenciaAnuenteCover> situacaoConferenciaAnuente = null;
+
     /**
      * Situação da versão vigente da Duimp.&lt;br&gt;Domínio:
      *
@@ -211,6 +347,98 @@ public class SituacaoDuimpConsultaCover {
         return this;
     }
 
+    /**
+     * Situação da versão vigente da Duimp.&lt;br&gt;Domínio:
+     *
+     * @return situacaoAnaliseRetificacao
+     **/
+    @JsonProperty("situacaoAnaliseRetificacao")
+    public String getSituacaoAnaliseRetificacao() {
+        if (situacaoAnaliseRetificacao == null) {
+            return null;
+        }
+        return situacaoAnaliseRetificacao.value();
+    }
+
+    public void setSituacaoAnaliseRetificacao(SituacaoAnaliseRetificacaoEnum situacaoAnaliseRetificacao) {
+        this.situacaoAnaliseRetificacao = situacaoAnaliseRetificacao;
+    }
+
+    public SituacaoDuimpConsultaCover situacaoAnaliseRetificacao(SituacaoAnaliseRetificacaoEnum situacaoAnaliseRetificacao) {
+        this.situacaoAnaliseRetificacao = situacaoAnaliseRetificacao;
+        return this;
+    }
+
+    /**
+     * Tipos de situações do licenciamento.&lt;br&gt;Domínio:
+     *
+     * @return situacaoLicenciamento
+     **/
+    @JsonProperty("situacaoLicenciamento")
+    public String getSituacaoLicenciamento() {
+        if (situacaoLicenciamento == null) {
+            return null;
+        }
+        return situacaoLicenciamento.value();
+    }
+
+    public void setSituacaoLicenciamento(SituacaoLicenciamentoEnum situacaoLicenciamento) {
+        this.situacaoLicenciamento = situacaoLicenciamento;
+    }
+
+    public SituacaoDuimpConsultaCover situacaoLicenciamento(SituacaoLicenciamentoEnum situacaoLicenciamento) {
+        this.situacaoLicenciamento = situacaoLicenciamento;
+        return this;
+    }
+
+    /**
+     * Get situacaoConferenciaAduaneira
+     *
+     * @return situacaoConferenciaAduaneira
+     **/
+    @JsonProperty("situacaoConferenciaAduaneira")
+    public List<SituacaoConferenciaAduaneiraCover> getSituacaoConferenciaAduaneira() {
+        return situacaoConferenciaAduaneira;
+    }
+
+    public void setSituacaoConferenciaAduaneira(List<SituacaoConferenciaAduaneiraCover> situacaoConferenciaAduaneira) {
+        this.situacaoConferenciaAduaneira = situacaoConferenciaAduaneira;
+    }
+
+    public SituacaoDuimpConsultaCover situacaoConferenciaAduaneira(List<SituacaoConferenciaAduaneiraCover> situacaoConferenciaAduaneira) {
+        this.situacaoConferenciaAduaneira = situacaoConferenciaAduaneira;
+        return this;
+    }
+
+    public SituacaoDuimpConsultaCover addSituacaoConferenciaAduaneiraItem(SituacaoConferenciaAduaneiraCover situacaoConferenciaAduaneiraItem) {
+        this.situacaoConferenciaAduaneira.add(situacaoConferenciaAduaneiraItem);
+        return this;
+    }
+
+    /**
+     * Get situacaoConferenciaAnuente
+     *
+     * @return situacaoConferenciaAnuente
+     **/
+    @JsonProperty("situacaoConferenciaAnuente")
+    public List<SituacaoConferenciaAnuenteCover> getSituacaoConferenciaAnuente() {
+        return situacaoConferenciaAnuente;
+    }
+
+    public void setSituacaoConferenciaAnuente(List<SituacaoConferenciaAnuenteCover> situacaoConferenciaAnuente) {
+        this.situacaoConferenciaAnuente = situacaoConferenciaAnuente;
+    }
+
+    public SituacaoDuimpConsultaCover situacaoConferenciaAnuente(List<SituacaoConferenciaAnuenteCover> situacaoConferenciaAnuente) {
+        this.situacaoConferenciaAnuente = situacaoConferenciaAnuente;
+        return this;
+    }
+
+    public SituacaoDuimpConsultaCover addSituacaoConferenciaAnuenteItem(SituacaoConferenciaAnuenteCover situacaoConferenciaAnuenteItem) {
+        this.situacaoConferenciaAnuente.add(situacaoConferenciaAnuenteItem);
+        return this;
+    }
+
 
     @Override
     public String toString() {
@@ -218,6 +446,10 @@ public class SituacaoDuimpConsultaCover {
         String sb = "class SituacaoDuimpConsultaCover {\n" +
                 "    situacaoDuimp: " + toIndentedString(situacaoDuimp) + "\n" +
                 "    dataDesembaraco: " + toIndentedString(dataDesembaraco) + "\n" +
+                "    situacaoAnaliseRetificacao: " + toIndentedString(situacaoAnaliseRetificacao) + "\n" +
+                "    situacaoLicenciamento: " + toIndentedString(situacaoLicenciamento) + "\n" +
+                "    situacaoConferenciaAduaneira: " + toIndentedString(situacaoConferenciaAduaneira) + "\n" +
+                "    situacaoConferenciaAnuente: " + toIndentedString(situacaoConferenciaAnuente) + "\n" +
                 "}";
         return sb;
     }

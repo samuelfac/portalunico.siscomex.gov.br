@@ -221,9 +221,9 @@ public class DadosCredenciamentoPessoa {
     private String fone = null;
 
     @XmlElement(name = "cnpjRepresentado")
-    @ApiModelProperty(example = "44444444444444", value = "CNPJ do representado<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'")
+    @ApiModelProperty(example = "A1B2C3D456EF90", value = "CNPJ do representado<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'")
     /**
-     * CNPJ do representado<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'
+     * CNPJ do representado<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'
      **/
     private String cnpjRepresentado = null;
 
@@ -485,6 +485,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Código Siscomex do recinto onde ocorreu o evento a ser transmitido.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -504,6 +505,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * CPF de pessoa credenciada.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório que o atributo &#39;cpf&#39; seja informado quando os atributos &#39;documentoEstrangeiro.numero&#39;, documentoEstrangeiro.tipo&#39; e &#39;documentoEstrangeiro.paisEmissor&#39; não forem informados.&lt;br/&gt;Tamanho: 11&lt;br/&gt;Formato: &#39;NNNNNNNNNNN&#39;
+     *
      * @return cpf
      **/
     @JsonProperty("cpf")
@@ -541,6 +543,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * País Nacionalidade. Conforme tabela de domínio País disponível no &lt;a href&#x3D;https://portalunico.siscomex.gov.br/tabx/#/tabelas rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot;&gt;Portal Único Siscomex.&lt;/a&gt;
+     *
      * @return paisNacionalidade
      **/
     @JsonProperty("paisNacionalidade")
@@ -581,6 +584,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * CNH de motoristas. Obrigatório informar no caso de credenciamento de motoristas que acessam o recinto com veículos.&lt;br/&gt;Tamanho: 50
+     *
      * @return cnh
      **/
     @JsonProperty("cnh")
@@ -599,6 +603,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Nome. Pode ser nulo quando o evento for de exclusão.&lt;br/&gt;Tamanho: 100
+     *
      * @return nome
      **/
     @JsonProperty("nome")
@@ -618,6 +623,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Data de nascimento&lt;br/&gt;Formato: &#39;yyyy-MM-dd&#39;
+     *
      * @return dataNascimento
      **/
     @JsonProperty("dataNascimento")
@@ -636,6 +642,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Telefone&lt;br/&gt;Tamanho: 20
+     *
      * @return fone
      **/
     @JsonProperty("fone")
@@ -653,7 +660,8 @@ public class DadosCredenciamentoPessoa {
     }
 
     /**
-     * CNPJ do representado&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;NNNNNNNNNNNNNN&#39;
+     * CNPJ do representado&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;AAAAAAAAAAAANN&#39;
+     *
      * @return cnpjRepresentado
      **/
     @JsonProperty("cnpjRepresentado")
@@ -672,6 +680,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * CPF do representado&lt;br/&gt;Tamanho: 11&lt;br/&gt;Formato: &#39;NNNNNNNNNNN&#39;
+     *
      * @return cpfRepresentado
      **/
     @JsonProperty("cpfRepresentado")
@@ -728,6 +737,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Nome do representado&lt;br/&gt;Tamanho: 100
+     *
      * @return nomeRepresentado
      **/
     @JsonProperty("nomeRepresentado")
@@ -746,6 +756,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Qualificação (Funcionários, Ajudante despachante, Visitante, Prestador de Serviços, Autoridade Pública, etc)&lt;br/&gt;Tamanho: 50
+     *
      * @return qualificacao
      **/
     @JsonProperty("qualificacao")
@@ -764,6 +775,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Função na empresa representada&lt;br/&gt;Tamanho: 50
+     *
      * @return funcao
      **/
     @JsonProperty("funcao")
@@ -782,6 +794,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Data do início da validade do credenciamento&lt;br/&gt;Formato: &#39;yyyy-MM-dd&#39;
+     *
      * @return dataInicioValidade
      **/
     @JsonProperty("dataInicioValidade")
@@ -800,6 +813,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Data do final da validade do credenciamento, se houver&lt;br/&gt;Formato: &#39;yyyy-MM-dd&#39;
+     *
      * @return dataFimValidade
      **/
     @JsonProperty("dataFimValidade")
@@ -818,6 +832,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Hora prevista para entrada no recinto. Somente para os casos em que a pessoa foi credenciada para entrar/sair em determinados períodos.&lt;br/&gt;Formato: &#39;HH:mm:ssZ&#39;
+     *
      * @return horaPrevistaEntrada
      **/
     @JsonProperty("horaPrevistaEntrada")
@@ -836,6 +851,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Hora prevista para saída do recinto. Somente para os casos em que a pessoa foi credenciada para entrar/sair em determinados períodos.&lt;br/&gt;Formato: &#39;HH:mm:ssZ&#39;
+     *
      * @return horaPrevistaSaida
      **/
     @JsonProperty("horaPrevistaSaida")
@@ -854,6 +870,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Áreas permitidas de acesso. Somente para os casos em que o usuário foi credenciado para acessar apenas algumas áreas.&lt;br/&gt;Tamanho: 200
+     *
      * @return areas
      **/
     @JsonProperty("areas")
@@ -872,6 +889,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Materiais e ferramentas de trabalho. Comum para prestadores de serviço.&lt;br/&gt;Tamanho: 100
+     *
      * @return materiaisFerramentas
      **/
     @JsonProperty("materiaisFerramentas")
@@ -890,6 +908,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Credenciamento Ativo&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return credenciamentoAtivo
      **/
     @JsonProperty("credenciamentoAtivo")
@@ -909,6 +928,7 @@ public class DadosCredenciamentoPessoa {
 
     /**
      * Motivação do credenciamento.&lt;br/&gt;Tamanho: 100
+     *
      * @return motivacao
      **/
     @JsonProperty("motivacao")
@@ -970,10 +990,10 @@ public class DadosCredenciamentoPessoa {
      * Convert the given object to string with each line indented by 4 spaces
      * (except the first line).
      */
-  private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+    private static String toIndentedString(java.lang.Object o) {
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

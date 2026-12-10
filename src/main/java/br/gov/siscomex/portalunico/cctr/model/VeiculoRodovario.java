@@ -32,7 +32,7 @@ public class VeiculoRodovario {
     private String indTtransportadorProprietario = null;
 
     @XmlElement(name = "cpjCnpjResponsavel")
-    @ApiModelProperty(example = "9999999999", value = "CPF ou CNPJ do responsável pelo veículo<br>Tamanho: 11<br>Formato: NNNNNNNNNNN")
+    @ApiModelProperty(example = "99999999999", value = "CPF ou CNPJ do responsável pelo veículo<br>Tamanho: 11<br>Formato: NNNNNNNNNNN")
     /**
      * CPF ou CNPJ do responsável pelo veículo<br>Tamanho: 11<br>Formato: NNNNNNNNNNN
      **/

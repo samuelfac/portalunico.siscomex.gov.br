@@ -25,7 +25,7 @@ import java.util.List;
 public class VeiculoRodoviario {
 
     @XmlElement(name = "cpfCondutor")
-    @ApiModelProperty(example = "15573459106", value = "CPF do condutor<br>Informado quando o condutor for brasileiro<br>Tamanho: 11<br>Formato: NNNNNNNNNNN")
+    @ApiModelProperty(example = "00000000000", value = "CPF do condutor<br>Informado quando o condutor for brasileiro<br>Tamanho: 11<br>Formato: NNNNNNNNNNN")
     /**
      * CPF do condutor<br>Informado quando o condutor for brasileiro<br>Tamanho: 11<br>Formato: NNNNNNNNNNN
      **/

@@ -118,5 +118,5 @@ public class DadosSemirreboquePosioVeculoPtio {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

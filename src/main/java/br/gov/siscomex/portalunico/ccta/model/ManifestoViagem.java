@@ -17,7 +17,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ManifestoViagem", propOrder =
-        {"acompanhantesCondutor", "alfandegaPartida", "anoFabricacaoVeiculo", "aplicacaoLacres", "apoliceSeguro", "bairroProprietarioVeiculoEstrangeiro", "bairroTransportadorEstrangeiro", "capacidadeTracaoVeiculo", "cavaloPropriaMercadoria", "chassiVeiculo", "cidadeDestinoFinal", "cidadePartida", "cidadeProprietarioVeiculoEstrangeiro", "cidadeTransportadorEstrangeiro", "codigoPostalProprietarioVeiculoEstrangeiro", "codigoPostalTransportadorEstrangeiro", "condutorBrasileiro", "conteineresVazios", "crts", "dataEmissao", "dataPrevistaDestinoFinal", "dataPrevistaEntrada", "dataVencimentoSeguro", "descricaoRotaInternacional", "estadoProprietarioVeiculoEstrangeiro", "estadoTransportadorEstrangeiro", "identificacaoProprietarioVeiculo", "identificacaoRepresentanteTransportadorEstrangeiro", "identificacaoTransportadorEstrangeiro", "identificacaoTransportadorNacional", "lacresVeiculo", "licencaComplementarProprietario", "licencaComplementarTransportador", "licencaOriginariaProprietario", "licencaOriginariaTransportador", "localAssinaturaTransportador", "marcaVeiculo", "nomeAssinaturaTransportador", "nomeCondutorVeiculoEstrangeiro", "nomeProprietarioVeiculoEstrangeiro", "nomeTransportadorEstrangeiro", "numeroDTAExterior", "numeroDocumentoCondutorVeiculo", "numeroDocumentoTransporte", "observacoesGerais", "observacoesVeiculo", "paisDestinoFinal", "paisPartida", "paisProprietarioVeiculoEstrangeiro", "paisTransportadorEstrangeiro", "placaCavalo", "possuiEmbalagemSuporteMadeiraBruta", "proprietarioVeiculoBrasileiro", "reboques", "recintoEntrada", "ruaProprietarioVeiculoEstrangeiro", "ruaTransportadorEstrangeiro", "taraCavalo", "tipoDocumentoCondutorVeiculo", "tipoDocumentoTransporte", "tipoNumeroDocumentoViagem", "tipoTransporte", "tipoTratamentoMadeiraBruta", "tipoVeiculo", "transitoInternacional", "transportadorImportador", "transportadorNacBrasileira", "transportadorProprietarioVeiculo", "ulEntrada", "visualizacaoDepositario"
+        {"acompanhantesCondutor", "alfandegaPartida", "anoFabricacaoVeiculo", "aplicacaoLacres", "apoliceSeguro", "bairroProprietarioVeiculoEstrangeiro", "bairroTransportadorEstrangeiro", "capacidadeTracaoVeiculo", "cavaloPropriaMercadoria", "certificadoInspecaoTecnicaVeicularVeiculo", "chassiVeiculo", "cidadeDestinoFinal", "cidadePartida", "cidadeProprietarioVeiculoEstrangeiro", "cidadeTransportadorEstrangeiro", "codigoPostalProprietarioVeiculoEstrangeiro", "codigoPostalTransportadorEstrangeiro", "condutorBrasileiro", "conteineresVazios", "crts", "dataEmissao", "dataPrevistaDestinoFinal", "dataPrevistaEntrada", "dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo", "dataVencimentoSeguro", "dataVencimentoSeguroResponsabilidadeCivilVeiculo", "descricaoRotaInternacional", "entidadeEmissoraSeguroResponsabilidadeCivilVeiculo", "estadoProprietarioVeiculoEstrangeiro", "estadoTransportadorEstrangeiro", "identificacaoProprietarioVeiculo", "identificacaoRepresentanteTransportadorEstrangeiro", "identificacaoTransportadorEstrangeiro", "identificacaoTransportadorNacional", "lacresVeiculo", "licencaComplementarProprietario", "licencaComplementarTransportador", "licencaOriginariaProprietario", "licencaOriginariaTransportador", "localAssinaturaTransportador", "marcaVeiculo", "nomeAssinaturaTransportador", "nomeCondutorVeiculoEstrangeiro", "nomeProprietarioVeiculoEstrangeiro", "nomeTransportadorEstrangeiro", "numeroDTAExterior", "numeroDocumentoCondutorVeiculo", "numeroDocumentoTransporte", "observacoesGerais", "observacoesVeiculo", "paisDestinoFinal", "paisPartida", "paisProprietarioVeiculoEstrangeiro", "paisTransportadorEstrangeiro", "placaCavalo", "possuiEmbalagemSuporteMadeiraBruta", "proprietarioVeiculoBrasileiro", "reboques", "recintoEntrada", "recintoPartida", "ruaProprietarioVeiculoEstrangeiro", "ruaTransportadorEstrangeiro", "seguroResponsabilidadeCivilVeiculo", "taraCavalo", "tipoDocumentoCondutorVeiculo", "tipoDocumentoTransporte", "tipoNumeroDocumentoViagem", "tipoTransporte", "tipoTransporteTransportador", "tipoTratamentoMadeiraBruta", "tipoVeiculo", "transitoInternacional", "transportadorImportador", "transportadorNacBrasileira", "transportadorProprietarioVeiculo", "ulEntrada", "visualizacaoDepositario"
         })
 
 @XmlRootElement(name = "ManifestoViagem")
@@ -29,7 +29,7 @@ public class ManifestoViagem {
     private List<AcompanhanteCondutor> acompanhantesCondutor = null;
 
     @XmlElement(name = "alfandegaPartida")
-    @ApiModelProperty(example = "7911104", value = "Código da aduana de partida<br/> Tamanho Máximo: 7")
+    @ApiModelProperty(example = "057", value = "Código da aduana de partida<br/> Tamanho Máximo: 7")
     /**
      * Código da aduana de partida<br/> Tamanho Máximo: 7
      **/
@@ -100,16 +100,16 @@ public class ManifestoViagem {
     private String apoliceSeguro = null;
 
     @XmlElement(name = "bairroProprietarioVeiculoEstrangeiro")
-    @ApiModelProperty(example = "Nome do bairro", value = "Bairro do endereço do proprietário estrangeiro do veículo</br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 50")
+    @ApiModelProperty(example = "Nome do bairro", value = "Bairro do endereço do proprietário estrangeiro do veículo</br>Obrigatório se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 50")
     /**
-     * Bairro do endereço do proprietário estrangeiro do veículo</br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 50
+     * Bairro do endereço do proprietário estrangeiro do veículo</br>Obrigatório se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 50
      **/
     private String bairroProprietarioVeiculoEstrangeiro = null;
 
     @XmlElement(name = "bairroTransportadorEstrangeiro")
-    @ApiModelProperty(example = "Nome do bairro", value = "Bairro do endereço do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 50")
+    @ApiModelProperty(example = "Nome do bairro", value = "Bairro do endereço do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 50")
     /**
-     * Bairro do endereço do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 50
+     * Bairro do endereço do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 50
      **/
     private String bairroTransportadorEstrangeiro = null;
 
@@ -122,11 +122,18 @@ public class ManifestoViagem {
     private BigDecimal capacidadeTracaoVeiculo = null;
 
     @XmlElement(name = "cavaloPropriaMercadoria", required = true)
-    @ApiModelProperty(example = "true", required = true, value = "Indica se o cavalo é a própria mercadoria")
+    @ApiModelProperty(example = "true", required = true, value = "Indica se o cavalo trator é a própria mercadoria")
     /**
-     * Indica se o cavalo é a própria mercadoria
+     * Indica se o cavalo trator é a própria mercadoria
      **/
     private Boolean cavaloPropriaMercadoria = null;
+
+    @XmlElement(name = "certificadoInspecaoTecnicaVeicularVeiculo", required = true)
+    @ApiModelProperty(example = "91551848211951", required = true, value = "Certificado de Inspeção Técnica Veicular (CITV)")
+    /**
+     * Certificado de Inspeção Técnica Veicular (CITV)
+     **/
+    private String certificadoInspecaoTecnicaVeicularVeiculo = null;
 
     @XmlElement(name = "chassiVeiculo", required = true)
     @ApiModelProperty(example = "2WXR0U5O8S8SRRB8P", required = true, value = "Chassi do veículo da viagem<br/> Tamanho Máximo: 20")
@@ -150,30 +157,30 @@ public class ManifestoViagem {
     private String cidadePartida = null;
 
     @XmlElement(name = "cidadeProprietarioVeiculoEstrangeiro")
-    @ApiModelProperty(example = "Rio de Janeiro", value = "Cidade do endereço do proprietário estrangeiro do veículo</br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 50")
+    @ApiModelProperty(example = "Rio de Janeiro", value = "Cidade do endereço do proprietário estrangeiro do veículo</br>Obrigatório se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 50")
     /**
-     * Cidade do endereço do proprietário estrangeiro do veículo</br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 50
+     * Cidade do endereço do proprietário estrangeiro do veículo</br>Obrigatório se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 50
      **/
     private String cidadeProprietarioVeiculoEstrangeiro = null;
 
     @XmlElement(name = "cidadeTransportadorEstrangeiro")
-    @ApiModelProperty(example = "Rio de Janeiro", value = "Cidade do endereço do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 50")
+    @ApiModelProperty(example = "Rio de Janeiro", value = "Cidade do endereço do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 50")
     /**
-     * Cidade do endereço do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 50
+     * Cidade do endereço do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 50
      **/
     private String cidadeTransportadorEstrangeiro = null;
 
     @XmlElement(name = "codigoPostalProprietarioVeiculoEstrangeiro")
-    @ApiModelProperty(example = "01001000", value = "Código postal do endereço do proprietário estrangeiro do veículo</br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 8")
+    @ApiModelProperty(example = "01001000", value = "Código postal do endereço do proprietário estrangeiro do veículo</br>Obrigatório se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 8")
     /**
-     * Código postal do endereço do proprietário estrangeiro do veículo</br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 8
+     * Código postal do endereço do proprietário estrangeiro do veículo</br>Obrigatório se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 8
      **/
     private String codigoPostalProprietarioVeiculoEstrangeiro = null;
 
     @XmlElement(name = "codigoPostalTransportadorEstrangeiro")
-    @ApiModelProperty(example = "01001000", value = "Código postal do endereço do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 8")
+    @ApiModelProperty(example = "01001000", value = "Código postal do endereço do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 8")
     /**
-     * Código postal do endereço do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 8
+     * Código postal do endereço do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 8
      **/
     private String codigoPostalTransportadorEstrangeiro = null;
 
@@ -215,12 +222,26 @@ public class ManifestoViagem {
      **/
     private String dataPrevistaEntrada = null;
 
+    @XmlElement(name = "dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo", required = true)
+    @ApiModelProperty(example = "2020-08-07", required = true, value = "Data de vencimento do CITV")
+    /**
+     * Data de vencimento do CITV
+     **/
+    private String dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo = null;
+
     @XmlElement(name = "dataVencimentoSeguro", required = true)
     @ApiModelProperty(example = "2020-08-07", required = true, value = "Data de vencimento do seguro<br/>Formato: yyyy-MM-dd")
     /**
      * Data de vencimento do seguro<br/>Formato: yyyy-MM-dd
      **/
     private String dataVencimentoSeguro = null;
+
+    @XmlElement(name = "dataVencimentoSeguroResponsabilidadeCivilVeiculo", required = true)
+    @ApiModelProperty(example = "2020-08-07", required = true, value = "Data de vencimento do SRC")
+    /**
+     * Data de vencimento do SRC
+     **/
+    private String dataVencimentoSeguroResponsabilidadeCivilVeiculo = null;
 
     @XmlElement(name = "descricaoRotaInternacional", required = true)
     @ApiModelProperty(example = "Descrição da rota internacional", required = true, value = "Descrição da rota internacional desde local de partida até a cidade de destino final<br/> Tamanho Máximo: 500")
@@ -229,17 +250,24 @@ public class ManifestoViagem {
      **/
     private String descricaoRotaInternacional = null;
 
-    @XmlElement(name = "estadoProprietarioVeiculoEstrangeiro")
-    @ApiModelProperty(example = "RJ", value = "Estado ou província do endereço do proprietário estrangeiro do veículo</br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 50")
+    @XmlElement(name = "entidadeEmissoraSeguroResponsabilidadeCivilVeiculo", required = true)
+    @ApiModelProperty(example = "Porto Seguro", required = true, value = "Entidade que emitiu o SRC. ")
     /**
-     * Estado ou província do endereço do proprietário estrangeiro do veículo</br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 50
+     * Entidade que emitiu o SRC.
+     **/
+    private String entidadeEmissoraSeguroResponsabilidadeCivilVeiculo = null;
+
+    @XmlElement(name = "estadoProprietarioVeiculoEstrangeiro")
+    @ApiModelProperty(example = "RJ", value = "Estado ou província do endereço do proprietário estrangeiro do veículo<br/> Tamanho Máximo: 50")
+    /**
+     * Estado ou província do endereço do proprietário estrangeiro do veículo<br/> Tamanho Máximo: 50
      **/
     private String estadoProprietarioVeiculoEstrangeiro = null;
 
     @XmlElement(name = "estadoTransportadorEstrangeiro")
-    @ApiModelProperty(example = "RJ", value = "Estado ou província do endereço do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 50")
+    @ApiModelProperty(example = "RJ", value = "Estado ou província do endereço do transportador estrangeiro<br/> Tamanho Máximo: 50")
     /**
-     * Estado ou província do endereço do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 50
+     * Estado ou província do endereço do transportador estrangeiro<br/> Tamanho Máximo: 50
      **/
     private String estadoTransportadorEstrangeiro = null;
 
@@ -258,9 +286,9 @@ public class ManifestoViagem {
     private String identificacaoRepresentanteTransportadorEstrangeiro = null;
 
     @XmlElement(name = "identificacaoTransportadorEstrangeiro")
-    @ApiModelProperty(example = "00000000000191", value = "Número de identificação do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho: 14")
+    @ApiModelProperty(example = "00000000000191", value = "Número de identificação do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho: 14")
     /**
-     * Número de identificação do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho: 14
+     * Número de identificação do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho: 14
      **/
     private String identificacaoTransportadorEstrangeiro = null;
 
@@ -326,23 +354,23 @@ public class ManifestoViagem {
     private String nomeAssinaturaTransportador = null;
 
     @XmlElement(name = "nomeCondutorVeiculoEstrangeiro")
-    @ApiModelProperty(example = "Nome e Sobrenome", value = "Nome do condutor estrangeiro do veículo</br>Obrigatorio se condutor do veículo for estrangeiro (\"condutorBrasileiro\" = false)<br/> Tamanho Máximo: 50")
+    @ApiModelProperty(example = "Nome e Sobrenome", value = "Nome do condutor estrangeiro do veículo</br>Obrigatório se condutor do veículo for estrangeiro (\"condutorBrasileiro\" = false)<br/> Tamanho Máximo: 50")
     /**
-     * Nome do condutor estrangeiro do veículo</br>Obrigatorio se condutor do veículo for estrangeiro (\"condutorBrasileiro\" = false)<br/> Tamanho Máximo: 50
+     * Nome do condutor estrangeiro do veículo</br>Obrigatório se condutor do veículo for estrangeiro (\"condutorBrasileiro\" = false)<br/> Tamanho Máximo: 50
      **/
     private String nomeCondutorVeiculoEstrangeiro = null;
 
     @XmlElement(name = "nomeProprietarioVeiculoEstrangeiro")
-    @ApiModelProperty(example = "Nome e Sobrenome", value = "Nome do proprietário estrangeiro do veículo </br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 60")
+    @ApiModelProperty(example = "Nome e Sobrenome", value = "Nome do proprietário estrangeiro do veículo </br>Obrigatório se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 60")
     /**
-     * Nome do proprietário estrangeiro do veículo </br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 60
+     * Nome do proprietário estrangeiro do veículo </br>Obrigatório se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 60
      **/
     private String nomeProprietarioVeiculoEstrangeiro = null;
 
     @XmlElement(name = "nomeTransportadorEstrangeiro")
-    @ApiModelProperty(example = "Nome e Sobrenome", value = "Nome do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 150")
+    @ApiModelProperty(example = "Nome e Sobrenome", value = "Nome do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 150")
     /**
-     * Nome do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 150
+     * Nome do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 150
      **/
     private String nomeTransportadorEstrangeiro = null;
 
@@ -396,23 +424,23 @@ public class ManifestoViagem {
     private String paisPartida = null;
 
     @XmlElement(name = "paisProprietarioVeiculoEstrangeiro")
-    @ApiModelProperty(example = "BR", value = "País do endereço do proprietário estrangeiro do veículo</br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/>Pais informado deve existir na tabela de países ISO3166 - ALFA2<br/> Formato: AA")
+    @ApiModelProperty(example = "BR", value = "País do endereço do proprietário estrangeiro do veículo</br>Obrigatório se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/>Pais informado deve existir na tabela de países ISO3166 - ALFA2<br/> Formato: AA")
     /**
-     * País do endereço do proprietário estrangeiro do veículo</br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/>Pais informado deve existir na tabela de países ISO3166 - ALFA2<br/> Formato: AA
+     * País do endereço do proprietário estrangeiro do veículo</br>Obrigatório se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/>Pais informado deve existir na tabela de países ISO3166 - ALFA2<br/> Formato: AA
      **/
     private String paisProprietarioVeiculoEstrangeiro = null;
 
     @XmlElement(name = "paisTransportadorEstrangeiro")
-    @ApiModelProperty(example = "BR", value = "Pais do endereço do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/>Pais informado deve existir na tabela de países ISO3166 - ALFA2<br/> Formato: AA")
+    @ApiModelProperty(example = "BR", value = "Pais do endereço do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/>Pais informado deve existir na tabela de países ISO3166 - ALFA2<br/> Formato: AA")
     /**
-     * Pais do endereço do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/>Pais informado deve existir na tabela de países ISO3166 - ALFA2<br/> Formato: AA
+     * Pais do endereço do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/>Pais informado deve existir na tabela de países ISO3166 - ALFA2<br/> Formato: AA
      **/
     private String paisTransportadorEstrangeiro = null;
 
     @XmlElement(name = "placaCavalo", required = true)
-    @ApiModelProperty(example = "CAV3456", required = true, value = "Placa do cavalo <br/>Obrigatória apenas se o cavalo não for a própria mercadoria.<br/> Tamanho Máximo: 20")
+    @ApiModelProperty(example = "CAV3456", required = true, value = "Placa do cavalo trator <br/>Obrigatória apenas se o cavalo trator não for a própria mercadoria.<br/> Tamanho Máximo: 20")
     /**
-     * Placa do cavalo <br/>Obrigatória apenas se o cavalo não for a própria mercadoria.<br/> Tamanho Máximo: 20
+     * Placa do cavalo trator <br/>Obrigatória apenas se o cavalo trator não for a própria mercadoria.<br/> Tamanho Máximo: 20
      **/
     private String placaCavalo = null;
 
@@ -442,25 +470,39 @@ public class ManifestoViagem {
      **/
     private String recintoEntrada = null;
 
-    @XmlElement(name = "ruaProprietarioVeiculoEstrangeiro")
-    @ApiModelProperty(example = "Nome da rua", value = "Rua do endereço do proprietário estrangeiro do veículo</br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 150")
+    @XmlElement(name = "recintoPartida")
+    @ApiModelProperty(example = "8911101", value = "Código do recinto da alfândega de partida<br/> Tamanho Máximo: 7")
     /**
-     * Rua do endereço do proprietário estrangeiro do veículo</br>Obrigatorio se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 150
+     * Código do recinto da alfândega de partida<br/> Tamanho Máximo: 7
+     **/
+    private String recintoPartida = null;
+
+    @XmlElement(name = "ruaProprietarioVeiculoEstrangeiro")
+    @ApiModelProperty(example = "Nome da rua", value = "Rua do endereço do proprietário estrangeiro do veículo</br>Obrigatório se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 150")
+    /**
+     * Rua do endereço do proprietário estrangeiro do veículo</br>Obrigatório se proprietário do veículo for estrangeiro (\"proprietárioVeiculoBrasileiro\" = false)<br/> Tamanho Máximo: 150
      **/
     private String ruaProprietarioVeiculoEstrangeiro = null;
 
     @XmlElement(name = "ruaTransportadorEstrangeiro")
-    @ApiModelProperty(example = "Nome da rua", value = "Rua do endereço do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 150")
+    @ApiModelProperty(example = "Nome da rua", value = "Rua do endereço do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 150")
     /**
-     * Rua do endereço do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 150
+     * Rua do endereço do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 150
      **/
     private String ruaTransportadorEstrangeiro = null;
 
+    @XmlElement(name = "seguroResponsabilidadeCivilVeiculo", required = true)
+    @ApiModelProperty(example = "APOLICE123", required = true, value = "Seguro de Responsabilidade Civil (SRC)")
+    /**
+     * Seguro de Responsabilidade Civil (SRC)
+     **/
+    private String seguroResponsabilidadeCivilVeiculo = null;
+
     @XmlElement(name = "taraCavalo")
-    @ApiModelProperty(example = "105.478", value = "Tara do cavalo<br/>Formato: Número Racional com 9 casas inteiras e 3 casas decimais")
+    @ApiModelProperty(example = "105.478", value = "Tara do cavalo trator<br/>Formato: Número Racional com 9 casas inteiras e 3 casas decimais")
     @Valid
     /**
-     * Tara do cavalo<br/>Formato: Número Racional com 9 casas inteiras e 3 casas decimais
+     * Tara do cavalo trator<br/>Formato: Número Racional com 9 casas inteiras e 3 casas decimais
      **/
     private BigDecimal taraCavalo = null;
 
@@ -544,7 +586,7 @@ public class ManifestoViagem {
 
         public String value() {
             return value;
-    }
+        }
 
         @Override
         public String toString() {
@@ -556,7 +598,7 @@ public class ManifestoViagem {
                 if (String.valueOf(b.value).equals(v)) {
                     return b;
                 }
-        }
+            }
             throw new IllegalArgumentException("Unexpected value '" + v + "' to TipoDocumentoTransporteEnum");
         }
     }
@@ -664,6 +706,10 @@ public class ManifestoViagem {
      **/
     private TipoTransporteEnum tipoTransporte = null;
 
+    @XmlElement(name = "tipoTransporteTransportador")
+    @ApiModelProperty(value = "")
+    private String tipoTransporteTransportador = null;
+
 
     @XmlType(name = "TipoTratamentoMadeiraBrutaEnum")
     @XmlEnum(String.class)
@@ -762,9 +808,9 @@ public class ManifestoViagem {
     }
 
     @XmlElement(name = "tipoVeiculo", required = true)
-    @ApiModelProperty(example = "TRU", required = true, value = "Tipo do veículo, ou seja, se é Truck (TRU)  ou Cavalo com 1 (C1R), 2 (C2R) ou 3 (C3R) reboques.")
+    @ApiModelProperty(example = "TRU", required = true, value = "Tipo do veículo, ou seja, se é Truck (TRU)  ou Cavalo trator com 1 (C1R), 2 (C2R) ou 3 (C3R) reboques.")
     /**
-     * Tipo do veículo, ou seja, se é Truck (TRU)  ou Cavalo com 1 (C1R), 2 (C2R) ou 3 (C3R) reboques.
+     * Tipo do veículo, ou seja, se é Truck (TRU)  ou Cavalo trator com 1 (C1R), 2 (C2R) ou 3 (C3R) reboques.
      **/
     private TipoVeiculoEnum tipoVeiculo = null;
 
@@ -917,7 +963,7 @@ public class ManifestoViagem {
     }
 
     /**
-     * Bairro do endereço do proprietário estrangeiro do veículo&lt;/br&gt;Obrigatorio se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 50
+     * Bairro do endereço do proprietário estrangeiro do veículo&lt;/br&gt;Obrigatório se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 50
      *
      * @return bairroProprietarioVeiculoEstrangeiro
      **/
@@ -936,7 +982,7 @@ public class ManifestoViagem {
     }
 
     /**
-     * Bairro do endereço do transportador estrangeiro&lt;/br&gt;Obrigatorio se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 50
+     * Bairro do endereço do transportador estrangeiro&lt;/br&gt;Obrigatório se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 50
      *
      * @return bairroTransportadorEstrangeiro
      **/
@@ -975,7 +1021,7 @@ public class ManifestoViagem {
     }
 
     /**
-     * Indica se o cavalo é a própria mercadoria
+     * Indica se o cavalo trator é a própria mercadoria
      *
      * @return cavaloPropriaMercadoria
      **/
@@ -995,7 +1041,28 @@ public class ManifestoViagem {
     }
 
     /**
+     * Certificado de Inspeção Técnica Veicular (CITV)
+     *
+     * @return certificadoInspecaoTecnicaVeicularVeiculo
+     **/
+    @JsonProperty("certificadoInspecaoTecnicaVeicularVeiculo")
+    @NotNull
+    public String getCertificadoInspecaoTecnicaVeicularVeiculo() {
+        return certificadoInspecaoTecnicaVeicularVeiculo;
+    }
+
+    public void setCertificadoInspecaoTecnicaVeicularVeiculo(String certificadoInspecaoTecnicaVeicularVeiculo) {
+        this.certificadoInspecaoTecnicaVeicularVeiculo = certificadoInspecaoTecnicaVeicularVeiculo;
+    }
+
+    public ManifestoViagem certificadoInspecaoTecnicaVeicularVeiculo(String certificadoInspecaoTecnicaVeicularVeiculo) {
+        this.certificadoInspecaoTecnicaVeicularVeiculo = certificadoInspecaoTecnicaVeicularVeiculo;
+        return this;
+    }
+
+    /**
      * Chassi do veículo da viagem&lt;br/&gt; Tamanho Máximo: 20
+     *
      * @return chassiVeiculo
      **/
     @JsonProperty("chassiVeiculo")
@@ -1035,6 +1102,7 @@ public class ManifestoViagem {
 
     /**
      * Cidade de partida da viagem&lt;br/&gt; Formato: AAAAA
+     *
      * @return cidadePartida
      **/
     @JsonProperty("cidadePartida")
@@ -1053,7 +1121,7 @@ public class ManifestoViagem {
     }
 
     /**
-     * Cidade do endereço do proprietário estrangeiro do veículo&lt;/br&gt;Obrigatorio se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 50
+     * Cidade do endereço do proprietário estrangeiro do veículo&lt;/br&gt;Obrigatório se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 50
      *
      * @return cidadeProprietarioVeiculoEstrangeiro
      **/
@@ -1072,7 +1140,8 @@ public class ManifestoViagem {
     }
 
     /**
-     * Cidade do endereço do transportador estrangeiro&lt;/br&gt;Obrigatorio se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 50
+     * Cidade do endereço do transportador estrangeiro&lt;/br&gt;Obrigatório se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 50
+     *
      * @return cidadeTransportadorEstrangeiro
      **/
     @JsonProperty("cidadeTransportadorEstrangeiro")
@@ -1090,7 +1159,7 @@ public class ManifestoViagem {
     }
 
     /**
-     * Código postal do endereço do proprietário estrangeiro do veículo&lt;/br&gt;Obrigatorio se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 8
+     * Código postal do endereço do proprietário estrangeiro do veículo&lt;/br&gt;Obrigatório se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 8
      *
      * @return codigoPostalProprietarioVeiculoEstrangeiro
      **/
@@ -1109,7 +1178,7 @@ public class ManifestoViagem {
     }
 
     /**
-     * Código postal do endereço do transportador estrangeiro&lt;/br&gt;Obrigatorio se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 8
+     * Código postal do endereço do transportador estrangeiro&lt;/br&gt;Obrigatório se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 8
      *
      * @return codigoPostalTransportadorEstrangeiro
      **/
@@ -1129,6 +1198,7 @@ public class ManifestoViagem {
 
     /**
      * Indicador que informa se o condutor do veículo da viagem é de nacionalidade brasileira
+     *
      * @return condutorBrasileiro
      **/
     @JsonProperty("condutorBrasileiro")
@@ -1148,6 +1218,7 @@ public class ManifestoViagem {
 
     /**
      * Get conteineresVazios
+     *
      * @return conteineresVazios
      **/
     @JsonProperty("conteineresVazios")
@@ -1171,6 +1242,7 @@ public class ManifestoViagem {
 
     /**
      * Get crts
+     *
      * @return crts
      **/
     @JsonProperty("crts")
@@ -1194,6 +1266,7 @@ public class ManifestoViagem {
 
     /**
      * Data de emissão do documento de transporte&lt;br/&gt;Formato: yyyy-MM-dd
+     *
      * @return dataEmissao
      **/
     @JsonProperty("dataEmissao")
@@ -1213,6 +1286,7 @@ public class ManifestoViagem {
 
     /**
      * Data prevista de chegada do veículo na cidade de destino final viagem&lt;br/&gt;Formato: yyyy-MM-dd
+     *
      * @return dataPrevistaDestinoFinal
      **/
     @JsonProperty("dataPrevistaDestinoFinal")
@@ -1231,6 +1305,7 @@ public class ManifestoViagem {
 
     /**
      * Data prevista de chegada do veículo na Aduana de entrada no Brasil&lt;br/&gt;Formato: yyyy-MM-dd
+     *
      * @return dataPrevistaEntrada
      **/
     @JsonProperty("dataPrevistaEntrada")
@@ -1248,7 +1323,28 @@ public class ManifestoViagem {
     }
 
     /**
+     * Data de vencimento do CITV
+     *
+     * @return dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo
+     **/
+    @JsonProperty("dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo")
+    @NotNull
+    public String getDataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo() {
+        return dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo;
+    }
+
+    public void setDataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo(String dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo) {
+        this.dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo = dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo;
+    }
+
+    public ManifestoViagem dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo(String dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo) {
+        this.dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo = dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo;
+        return this;
+    }
+
+    /**
      * Data de vencimento do seguro&lt;br/&gt;Formato: yyyy-MM-dd
+     *
      * @return dataVencimentoSeguro
      **/
     @JsonProperty("dataVencimentoSeguro")
@@ -1267,7 +1363,28 @@ public class ManifestoViagem {
     }
 
     /**
+     * Data de vencimento do SRC
+     *
+     * @return dataVencimentoSeguroResponsabilidadeCivilVeiculo
+     **/
+    @JsonProperty("dataVencimentoSeguroResponsabilidadeCivilVeiculo")
+    @NotNull
+    public String getDataVencimentoSeguroResponsabilidadeCivilVeiculo() {
+        return dataVencimentoSeguroResponsabilidadeCivilVeiculo;
+    }
+
+    public void setDataVencimentoSeguroResponsabilidadeCivilVeiculo(String dataVencimentoSeguroResponsabilidadeCivilVeiculo) {
+        this.dataVencimentoSeguroResponsabilidadeCivilVeiculo = dataVencimentoSeguroResponsabilidadeCivilVeiculo;
+    }
+
+    public ManifestoViagem dataVencimentoSeguroResponsabilidadeCivilVeiculo(String dataVencimentoSeguroResponsabilidadeCivilVeiculo) {
+        this.dataVencimentoSeguroResponsabilidadeCivilVeiculo = dataVencimentoSeguroResponsabilidadeCivilVeiculo;
+        return this;
+    }
+
+    /**
      * Descrição da rota internacional desde local de partida até a cidade de destino final&lt;br/&gt; Tamanho Máximo: 500
+     *
      * @return descricaoRotaInternacional
      **/
     @JsonProperty("descricaoRotaInternacional")
@@ -1286,7 +1403,28 @@ public class ManifestoViagem {
     }
 
     /**
-     * Estado ou província do endereço do proprietário estrangeiro do veículo&lt;/br&gt;Obrigatorio se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 50
+     * Entidade que emitiu o SRC.
+     *
+     * @return entidadeEmissoraSeguroResponsabilidadeCivilVeiculo
+     **/
+    @JsonProperty("entidadeEmissoraSeguroResponsabilidadeCivilVeiculo")
+    @NotNull
+    public String getEntidadeEmissoraSeguroResponsabilidadeCivilVeiculo() {
+        return entidadeEmissoraSeguroResponsabilidadeCivilVeiculo;
+    }
+
+    public void setEntidadeEmissoraSeguroResponsabilidadeCivilVeiculo(String entidadeEmissoraSeguroResponsabilidadeCivilVeiculo) {
+        this.entidadeEmissoraSeguroResponsabilidadeCivilVeiculo = entidadeEmissoraSeguroResponsabilidadeCivilVeiculo;
+    }
+
+    public ManifestoViagem entidadeEmissoraSeguroResponsabilidadeCivilVeiculo(String entidadeEmissoraSeguroResponsabilidadeCivilVeiculo) {
+        this.entidadeEmissoraSeguroResponsabilidadeCivilVeiculo = entidadeEmissoraSeguroResponsabilidadeCivilVeiculo;
+        return this;
+    }
+
+    /**
+     * Estado ou província do endereço do proprietário estrangeiro do veículo&lt;br/&gt; Tamanho Máximo: 50
+     *
      * @return estadoProprietarioVeiculoEstrangeiro
      **/
     @JsonProperty("estadoProprietarioVeiculoEstrangeiro")
@@ -1304,7 +1442,8 @@ public class ManifestoViagem {
     }
 
     /**
-     * Estado ou província do endereço do transportador estrangeiro&lt;/br&gt;Obrigatorio se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 50
+     * Estado ou província do endereço do transportador estrangeiro&lt;br/&gt; Tamanho Máximo: 50
+     *
      * @return estadoTransportadorEstrangeiro
      **/
     @JsonProperty("estadoTransportadorEstrangeiro")
@@ -1323,6 +1462,7 @@ public class ManifestoViagem {
 
     /**
      * Identificação fiscal do proprietário do veículo da viagem&lt;br/&gt;Se proprietarioVeiculoBrasileiro é S, o CPF ou CNPJ preenchido neste campo será validado na tabela de CPF ou CNPJ.&lt;br/&gt; Tamanho: 14
+     *
      * @return identificacaoProprietarioVeiculo
      **/
     @JsonProperty("identificacaoProprietarioVeiculo")
@@ -1360,7 +1500,8 @@ public class ManifestoViagem {
     }
 
     /**
-     * Número de identificação do transportador estrangeiro&lt;/br&gt;Obrigatorio se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho: 14
+     * Número de identificação do transportador estrangeiro&lt;/br&gt;Obrigatório se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho: 14
+     *
      * @return identificacaoTransportadorEstrangeiro
      **/
     @JsonProperty("identificacaoTransportadorEstrangeiro")
@@ -1379,6 +1520,7 @@ public class ManifestoViagem {
 
     /**
      * CNPJ do transportador nacional&lt;br/&gt; Se transportadorNacBrasileira é true, este campo é de preenchimento obrigatório e válido no cadastro de CNPJ&lt;br/&gt; Tamanho: 14
+     *
      * @return identificacaoTransportadorNacional
      **/
     @JsonProperty("identificacaoTransportadorNacional")
@@ -1421,6 +1563,7 @@ public class ManifestoViagem {
 
     /**
      * Licença complementar do proprietário do veículo&lt;br/&gt;campo obrigatório se tipoTransporte é REG ou OCA.&lt;br/&gt; Tamanho Máximo: 6
+     *
      * @return licencaComplementarProprietario
      **/
     @JsonProperty("licencaComplementarProprietario")
@@ -1439,6 +1582,7 @@ public class ManifestoViagem {
 
     /**
      * Licença complementar&lt;br/&gt;campo obrigatório se tipoTransporte é REG ou OCA e transportadorNacBrasileira é false.&lt;br/&gt; Tamanho Máximo: 6
+     *
      * @return licencaComplementarTransportador
      **/
     @JsonProperty("licencaComplementarTransportador")
@@ -1457,6 +1601,7 @@ public class ManifestoViagem {
 
     /**
      * Licença originária do proprietário do veículo&lt;br/&gt;campo obrigatório se tipoTransporte é REG ou OCA.&lt;br/&gt; Tamanho Máximo: 6
+     *
      * @return licencaOriginariaProprietario
      **/
     @JsonProperty("licencaOriginariaProprietario")
@@ -1475,6 +1620,7 @@ public class ManifestoViagem {
 
     /**
      * Licença originária&lt;br/&gt;campo obrigatório se tipoTransporte é REG ou OCA e transportadorNacBrasileira é true.&lt;br/&gt; Tamanho Máximo: 6
+     *
      * @return licencaOriginariaTransportador
      **/
     @JsonProperty("licencaOriginariaTransportador")
@@ -1493,6 +1639,7 @@ public class ManifestoViagem {
 
     /**
      * Local de assinatura do transportador&lt;br/&gt; Tamanho Máximo: 35
+     *
      * @return localAssinaturaTransportador
      **/
     @JsonProperty("localAssinaturaTransportador")
@@ -1512,6 +1659,7 @@ public class ManifestoViagem {
 
     /**
      * Marca do veículo da viagem&lt;br/&gt; Tamanho Máximo: 20
+     *
      * @return marcaVeiculo
      **/
     @JsonProperty("marcaVeiculo")
@@ -1531,6 +1679,7 @@ public class ManifestoViagem {
 
     /**
      * Nome do transportador que assinou o documento&lt;br/&gt; Tamanho Máximo: 35
+     *
      * @return nomeAssinaturaTransportador
      **/
     @JsonProperty("nomeAssinaturaTransportador")
@@ -1549,7 +1698,8 @@ public class ManifestoViagem {
     }
 
     /**
-     * Nome do condutor estrangeiro do veículo&lt;/br&gt;Obrigatorio se condutor do veículo for estrangeiro (\&quot;condutorBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 50
+     * Nome do condutor estrangeiro do veículo&lt;/br&gt;Obrigatório se condutor do veículo for estrangeiro (\&quot;condutorBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 50
+     *
      * @return nomeCondutorVeiculoEstrangeiro
      **/
     @JsonProperty("nomeCondutorVeiculoEstrangeiro")
@@ -1567,7 +1717,8 @@ public class ManifestoViagem {
     }
 
     /**
-     * Nome do proprietário estrangeiro do veículo &lt;/br&gt;Obrigatorio se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 60
+     * Nome do proprietário estrangeiro do veículo &lt;/br&gt;Obrigatório se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 60
+     *
      * @return nomeProprietarioVeiculoEstrangeiro
      **/
     @JsonProperty("nomeProprietarioVeiculoEstrangeiro")
@@ -1585,7 +1736,8 @@ public class ManifestoViagem {
     }
 
     /**
-     * Nome do transportador estrangeiro&lt;/br&gt;Obrigatorio se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 150
+     * Nome do transportador estrangeiro&lt;/br&gt;Obrigatório se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 150
+     *
      * @return nomeTransportadorEstrangeiro
      **/
     @JsonProperty("nomeTransportadorEstrangeiro")
@@ -1604,6 +1756,7 @@ public class ManifestoViagem {
 
     /**
      * Número da declaração de trânsito no exterior, quando ocorrer&lt;br/&gt; Tamanho Máximo: 20
+     *
      * @return numeroDTAExterior
      **/
     @JsonProperty("numeroDTAExterior")
@@ -1622,6 +1775,7 @@ public class ManifestoViagem {
 
     /**
      * Número do documento do condutor do veículo (relacionado ao Tipo do documento informado no campo anterior)&lt;br/&gt; Tamanho Máximo: 20
+     *
      * @return numeroDocumentoCondutorVeiculo
      **/
     @JsonProperty("numeroDocumentoCondutorVeiculo")
@@ -1641,6 +1795,7 @@ public class ManifestoViagem {
 
     /**
      * Número do documento de transporte.&lt;br/&gt;Não pode haver outro documento de transporte com a mesma chave tipoDocumentoTransporte, numeroDocumentoTransporte e dataEmissao.&lt;br/&gt; Tamanho Máximo: 15
+     *
      * @return numeroDocumentoTransporte
      **/
     @JsonProperty("numeroDocumentoTransporte")
@@ -1660,6 +1815,7 @@ public class ManifestoViagem {
 
     /**
      * Observações gerais da viagem&lt;br/&gt; Tamanho Máximo: 500
+     *
      * @return observacoesGerais
      **/
     @JsonProperty("observacoesGerais")
@@ -1678,6 +1834,7 @@ public class ManifestoViagem {
 
     /**
      * Observações adicionais a serem reportadas sobre o veículo&lt;br/&gt; Tamanho Máximo: 200
+     *
      * @return observacoesVeiculo
      **/
     @JsonProperty("observacoesVeiculo")
@@ -1696,6 +1853,7 @@ public class ManifestoViagem {
 
     /**
      * País de destino final da viagem&lt;br/&gt;Pais informado deve existir na tabela de países ISO3166 - ALFA2&lt;br/&gt; Formato: AA
+     *
      * @return paisDestinoFinal
      **/
     @JsonProperty("paisDestinoFinal")
@@ -1715,6 +1873,7 @@ public class ManifestoViagem {
 
     /**
      * País de partida da viagem&lt;br/&gt; Se tipoDocumentoTransporte é DTAI, o país preenchido deverá ser Venezuela.&lt;br/&gt;Pais informado deve existir na tabela de países ISO3166 - ALFA2&lt;br/&gt; Formato: AA
+     *
      * @return paisPartida
      **/
     @JsonProperty("paisPartida")
@@ -1733,7 +1892,8 @@ public class ManifestoViagem {
     }
 
     /**
-     * País do endereço do proprietário estrangeiro do veículo&lt;/br&gt;Obrigatorio se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt;Pais informado deve existir na tabela de países ISO3166 - ALFA2&lt;br/&gt; Formato: AA
+     * País do endereço do proprietário estrangeiro do veículo&lt;/br&gt;Obrigatório se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt;Pais informado deve existir na tabela de países ISO3166 - ALFA2&lt;br/&gt; Formato: AA
+     *
      * @return paisProprietarioVeiculoEstrangeiro
      **/
     @JsonProperty("paisProprietarioVeiculoEstrangeiro")
@@ -1751,7 +1911,8 @@ public class ManifestoViagem {
     }
 
     /**
-     * Pais do endereço do transportador estrangeiro&lt;/br&gt;Obrigatorio se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt;Pais informado deve existir na tabela de países ISO3166 - ALFA2&lt;br/&gt; Formato: AA
+     * Pais do endereço do transportador estrangeiro&lt;/br&gt;Obrigatório se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt;Pais informado deve existir na tabela de países ISO3166 - ALFA2&lt;br/&gt; Formato: AA
+     *
      * @return paisTransportadorEstrangeiro
      **/
     @JsonProperty("paisTransportadorEstrangeiro")
@@ -1769,7 +1930,8 @@ public class ManifestoViagem {
     }
 
     /**
-     * Placa do cavalo &lt;br/&gt;Obrigatória apenas se o cavalo não for a própria mercadoria.&lt;br/&gt; Tamanho Máximo: 20
+     * Placa do cavalo trator &lt;br/&gt;Obrigatória apenas se o cavalo trator não for a própria mercadoria.&lt;br/&gt; Tamanho Máximo: 20
+     *
      * @return placaCavalo
      **/
     @JsonProperty("placaCavalo")
@@ -1789,6 +1951,7 @@ public class ManifestoViagem {
 
     /**
      * Indica se o veículo está transportando itens em embalagem/suporte de madeira
+     *
      * @return possuiEmbalagemSuporteMadeiraBruta
      **/
     @JsonProperty("possuiEmbalagemSuporteMadeiraBruta")
@@ -1808,6 +1971,7 @@ public class ManifestoViagem {
 
     /**
      * Indicador que informa se o proprietário do veículo da viagem é de nacionalidade brasileira (true/false)
+     *
      * @return proprietarioVeiculoBrasileiro
      **/
     @JsonProperty("proprietarioVeiculoBrasileiro")
@@ -1827,6 +1991,7 @@ public class ManifestoViagem {
 
     /**
      * Get reboques
+     *
      * @return reboques
      **/
     @JsonProperty("reboques")
@@ -1850,6 +2015,7 @@ public class ManifestoViagem {
 
     /**
      * Local de entrada na fronteira (Recinto alfandegado)&lt;br/&gt; Tamanho Máximo: 7
+     *
      * @return recintoEntrada
      **/
     @JsonProperty("recintoEntrada")
@@ -1868,7 +2034,27 @@ public class ManifestoViagem {
     }
 
     /**
-     * Rua do endereço do proprietário estrangeiro do veículo&lt;/br&gt;Obrigatorio se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 150
+     * Código do recinto da alfândega de partida&lt;br/&gt; Tamanho Máximo: 7
+     *
+     * @return recintoPartida
+     **/
+    @JsonProperty("recintoPartida")
+    public String getRecintoPartida() {
+        return recintoPartida;
+    }
+
+    public void setRecintoPartida(String recintoPartida) {
+        this.recintoPartida = recintoPartida;
+    }
+
+    public ManifestoViagem recintoPartida(String recintoPartida) {
+        this.recintoPartida = recintoPartida;
+        return this;
+    }
+
+    /**
+     * Rua do endereço do proprietário estrangeiro do veículo&lt;/br&gt;Obrigatório se proprietário do veículo for estrangeiro (\&quot;proprietárioVeiculoBrasileiro\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 150
+     *
      * @return ruaProprietarioVeiculoEstrangeiro
      **/
     @JsonProperty("ruaProprietarioVeiculoEstrangeiro")
@@ -1886,7 +2072,8 @@ public class ManifestoViagem {
     }
 
     /**
-     * Rua do endereço do transportador estrangeiro&lt;/br&gt;Obrigatorio se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 150
+     * Rua do endereço do transportador estrangeiro&lt;/br&gt;Obrigatório se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 150
+     *
      * @return ruaTransportadorEstrangeiro
      **/
     @JsonProperty("ruaTransportadorEstrangeiro")
@@ -1904,7 +2091,28 @@ public class ManifestoViagem {
     }
 
     /**
-     * Tara do cavalo&lt;br/&gt;Formato: Número Racional com 9 casas inteiras e 3 casas decimais
+     * Seguro de Responsabilidade Civil (SRC)
+     *
+     * @return seguroResponsabilidadeCivilVeiculo
+     **/
+    @JsonProperty("seguroResponsabilidadeCivilVeiculo")
+    @NotNull
+    public String getSeguroResponsabilidadeCivilVeiculo() {
+        return seguroResponsabilidadeCivilVeiculo;
+    }
+
+    public void setSeguroResponsabilidadeCivilVeiculo(String seguroResponsabilidadeCivilVeiculo) {
+        this.seguroResponsabilidadeCivilVeiculo = seguroResponsabilidadeCivilVeiculo;
+    }
+
+    public ManifestoViagem seguroResponsabilidadeCivilVeiculo(String seguroResponsabilidadeCivilVeiculo) {
+        this.seguroResponsabilidadeCivilVeiculo = seguroResponsabilidadeCivilVeiculo;
+        return this;
+    }
+
+    /**
+     * Tara do cavalo trator&lt;br/&gt;Formato: Número Racional com 9 casas inteiras e 3 casas decimais
+     *
      * @return taraCavalo
      **/
     @JsonProperty("taraCavalo")
@@ -1946,6 +2154,7 @@ public class ManifestoViagem {
 
     /**
      * Tipo de documento de transporte&lt;br/&gt;Deve ser MIC/DTA(1) se paisPartida for ATIT, DTAI(3) se paisPartida for Venezuela &lt;br/&gt;ou \&quot;Outros\&quot;(4) se paisPartida for qualquer outro país.
+     *
      * @return tipoDocumentoTransporte
      **/
     @JsonProperty("tipoDocumentoTransporte")
@@ -1991,6 +2200,7 @@ public class ManifestoViagem {
 
     /**
      * Indicador do tipo de transporte que pode ser regular(REG), próprio(PRO) ou ocasional(OCA)
+     *
      * @return tipoTransporte
      **/
     @JsonProperty("tipoTransporte")
@@ -2012,7 +2222,27 @@ public class ManifestoViagem {
     }
 
     /**
+     * Get tipoTransporteTransportador
+     *
+     * @return tipoTransporteTransportador
+     **/
+    @JsonProperty("tipoTransporteTransportador")
+    public String getTipoTransporteTransportador() {
+        return tipoTransporteTransportador;
+    }
+
+    public void setTipoTransporteTransportador(String tipoTransporteTransportador) {
+        this.tipoTransporteTransportador = tipoTransporteTransportador;
+    }
+
+    public ManifestoViagem tipoTransporteTransportador(String tipoTransporteTransportador) {
+        this.tipoTransporteTransportador = tipoTransporteTransportador;
+        return this;
+    }
+
+    /**
      * Tipo de tratamento para madeira bruta (Obrigatório quando houver indicação de embalagem/suporte de madeira bruta). 1: Madeira processada; 2: Madeira tratada e certificada; e 3: Não tratada e não certificada;
+     *
      * @return tipoTratamentoMadeiraBruta
      **/
     @JsonProperty("tipoTratamentoMadeiraBruta")
@@ -2033,7 +2263,8 @@ public class ManifestoViagem {
     }
 
     /**
-     * Tipo do veículo, ou seja, se é Truck (TRU)  ou Cavalo com 1 (C1R), 2 (C2R) ou 3 (C3R) reboques.
+     * Tipo do veículo, ou seja, se é Truck (TRU)  ou Cavalo trator com 1 (C1R), 2 (C2R) ou 3 (C3R) reboques.
+     *
      * @return tipoVeiculo
      **/
     @JsonProperty("tipoVeiculo")
@@ -2076,6 +2307,7 @@ public class ManifestoViagem {
 
     /**
      * Indicador que informa se o transportador é o importador
+     *
      * @return transportadorImportador
      **/
     @JsonProperty("transportadorImportador")
@@ -2095,6 +2327,7 @@ public class ManifestoViagem {
 
     /**
      * Indicador que informa se o transportador é nacional (true) ou estrangeiro (false)
+     *
      * @return transportadorNacBrasileira
      **/
     @JsonProperty("transportadorNacBrasileira")
@@ -2134,6 +2367,7 @@ public class ManifestoViagem {
 
     /**
      * Local de entrada na fronteira (Unidade da Receita Federal)&lt;br/&gt; Tamanho Máximo: 7
+     *
      * @return ulEntrada
      **/
     @JsonProperty("ulEntrada")
@@ -2153,6 +2387,7 @@ public class ManifestoViagem {
 
     /**
      * Indicador que informa se o depositário pode visualizar os dados de valor do frete, valor FCA e seguro informados nos CRTs da viagem.
+     *
      * @return visualizacaoDepositario
      **/
     @JsonProperty("visualizacaoDepositario")
@@ -2184,6 +2419,7 @@ public class ManifestoViagem {
                 "    bairroTransportadorEstrangeiro: " + toIndentedString(bairroTransportadorEstrangeiro) + "\n" +
                 "    capacidadeTracaoVeiculo: " + toIndentedString(capacidadeTracaoVeiculo) + "\n" +
                 "    cavaloPropriaMercadoria: " + toIndentedString(cavaloPropriaMercadoria) + "\n" +
+                "    certificadoInspecaoTecnicaVeicularVeiculo: " + toIndentedString(certificadoInspecaoTecnicaVeicularVeiculo) + "\n" +
                 "    chassiVeiculo: " + toIndentedString(chassiVeiculo) + "\n" +
                 "    cidadeDestinoFinal: " + toIndentedString(cidadeDestinoFinal) + "\n" +
                 "    cidadePartida: " + toIndentedString(cidadePartida) + "\n" +
@@ -2197,8 +2433,11 @@ public class ManifestoViagem {
                 "    dataEmissao: " + toIndentedString(dataEmissao) + "\n" +
                 "    dataPrevistaDestinoFinal: " + toIndentedString(dataPrevistaDestinoFinal) + "\n" +
                 "    dataPrevistaEntrada: " + toIndentedString(dataPrevistaEntrada) + "\n" +
+                "    dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo: " + toIndentedString(dataVencimentoCertificadoInspecaoTecnicaVeicularVeiculo) + "\n" +
                 "    dataVencimentoSeguro: " + toIndentedString(dataVencimentoSeguro) + "\n" +
+                "    dataVencimentoSeguroResponsabilidadeCivilVeiculo: " + toIndentedString(dataVencimentoSeguroResponsabilidadeCivilVeiculo) + "\n" +
                 "    descricaoRotaInternacional: " + toIndentedString(descricaoRotaInternacional) + "\n" +
+                "    entidadeEmissoraSeguroResponsabilidadeCivilVeiculo: " + toIndentedString(entidadeEmissoraSeguroResponsabilidadeCivilVeiculo) + "\n" +
                 "    estadoProprietarioVeiculoEstrangeiro: " + toIndentedString(estadoProprietarioVeiculoEstrangeiro) + "\n" +
                 "    estadoTransportadorEstrangeiro: " + toIndentedString(estadoTransportadorEstrangeiro) + "\n" +
                 "    identificacaoProprietarioVeiculo: " + toIndentedString(identificacaoProprietarioVeiculo) + "\n" +
@@ -2230,13 +2469,16 @@ public class ManifestoViagem {
                 "    proprietarioVeiculoBrasileiro: " + toIndentedString(proprietarioVeiculoBrasileiro) + "\n" +
                 "    reboques: " + toIndentedString(reboques) + "\n" +
                 "    recintoEntrada: " + toIndentedString(recintoEntrada) + "\n" +
+                "    recintoPartida: " + toIndentedString(recintoPartida) + "\n" +
                 "    ruaProprietarioVeiculoEstrangeiro: " + toIndentedString(ruaProprietarioVeiculoEstrangeiro) + "\n" +
                 "    ruaTransportadorEstrangeiro: " + toIndentedString(ruaTransportadorEstrangeiro) + "\n" +
+                "    seguroResponsabilidadeCivilVeiculo: " + toIndentedString(seguroResponsabilidadeCivilVeiculo) + "\n" +
                 "    taraCavalo: " + toIndentedString(taraCavalo) + "\n" +
                 "    tipoDocumentoCondutorVeiculo: " + toIndentedString(tipoDocumentoCondutorVeiculo) + "\n" +
                 "    tipoDocumentoTransporte: " + toIndentedString(tipoDocumentoTransporte) + "\n" +
                 "    tipoNumeroDocumentoViagem: " + toIndentedString(tipoNumeroDocumentoViagem) + "\n" +
                 "    tipoTransporte: " + toIndentedString(tipoTransporte) + "\n" +
+                "    tipoTransporteTransportador: " + toIndentedString(tipoTransporteTransportador) + "\n" +
                 "    tipoTratamentoMadeiraBruta: " + toIndentedString(tipoTratamentoMadeiraBruta) + "\n" +
                 "    tipoVeiculo: " + toIndentedString(tipoVeiculo) + "\n" +
                 "    transitoInternacional: " + toIndentedString(transitoInternacional) + "\n" +
@@ -2258,5 +2500,5 @@ public class ManifestoViagem {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

@@ -372,6 +372,7 @@ public class DadosAvariaExtravioLote {
 
     /**
      * Código Siscomex do recinto onde ocorreu o evento a ser transmitido.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -391,6 +392,7 @@ public class DadosAvariaExtravioLote {
 
     /**
      * Lote interno gerado pelo recinto. Usar o mesmo número gerado no evento Geração de Lote.&lt;br/&gt;Tamanho: 100
+     *
      * @return numeroLote
      **/
     @JsonProperty("numeroLote")
@@ -452,6 +454,7 @@ public class DadosAvariaExtravioLote {
 
     /**
      * Lista dos Tipos de Avarias.
+     *
      * @return listaTipoAvaria
      **/
     @JsonProperty("listaTipoAvaria")
@@ -495,6 +498,7 @@ public class DadosAvariaExtravioLote {
 
     /**
      * Observações&lt;br/&gt;Tamanho: 100
+     *
      * @return observacoes
      **/
     @JsonProperty("observacoes")
@@ -540,9 +544,9 @@ public class DadosAvariaExtravioLote {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

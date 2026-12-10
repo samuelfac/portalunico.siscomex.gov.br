@@ -121,5 +121,5 @@ public class JustificativaNegarCompatibilizacaoRequest {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

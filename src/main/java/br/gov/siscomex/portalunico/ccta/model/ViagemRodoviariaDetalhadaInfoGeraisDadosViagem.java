@@ -13,7 +13,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ViagemRodoviariaDetalhadaInfoGeraisDadosViagem", propOrder =
-        {"apoliceSeguro", "conteineresVazios", "documentoTransporte", "lacresAplicados", "observacoesGerais", "tipoTratamentoMadeira", "transitoAduaneiroInternacional", "transportadorImportador", "transportandoPecasOuPartesMadeira", "visualizacaoDepositario"
+        {"apoliceSeguro", "conteineresVazios", "contemEmbalagemSuporteMadeira", "documentoTransporte", "lacresAplicados", "observacoesGerais", "tipoTratamentoEmbalagemSuporteMadeira", "transitoAduaneiroInternacional", "transportadorImportador", "visualizacaoDepositario"
         })
 
 @XmlRootElement(name = "ViagemRodoviariaDetalhadaInfoGeraisDadosViagem")
@@ -28,6 +28,13 @@ public class ViagemRodoviariaDetalhadaInfoGeraisDadosViagem {
     @ApiModelProperty(value = "")
     @Valid
     private List<Conteiner> conteineresVazios = null;
+
+    @XmlElement(name = "contemEmbalagemSuporteMadeira")
+    @ApiModelProperty(value = "Indica se o veículo está transportando itens em embalagem/suporte de madeira ")
+    /**
+     * Indica se o veículo está transportando itens em embalagem/suporte de madeira
+     **/
+    private Boolean contemEmbalagemSuporteMadeira = null;
 
     @XmlElement(name = "documentoTransporte")
     @ApiModelProperty(value = "")
@@ -46,10 +53,10 @@ public class ViagemRodoviariaDetalhadaInfoGeraisDadosViagem {
      **/
     private String observacoesGerais = null;
 
-    @XmlElement(name = "tipoTratamentoMadeira")
+    @XmlElement(name = "tipoTratamentoEmbalagemSuporteMadeira")
     @ApiModelProperty(value = "")
     @Valid
-    private TipoTratamentoMadeira tipoTratamentoMadeira = null;
+    private TipoTratamentoMadeira tipoTratamentoEmbalagemSuporteMadeira = null;
 
     @XmlElement(name = "transitoAduaneiroInternacional")
     @ApiModelProperty(value = "Indicador que informa se é trânsito aduaneiro internacional, ou seja, se haverá desembaraço na fronteira (false) ou seguirá por trânsito (true)")
@@ -64,13 +71,6 @@ public class ViagemRodoviariaDetalhadaInfoGeraisDadosViagem {
      * Indicador que informa se o transportador é o importador
      **/
     private Boolean transportadorImportador = null;
-
-    @XmlElement(name = "transportandoPecasOuPartesMadeira")
-    @ApiModelProperty(value = "Indica se o veículo está transportando itens em embalagem/suporte de madeira ")
-    /**
-     * Indica se o veículo está transportando itens em embalagem/suporte de madeira
-     **/
-    private Boolean transportandoPecasOuPartesMadeira = null;
 
     @XmlElement(name = "visualizacaoDepositario")
     @ApiModelProperty(value = "Indicador que informa se o depositário pode visualizar os dados de valor do frete, valor FCA e seguro informados nos CRTs da viagem.")
@@ -119,6 +119,25 @@ public class ViagemRodoviariaDetalhadaInfoGeraisDadosViagem {
 
     public ViagemRodoviariaDetalhadaInfoGeraisDadosViagem addConteineresVaziosItem(Conteiner conteineresVaziosItem) {
         this.conteineresVazios.add(conteineresVaziosItem);
+        return this;
+    }
+
+    /**
+     * Indica se o veículo está transportando itens em embalagem/suporte de madeira
+     *
+     * @return contemEmbalagemSuporteMadeira
+     **/
+    @JsonProperty("contemEmbalagemSuporteMadeira")
+    public Boolean isisContemEmbalagemSuporteMadeira() {
+        return contemEmbalagemSuporteMadeira;
+    }
+
+    public void setContemEmbalagemSuporteMadeira(Boolean contemEmbalagemSuporteMadeira) {
+        this.contemEmbalagemSuporteMadeira = contemEmbalagemSuporteMadeira;
+    }
+
+    public ViagemRodoviariaDetalhadaInfoGeraisDadosViagem contemEmbalagemSuporteMadeira(Boolean contemEmbalagemSuporteMadeira) {
+        this.contemEmbalagemSuporteMadeira = contemEmbalagemSuporteMadeira;
         return this;
     }
 
@@ -180,21 +199,21 @@ public class ViagemRodoviariaDetalhadaInfoGeraisDadosViagem {
     }
 
     /**
-     * Get tipoTratamentoMadeira
+     * Get tipoTratamentoEmbalagemSuporteMadeira
      *
-     * @return tipoTratamentoMadeira
+     * @return tipoTratamentoEmbalagemSuporteMadeira
      **/
-    @JsonProperty("tipoTratamentoMadeira")
-    public TipoTratamentoMadeira getTipoTratamentoMadeira() {
-        return tipoTratamentoMadeira;
+    @JsonProperty("tipoTratamentoEmbalagemSuporteMadeira")
+    public TipoTratamentoMadeira getTipoTratamentoEmbalagemSuporteMadeira() {
+        return tipoTratamentoEmbalagemSuporteMadeira;
     }
 
-    public void setTipoTratamentoMadeira(TipoTratamentoMadeira tipoTratamentoMadeira) {
-        this.tipoTratamentoMadeira = tipoTratamentoMadeira;
+    public void setTipoTratamentoEmbalagemSuporteMadeira(TipoTratamentoMadeira tipoTratamentoEmbalagemSuporteMadeira) {
+        this.tipoTratamentoEmbalagemSuporteMadeira = tipoTratamentoEmbalagemSuporteMadeira;
     }
 
-    public ViagemRodoviariaDetalhadaInfoGeraisDadosViagem tipoTratamentoMadeira(TipoTratamentoMadeira tipoTratamentoMadeira) {
-        this.tipoTratamentoMadeira = tipoTratamentoMadeira;
+    public ViagemRodoviariaDetalhadaInfoGeraisDadosViagem tipoTratamentoEmbalagemSuporteMadeira(TipoTratamentoMadeira tipoTratamentoEmbalagemSuporteMadeira) {
+        this.tipoTratamentoEmbalagemSuporteMadeira = tipoTratamentoEmbalagemSuporteMadeira;
         return this;
     }
 
@@ -237,25 +256,6 @@ public class ViagemRodoviariaDetalhadaInfoGeraisDadosViagem {
     }
 
     /**
-     * Indica se o veículo está transportando itens em embalagem/suporte de madeira
-     *
-     * @return transportandoPecasOuPartesMadeira
-     **/
-    @JsonProperty("transportandoPecasOuPartesMadeira")
-    public Boolean isisTransportandoPecasOuPartesMadeira() {
-        return transportandoPecasOuPartesMadeira;
-    }
-
-    public void setTransportandoPecasOuPartesMadeira(Boolean transportandoPecasOuPartesMadeira) {
-        this.transportandoPecasOuPartesMadeira = transportandoPecasOuPartesMadeira;
-    }
-
-    public ViagemRodoviariaDetalhadaInfoGeraisDadosViagem transportandoPecasOuPartesMadeira(Boolean transportandoPecasOuPartesMadeira) {
-        this.transportandoPecasOuPartesMadeira = transportandoPecasOuPartesMadeira;
-        return this;
-    }
-
-    /**
      * Indicador que informa se o depositário pode visualizar os dados de valor do frete, valor FCA e seguro informados nos CRTs da viagem.
      *
      * @return visualizacaoDepositario
@@ -281,13 +281,13 @@ public class ViagemRodoviariaDetalhadaInfoGeraisDadosViagem {
         String sb = "class ViagemRodoviariaDetalhadaInfoGeraisDadosViagem {\n" +
                 "    apoliceSeguro: " + toIndentedString(apoliceSeguro) + "\n" +
                 "    conteineresVazios: " + toIndentedString(conteineresVazios) + "\n" +
+                "    contemEmbalagemSuporteMadeira: " + toIndentedString(contemEmbalagemSuporteMadeira) + "\n" +
                 "    documentoTransporte: " + toIndentedString(documentoTransporte) + "\n" +
                 "    lacresAplicados: " + toIndentedString(lacresAplicados) + "\n" +
                 "    observacoesGerais: " + toIndentedString(observacoesGerais) + "\n" +
-                "    tipoTratamentoMadeira: " + toIndentedString(tipoTratamentoMadeira) + "\n" +
+                "    tipoTratamentoEmbalagemSuporteMadeira: " + toIndentedString(tipoTratamentoEmbalagemSuporteMadeira) + "\n" +
                 "    transitoAduaneiroInternacional: " + toIndentedString(transitoAduaneiroInternacional) + "\n" +
                 "    transportadorImportador: " + toIndentedString(transportadorImportador) + "\n" +
-                "    transportandoPecasOuPartesMadeira: " + toIndentedString(transportandoPecasOuPartesMadeira) + "\n" +
                 "    visualizacaoDepositario: " + toIndentedString(visualizacaoDepositario) + "\n" +
                 "}";
         return sb;

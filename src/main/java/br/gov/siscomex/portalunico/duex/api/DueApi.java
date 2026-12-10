@@ -39,7 +39,7 @@ public interface DueApi {
 
     /**
      * Altera Declaração de Documento Único de Exportação - DUE.
-     *
+     * <p>
      * &lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; href&#x3D;\&quot;../../pages/exemplos/duex/registro-retificacao/\&quot;&gt;Exemplos adicionais da DUE&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; href&#x3D;\&quot;../../pages/exemplos/duex/oma-xsd.zip\&quot;&gt;XSD para download&lt;/a&gt;&lt;/p&gt;
      *
      */
@@ -92,7 +92,7 @@ public interface DueApi {
 
     /**
      * Serviço para criação do documento único de exportação - DUE.
-     *
+     * <p>
      * &lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; href&#x3D;\&quot;../../pages/exemplos/duex/registro-retificacao/\&quot;&gt;Exemplos adicionais da DUE&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; href&#x3D;\&quot;../../pages/exemplos/duex/oma-xsd.zip\&quot;&gt;XSD para download&lt;/a&gt;&lt;/p&gt;
      *
      */
@@ -202,7 +202,7 @@ public interface DueApi {
 
     /**
      * Serviço para vinculação de atos concessórios de Drawback Isenção ao documento único de exportação - DUE.
-     *
+     * <p>
      * &lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; href&#x3D;\&quot;../../pages/exemplos/duex/vinculo-drawback-isencao/\&quot;&gt;Exemplos adicionais da DUE&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; href&#x3D;\&quot;../../pages/exemplos/duex/oma-xsd.zip\&quot;&gt;XSD para download&lt;/a&gt;&lt;/p&gt;
      *
      */

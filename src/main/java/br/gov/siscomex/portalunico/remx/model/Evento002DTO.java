@@ -1,0 +1,263 @@
+package br.gov.siscomex.portalunico.remx.model;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.annotations.ApiModelProperty;
+
+import javax.validation.Valid;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
+import java.util.List;
+
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Evento002DTO", propOrder =
+        {"tipoEvento", "dataHorarioEvento", "sequenciaEvento", "numeroRemessa", "numeroManifesto", "fiscal", "orgao", "ocorrencias"
+        })
+
+@XmlRootElement(name = "Evento002DTO")
+public class Evento002DTO {
+
+    @XmlElement(name = "tipoEvento")
+    @ApiModelProperty(example = "002", value = "Tipo do evento")
+    /**
+     * Tipo do evento
+     **/
+    private String tipoEvento = null;
+
+    @XmlElement(name = "dataHorarioEvento")
+    @ApiModelProperty(example = "2020-04-01T10:50:30.150-0300", value = "Data e horário do evento. Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
+    /**
+     * Data e horário do evento. Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
+     **/
+    private String dataHorarioEvento = null;
+
+    @XmlElement(name = "sequenciaEvento")
+    @ApiModelProperty(example = "1", value = "Número sequencial do evento")
+    /**
+     * Número sequencial do evento
+     **/
+    private Integer sequenciaEvento = null;
+
+    @XmlElement(name = "numeroRemessa")
+    @ApiModelProperty(value = "Número da remessa composto por no máximo 18 caracteres maiúsculos alfanuméricos.")
+    /**
+     * Número da remessa composto por no máximo 18 caracteres maiúsculos alfanuméricos.
+     **/
+    private String numeroRemessa = null;
+
+    @XmlElement(name = "numeroManifesto")
+    @ApiModelProperty(value = "Número do manifesto composto por 15 caracteres alfanuméricos. Este campo é criado pelo sistema quando é feito o registro do manifesto de carga para modalidade expressa ou registro do lote de declaração para modalidade postal.")
+    /**
+     * Número do manifesto composto por 15 caracteres alfanuméricos. Este campo é criado pelo sistema quando é feito o registro do manifesto de carga para modalidade expressa ou registro do lote de declaração para modalidade postal.
+     **/
+    private String numeroManifesto = null;
+
+    @XmlElement(name = "fiscal")
+    @ApiModelProperty(value = "Nome do fiscal responsável pela ocorrência. Máximo de 50 caracteres.")
+    /**
+     * Nome do fiscal responsável pela ocorrência. Máximo de 50 caracteres.
+     **/
+    private String fiscal = null;
+
+    @XmlElement(name = "orgao")
+    @ApiModelProperty(value = "Código do órgão (mneumônico) fiscalizador.  Máximo de 50 caracteres alfanuméricos.")
+    /**
+     * Código do órgão (mneumônico) fiscalizador.  Máximo de 50 caracteres alfanuméricos.
+     **/
+    private String orgao = null;
+
+    @XmlElement(name = "ocorrencias")
+    @ApiModelProperty(value = "Lista de ocorrências.")
+    @Valid
+    /**
+     * Lista de ocorrências.
+     **/
+    private List<Ocorrencia> ocorrencias = null;
+
+    /**
+     * Tipo do evento
+     *
+     * @return tipoEvento
+     **/
+    @JsonProperty("tipoEvento")
+    public String getTipoEvento() {
+        return tipoEvento;
+    }
+
+    public void setTipoEvento(String tipoEvento) {
+        this.tipoEvento = tipoEvento;
+    }
+
+    public Evento002DTO tipoEvento(String tipoEvento) {
+        this.tipoEvento = tipoEvento;
+        return this;
+    }
+
+    /**
+     * Data e horário do evento. Formato: yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSS
+     *
+     * @return dataHorarioEvento
+     **/
+    @JsonProperty("dataHorarioEvento")
+    public String getDataHorarioEvento() {
+        return dataHorarioEvento;
+    }
+
+    public void setDataHorarioEvento(String dataHorarioEvento) {
+        this.dataHorarioEvento = dataHorarioEvento;
+    }
+
+    public Evento002DTO dataHorarioEvento(String dataHorarioEvento) {
+        this.dataHorarioEvento = dataHorarioEvento;
+        return this;
+    }
+
+    /**
+     * Número sequencial do evento
+     *
+     * @return sequenciaEvento
+     **/
+    @JsonProperty("sequenciaEvento")
+    public Integer getSequenciaEvento() {
+        return sequenciaEvento;
+    }
+
+    public void setSequenciaEvento(Integer sequenciaEvento) {
+        this.sequenciaEvento = sequenciaEvento;
+    }
+
+    public Evento002DTO sequenciaEvento(Integer sequenciaEvento) {
+        this.sequenciaEvento = sequenciaEvento;
+        return this;
+    }
+
+    /**
+     * Número da remessa composto por no máximo 18 caracteres maiúsculos alfanuméricos.
+     *
+     * @return numeroRemessa
+     **/
+    @JsonProperty("numeroRemessa")
+    public String getNumeroRemessa() {
+        return numeroRemessa;
+    }
+
+    public void setNumeroRemessa(String numeroRemessa) {
+        this.numeroRemessa = numeroRemessa;
+    }
+
+    public Evento002DTO numeroRemessa(String numeroRemessa) {
+        this.numeroRemessa = numeroRemessa;
+        return this;
+    }
+
+    /**
+     * Número do manifesto composto por 15 caracteres alfanuméricos. Este campo é criado pelo sistema quando é feito o registro do manifesto de carga para modalidade expressa ou registro do lote de declaração para modalidade postal.
+     *
+     * @return numeroManifesto
+     **/
+    @JsonProperty("numeroManifesto")
+    public String getNumeroManifesto() {
+        return numeroManifesto;
+    }
+
+    public void setNumeroManifesto(String numeroManifesto) {
+        this.numeroManifesto = numeroManifesto;
+    }
+
+    public Evento002DTO numeroManifesto(String numeroManifesto) {
+        this.numeroManifesto = numeroManifesto;
+        return this;
+    }
+
+    /**
+     * Nome do fiscal responsável pela ocorrência. Máximo de 50 caracteres.
+     *
+     * @return fiscal
+     **/
+    @JsonProperty("fiscal")
+    public String getFiscal() {
+        return fiscal;
+    }
+
+    public void setFiscal(String fiscal) {
+        this.fiscal = fiscal;
+    }
+
+    public Evento002DTO fiscal(String fiscal) {
+        this.fiscal = fiscal;
+        return this;
+    }
+
+    /**
+     * Código do órgão (mneumônico) fiscalizador.  Máximo de 50 caracteres alfanuméricos.
+     *
+     * @return orgao
+     **/
+    @JsonProperty("orgao")
+    public String getOrgao() {
+        return orgao;
+    }
+
+    public void setOrgao(String orgao) {
+        this.orgao = orgao;
+    }
+
+    public Evento002DTO orgao(String orgao) {
+        this.orgao = orgao;
+        return this;
+    }
+
+    /**
+     * Lista de ocorrências.
+     *
+     * @return ocorrencias
+     **/
+    @JsonProperty("ocorrencias")
+    public List<Ocorrencia> getOcorrencias() {
+        return ocorrencias;
+    }
+
+    public void setOcorrencias(List<Ocorrencia> ocorrencias) {
+        this.ocorrencias = ocorrencias;
+    }
+
+    public Evento002DTO ocorrencias(List<Ocorrencia> ocorrencias) {
+        this.ocorrencias = ocorrencias;
+        return this;
+    }
+
+    public Evento002DTO addOcorrenciasItem(Ocorrencia ocorrenciasItem) {
+        this.ocorrencias.add(ocorrenciasItem);
+        return this;
+    }
+
+
+    @Override
+    public String toString() {
+
+        String sb = "class Evento002DTO {\n" +
+                "    tipoEvento: " + toIndentedString(tipoEvento) + "\n" +
+                "    dataHorarioEvento: " + toIndentedString(dataHorarioEvento) + "\n" +
+                "    sequenciaEvento: " + toIndentedString(sequenciaEvento) + "\n" +
+                "    numeroRemessa: " + toIndentedString(numeroRemessa) + "\n" +
+                "    numeroManifesto: " + toIndentedString(numeroManifesto) + "\n" +
+                "    fiscal: " + toIndentedString(fiscal) + "\n" +
+                "    orgao: " + toIndentedString(orgao) + "\n" +
+                "    ocorrencias: " + toIndentedString(ocorrencias) + "\n" +
+                "}";
+        return sb;
+    }
+
+    /**
+     * Convert the given object to string with each line indented by 4 spaces
+     * (except the first line).
+     */
+    private static String toIndentedString(java.lang.Object o) {
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
+    }
+}

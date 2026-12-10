@@ -13,7 +13,7 @@ import java.math.BigDecimal;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "CargaRodoviariaItemCarga", propOrder =
-        {"chassi", "conteinerVazio", "contramarca", "descricao", "embalagemVazia", "marca", "medidaConteiner", "numeroConteiner", "pesoBruto", "pesoConteiner", "pesoLiquido", "possuiEmbalagemSuporteMadeiraBruta", "quantidadeVolumes", "sequencial", "taraConteiner", "tipoEmbalagem", "tipoGranel", "tipoTratamentoMadeiraBruta"
+        {"chassi", "conteinerVazio", "contemEmbalagemSuporteMadeira", "contramarca", "descricao", "embalagemVazia", "marca", "medidaConteiner", "numeroConteiner", "pesoBruto", "pesoLiquido", "quantidadeVolumes", "sequencial", "taraConteiner", "tipoEmbalagem", "tipoGranel", "tipoTratamentoEmbalagemSuporteMadeira"
         })
 
 @XmlRootElement(name = "CargaRodoviariaItemCarga")
@@ -32,6 +32,13 @@ public class CargaRodoviariaItemCarga {
      * Indica se conteiner está vazio<br/>para \"tipoItemCRT\" = 1 preenchimento obrigatório
      **/
     private Boolean conteinerVazio = null;
+
+    @XmlElement(name = "contemEmbalagemSuporteMadeira")
+    @ApiModelProperty(example = "false", value = "Indica se o item de carga está sendo transportado em embalagem/suporte de madeira bruta")
+    /**
+     * Indica se o item de carga está sendo transportado em embalagem/suporte de madeira bruta
+     **/
+    private Boolean contemEmbalagemSuporteMadeira = null;
 
     @XmlElement(name = "contramarca")
     @ApiModelProperty(example = "TCROSS", value = "Nome da contramarca do item de carga<br/>para \"tipoItemCRT\" = 4 preenchimento obrigatório<br/> Tamanho Máximo: 55")
@@ -62,11 +69,9 @@ public class CargaRodoviariaItemCarga {
     private String marca = null;
 
     @XmlElement(name = "medidaConteiner")
-    @ApiModelProperty(example = "20", value = "Medida do conteiner<br/>para \"tipoItemCRT\" = 1 <br/>preenchimento obrigatório 20 (20 pés) ou 40 (40 pés)<br/>Tamanho Máximo: 2")
-    /**
-     * Medida do conteiner<br/>para \"tipoItemCRT\" = 1 <br/>preenchimento obrigatório 20 (20 pés) ou 40 (40 pés)<br/>Tamanho Máximo: 2
-     **/
-    private String medidaConteiner = null;
+    @ApiModelProperty(value = "")
+    @Valid
+    private ChaveValorDTOstring medidaConteiner = null;
 
     @XmlElement(name = "numeroConteiner")
     @ApiModelProperty(example = "AG48569701", value = "Identificação do conteiner transportado na viagem.para tipocarga = 1 preenchimento obrigatório<br/> Tamanho Máximo: 11")
@@ -83,14 +88,6 @@ public class CargaRodoviariaItemCarga {
      **/
     private BigDecimal pesoBruto = null;
 
-    @XmlElement(name = "pesoConteiner")
-    @ApiModelProperty(example = "30.0", value = "Peso do conteiner")
-    @Valid
-    /**
-     * Peso do conteiner
-     **/
-    private BigDecimal pesoConteiner = null;
-
     @XmlElement(name = "pesoLiquido")
     @ApiModelProperty(example = "105.478", value = "Peso líquido do item de carga em Kg<br/>Formato: Número Racional com 9 casas inteiras e 3 casas decimais")
     @Valid
@@ -98,13 +95,6 @@ public class CargaRodoviariaItemCarga {
      * Peso líquido do item de carga em Kg<br/>Formato: Número Racional com 9 casas inteiras e 3 casas decimais
      **/
     private BigDecimal pesoLiquido = null;
-
-    @XmlElement(name = "possuiEmbalagemSuporteMadeiraBruta")
-    @ApiModelProperty(example = "false", value = "Indica se o item de carga está sendo transportado em embalagem/suporte de madeira bruta")
-    /**
-     * Indica se o item de carga está sendo transportado em embalagem/suporte de madeira bruta
-     **/
-    private Boolean possuiEmbalagemSuporteMadeiraBruta = null;
 
     @XmlElement(name = "quantidadeVolumes")
     @ApiModelProperty(value = "Quantidade de volumes do item de carga transportado na viagempara tipocarga = 2 preenchimento obrigatório<br/> Tamanho Máximo: 4")
@@ -139,10 +129,10 @@ public class CargaRodoviariaItemCarga {
     @Valid
     private TipoGranel tipoGranel = null;
 
-    @XmlElement(name = "tipoTratamentoMadeiraBruta")
+    @XmlElement(name = "tipoTratamentoEmbalagemSuporteMadeira")
     @ApiModelProperty(value = "")
     @Valid
-    private TipoTratamentoMadeira tipoTratamentoMadeiraBruta = null;
+    private TipoTratamentoMadeira tipoTratamentoEmbalagemSuporteMadeira = null;
 
     /**
      * Chassi do veículo da viagem&lt;br/&gt; Tamanho Máximo: 20
@@ -179,6 +169,25 @@ public class CargaRodoviariaItemCarga {
 
     public CargaRodoviariaItemCarga conteinerVazio(Boolean conteinerVazio) {
         this.conteinerVazio = conteinerVazio;
+        return this;
+    }
+
+    /**
+     * Indica se o item de carga está sendo transportado em embalagem/suporte de madeira bruta
+     *
+     * @return contemEmbalagemSuporteMadeira
+     **/
+    @JsonProperty("contemEmbalagemSuporteMadeira")
+    public Boolean isisContemEmbalagemSuporteMadeira() {
+        return contemEmbalagemSuporteMadeira;
+    }
+
+    public void setContemEmbalagemSuporteMadeira(Boolean contemEmbalagemSuporteMadeira) {
+        this.contemEmbalagemSuporteMadeira = contemEmbalagemSuporteMadeira;
+    }
+
+    public CargaRodoviariaItemCarga contemEmbalagemSuporteMadeira(Boolean contemEmbalagemSuporteMadeira) {
+        this.contemEmbalagemSuporteMadeira = contemEmbalagemSuporteMadeira;
         return this;
     }
 
@@ -259,20 +268,20 @@ public class CargaRodoviariaItemCarga {
     }
 
     /**
-     * Medida do conteiner&lt;br/&gt;para \&quot;tipoItemCRT\&quot; &#x3D; 1 &lt;br/&gt;preenchimento obrigatório 20 (20 pés) ou 40 (40 pés)&lt;br/&gt;Tamanho Máximo: 2
+     * Get medidaConteiner
      *
      * @return medidaConteiner
      **/
     @JsonProperty("medidaConteiner")
-    public String getMedidaConteiner() {
+    public ChaveValorDTOstring getMedidaConteiner() {
         return medidaConteiner;
     }
 
-    public void setMedidaConteiner(String medidaConteiner) {
+    public void setMedidaConteiner(ChaveValorDTOstring medidaConteiner) {
         this.medidaConteiner = medidaConteiner;
     }
 
-    public CargaRodoviariaItemCarga medidaConteiner(String medidaConteiner) {
+    public CargaRodoviariaItemCarga medidaConteiner(ChaveValorDTOstring medidaConteiner) {
         this.medidaConteiner = medidaConteiner;
         return this;
     }
@@ -298,6 +307,7 @@ public class CargaRodoviariaItemCarga {
 
     /**
      * Peso bruto da carga em KG&lt;br/&gt;Formato: Número Racional com 9 casas inteiras e 3 casas decimais
+     *
      * @return pesoBruto
      **/
     @JsonProperty("pesoBruto")
@@ -315,25 +325,8 @@ public class CargaRodoviariaItemCarga {
     }
 
     /**
-     * Peso do conteiner
-     * @return pesoConteiner
-     **/
-    @JsonProperty("pesoConteiner")
-    public BigDecimal getPesoConteiner() {
-        return pesoConteiner;
-    }
-
-    public void setPesoConteiner(BigDecimal pesoConteiner) {
-        this.pesoConteiner = pesoConteiner;
-    }
-
-    public CargaRodoviariaItemCarga pesoConteiner(BigDecimal pesoConteiner) {
-        this.pesoConteiner = pesoConteiner;
-        return this;
-    }
-
-    /**
      * Peso líquido do item de carga em Kg&lt;br/&gt;Formato: Número Racional com 9 casas inteiras e 3 casas decimais
+     *
      * @return pesoLiquido
      **/
     @JsonProperty("pesoLiquido")
@@ -351,26 +344,8 @@ public class CargaRodoviariaItemCarga {
     }
 
     /**
-     * Indica se o item de carga está sendo transportado em embalagem/suporte de madeira bruta
-     *
-     * @return possuiEmbalagemSuporteMadeiraBruta
-     **/
-    @JsonProperty("possuiEmbalagemSuporteMadeiraBruta")
-    public Boolean isisPossuiEmbalagemSuporteMadeiraBruta() {
-        return possuiEmbalagemSuporteMadeiraBruta;
-    }
-
-    public void setPossuiEmbalagemSuporteMadeiraBruta(Boolean possuiEmbalagemSuporteMadeiraBruta) {
-        this.possuiEmbalagemSuporteMadeiraBruta = possuiEmbalagemSuporteMadeiraBruta;
-    }
-
-    public CargaRodoviariaItemCarga possuiEmbalagemSuporteMadeiraBruta(Boolean possuiEmbalagemSuporteMadeiraBruta) {
-        this.possuiEmbalagemSuporteMadeiraBruta = possuiEmbalagemSuporteMadeiraBruta;
-        return this;
-    }
-
-    /**
      * Quantidade de volumes do item de carga transportado na viagempara tipocarga &#x3D; 2 preenchimento obrigatório&lt;br/&gt; Tamanho Máximo: 4
+     *
      * @return quantidadeVolumes
      **/
     @JsonProperty("quantidadeVolumes")
@@ -389,6 +364,7 @@ public class CargaRodoviariaItemCarga {
 
     /**
      * Sequencial de item de carga da viagem&lt;br/&gt; Tamanho Máximo: 20
+     *
      * @return sequencial
      **/
     @JsonProperty("sequencial")
@@ -407,6 +383,7 @@ public class CargaRodoviariaItemCarga {
 
     /**
      * Tara do conteiner em Kg&lt;br/&gt;para \&quot;tipoItemCRT\&quot; &#x3D; 1 preenchimento obrigatório&lt;br/&gt;Formato: Número Racional com 6 casas inteiras e 3 casas decimais
+     *
      * @return taraConteiner
      **/
     @JsonProperty("taraConteiner")
@@ -425,6 +402,7 @@ public class CargaRodoviariaItemCarga {
 
     /**
      * Get tipoEmbalagem
+     *
      * @return tipoEmbalagem
      **/
     @JsonProperty("tipoEmbalagem")
@@ -443,6 +421,7 @@ public class CargaRodoviariaItemCarga {
 
     /**
      * Get tipoGranel
+     *
      * @return tipoGranel
      **/
     @JsonProperty("tipoGranel")
@@ -460,21 +439,21 @@ public class CargaRodoviariaItemCarga {
     }
 
     /**
-     * Get tipoTratamentoMadeiraBruta
+     * Get tipoTratamentoEmbalagemSuporteMadeira
      *
-     * @return tipoTratamentoMadeiraBruta
+     * @return tipoTratamentoEmbalagemSuporteMadeira
      **/
-    @JsonProperty("tipoTratamentoMadeiraBruta")
-    public TipoTratamentoMadeira getTipoTratamentoMadeiraBruta() {
-        return tipoTratamentoMadeiraBruta;
+    @JsonProperty("tipoTratamentoEmbalagemSuporteMadeira")
+    public TipoTratamentoMadeira getTipoTratamentoEmbalagemSuporteMadeira() {
+        return tipoTratamentoEmbalagemSuporteMadeira;
     }
 
-    public void setTipoTratamentoMadeiraBruta(TipoTratamentoMadeira tipoTratamentoMadeiraBruta) {
-        this.tipoTratamentoMadeiraBruta = tipoTratamentoMadeiraBruta;
+    public void setTipoTratamentoEmbalagemSuporteMadeira(TipoTratamentoMadeira tipoTratamentoEmbalagemSuporteMadeira) {
+        this.tipoTratamentoEmbalagemSuporteMadeira = tipoTratamentoEmbalagemSuporteMadeira;
     }
 
-    public CargaRodoviariaItemCarga tipoTratamentoMadeiraBruta(TipoTratamentoMadeira tipoTratamentoMadeiraBruta) {
-        this.tipoTratamentoMadeiraBruta = tipoTratamentoMadeiraBruta;
+    public CargaRodoviariaItemCarga tipoTratamentoEmbalagemSuporteMadeira(TipoTratamentoMadeira tipoTratamentoEmbalagemSuporteMadeira) {
+        this.tipoTratamentoEmbalagemSuporteMadeira = tipoTratamentoEmbalagemSuporteMadeira;
         return this;
     }
 
@@ -485,6 +464,7 @@ public class CargaRodoviariaItemCarga {
         String sb = "class CargaRodoviariaItemCarga {\n" +
                 "    chassi: " + toIndentedString(chassi) + "\n" +
                 "    conteinerVazio: " + toIndentedString(conteinerVazio) + "\n" +
+                "    contemEmbalagemSuporteMadeira: " + toIndentedString(contemEmbalagemSuporteMadeira) + "\n" +
                 "    contramarca: " + toIndentedString(contramarca) + "\n" +
                 "    descricao: " + toIndentedString(descricao) + "\n" +
                 "    embalagemVazia: " + toIndentedString(embalagemVazia) + "\n" +
@@ -492,15 +472,13 @@ public class CargaRodoviariaItemCarga {
                 "    medidaConteiner: " + toIndentedString(medidaConteiner) + "\n" +
                 "    numeroConteiner: " + toIndentedString(numeroConteiner) + "\n" +
                 "    pesoBruto: " + toIndentedString(pesoBruto) + "\n" +
-                "    pesoConteiner: " + toIndentedString(pesoConteiner) + "\n" +
                 "    pesoLiquido: " + toIndentedString(pesoLiquido) + "\n" +
-                "    possuiEmbalagemSuporteMadeiraBruta: " + toIndentedString(possuiEmbalagemSuporteMadeiraBruta) + "\n" +
                 "    quantidadeVolumes: " + toIndentedString(quantidadeVolumes) + "\n" +
                 "    sequencial: " + toIndentedString(sequencial) + "\n" +
                 "    taraConteiner: " + toIndentedString(taraConteiner) + "\n" +
                 "    tipoEmbalagem: " + toIndentedString(tipoEmbalagem) + "\n" +
                 "    tipoGranel: " + toIndentedString(tipoGranel) + "\n" +
-                "    tipoTratamentoMadeiraBruta: " + toIndentedString(tipoTratamentoMadeiraBruta) + "\n" +
+                "    tipoTratamentoEmbalagemSuporteMadeira: " + toIndentedString(tipoTratamentoEmbalagemSuporteMadeira) + "\n" +
                 "}";
         return sb;
     }

@@ -241,6 +241,7 @@ public class CargaRodoviariaEstoque {
 
     /**
      * Get responsavel
+     *
      * @return responsavel
      **/
     @JsonProperty("responsavel")
@@ -259,6 +260,7 @@ public class CargaRodoviariaEstoque {
 
     /**
      * Get situacao
+     *
      * @return situacao
      **/
     @JsonProperty("situacao")
@@ -277,6 +279,7 @@ public class CargaRodoviariaEstoque {
 
     /**
      * Get tipoEmbalagem
+     *
      * @return tipoEmbalagem
      **/
     @JsonProperty("tipoEmbalagem")
@@ -295,6 +298,7 @@ public class CargaRodoviariaEstoque {
 
     /**
      * Get tipoGranel
+     *
      * @return tipoGranel
      **/
     @JsonProperty("tipoGranel")

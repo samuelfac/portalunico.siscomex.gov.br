@@ -242,10 +242,10 @@ public class OpcaoIcmsConsultaDto {
             return value;
         }
 
-    @Override
-    public String toString() {
-        return String.valueOf(value);
-    }
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
 
         public static UfEnum fromValue(String v) {
             for (UfEnum b : UfEnum.values()) {

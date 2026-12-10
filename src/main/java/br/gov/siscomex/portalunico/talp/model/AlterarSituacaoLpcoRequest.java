@@ -377,6 +377,7 @@ public class AlterarSituacaoLpcoRequest {
 
     /**
      * Código do motivo de análise. Pode ser informado somente se existirem motivos de análise cadastrados no Tabelas Comex. Caso contrário, deve ser nulo.&lt;br&gt;
+     *
      * @return motivoAnalise
      **/
     @JsonProperty("motivoAnalise")
@@ -417,9 +418,9 @@ public class AlterarSituacaoLpcoRequest {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

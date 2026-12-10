@@ -4,17 +4,17 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
+import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
-import java.time.OffsetDateTime;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Conhecimento", propOrder =
-        {"numeroConhecimento", "dataEmissao", "codigoMoedaSwift", "formaPagamentoFrete", "valorFrete", "paisDestinoSiglaIso2", "toOrder", "nomeConsignatario", "enderecoConsignatario"
+        {"numero", "dataEmissao", "frete", "carga", "documentosAnexo"
         })
 
 @XmlRootElement(name = "Conhecimento")
@@ -24,244 +24,131 @@ import java.time.OffsetDateTime;
 @ApiModel(description = "Dados do conhecimento de carga")
 public class Conhecimento {
 
-    @XmlElement(name = "numeroConhecimento", required = true)
-    @ApiModelProperty(example = "2017071814", required = true, value = "Número do conhecimento de carga<br>Tamanho: 20")
+    @XmlElement(name = "numero", required = true)
+    @ApiModelProperty(example = "BR123456789", required = true, value = "Número do conhecimento de carga<br>Tamanho: 20<br>Formato: PPNNNNNNNNNNNNNNNNNN, onde PP = sigla ISO/Alfa 2 do país")
     /**
-     * Número do conhecimento de carga<br>Tamanho: 20
+     * Número do conhecimento de carga<br>Tamanho: 20<br>Formato: PPNNNNNNNNNNNNNNNNNN, onde PP = sigla ISO/Alfa 2 do país
      **/
-    private String numeroConhecimento = null;
+    private String numero = null;
 
     @XmlElement(name = "dataEmissao", required = true)
-    @ApiModelProperty(required = true, value = "Data Emissão Conhecimento<br>Formato: AAAA-MM-DD.")
+    @ApiModelProperty(example = "2016-12-19", required = true, value = "Data de emissão do conhecimento de carga<br>Formato: AAAA-MM-DD")
     /**
-     * Data Emissão Conhecimento<br>Formato: AAAA-MM-DD.
+     * Data de emissão do conhecimento de carga<br>Formato: AAAA-MM-DD
      **/
-    private OffsetDateTime dataEmissao = null;
+    private String dataEmissao = null;
 
-    @XmlElement(name = "codigoMoedaSwift", required = true)
-    @ApiModelProperty(example = "USD", required = true, value = "Código da moeda do Frete<br>Tamanho: 3<br>Formato: AAA<br>Domínio: Tabela Tipo de Moeda.")
-    /**
-     * Código da moeda do Frete<br>Tamanho: 3<br>Formato: AAA<br>Domínio: Tabela Tipo de Moeda.
-     **/
-    private String codigoMoedaSwift = null;
+    @XmlElement(name = "frete", required = true)
+    @ApiModelProperty(required = true, value = "")
+    @Valid
+    private Frete frete = null;
 
-    @XmlElement(name = "formaPagamentoFrete", required = true)
-    @ApiModelProperty(example = "1", required = true, value = "Forma de pagamento do Frete<br>Domínio: 1 (prepaid), 2 (collect).")
-    /**
-     * Forma de pagamento do Frete<br>Domínio: 1 (prepaid), 2 (collect).
-     **/
-    private Integer formaPagamentoFrete = null;
+    @XmlElement(name = "carga", required = true)
+    @ApiModelProperty(required = true, value = "")
+    @Valid
+    private Carga carga = null;
 
-    @XmlElement(name = "valorFrete", required = true)
-    @ApiModelProperty(example = "123.45", required = true, value = "Valor do frete<br>Tamanho: 15.2<br>Formato: Decimal, com duas casas decimais separadas por ponto")
-    /**
-     * Valor do frete<br>Tamanho: 15.2<br>Formato: Decimal, com duas casas decimais separadas por ponto
-     **/
-    private Double valorFrete = null;
-
-    @XmlElement(name = "paisDestinoSiglaIso2", required = true)
-    @ApiModelProperty(example = "US", required = true, value = "Código do país de destino da carga<br>Tamanho: 2<br>Formato: AA<br>Domínio: Tabela de Países - código ISO/ALFA2.")
-    /**
-     * Código do país de destino da carga<br>Tamanho: 2<br>Formato: AA<br>Domínio: Tabela de Países - código ISO/ALFA2.
-     **/
-    private String paisDestinoSiglaIso2 = null;
-
-    @XmlElement(name = "toOrder", required = true)
-    @ApiModelProperty(example = "false", required = true, value = "Indicador de consignação à ordem<br>Domínio: Domínio: S (Sim), N(Não).")
-    /**
-     * Indicador de consignação à ordem<br>Domínio: Domínio: S (Sim), N(Não).
-     **/
-    private Boolean toOrder = null;
-
-    @XmlElement(name = "nomeConsignatario")
-    @ApiModelProperty(example = "Consignatario1", value = "Nome do consignatário<br>Tamanho: 60<br>Informado e obrigatório apenas se indicador de consignação à ordem igual a Não.")
-    /**
-     * Nome do consignatário<br>Tamanho: 60<br>Informado e obrigatório apenas se indicador de consignação à ordem igual a Não.
-     **/
-    private String nomeConsignatario = null;
-
-    @XmlElement(name = "enderecoConsignatario")
-    @ApiModelProperty(example = "Endereco1", value = "Endereço do consignatário<br>Tamanho: 260<br>Informado apenas se indicador de consignação à ordem igual a Não.")
-    /**
-     * Endereço do consignatário<br>Tamanho: 260<br>Informado apenas se indicador de consignação à ordem igual a Não.
-     **/
-    private String enderecoConsignatario = null;
+    @XmlElement(name = "documentosAnexo")
+    @ApiModelProperty(value = "")
+    @Valid
+    private DocumentosAnexo documentosAnexo = null;
 
     /**
-     * Número do conhecimento de carga&lt;br&gt;Tamanho: 20
+     * Número do conhecimento de carga&lt;br&gt;Tamanho: 20&lt;br&gt;Formato: PPNNNNNNNNNNNNNNNNNN, onde PP &#x3D; sigla ISO/Alfa 2 do país
      *
-     * @return numeroConhecimento
+     * @return numero
      **/
-    @JsonProperty("numeroConhecimento")
+    @JsonProperty("numero")
     @NotNull
-    public String getNumeroConhecimento() {
-        return numeroConhecimento;
+    public String getNumero() {
+        return numero;
     }
 
-    public void setNumeroConhecimento(String numeroConhecimento) {
-        this.numeroConhecimento = numeroConhecimento;
+    public void setNumero(String numero) {
+        this.numero = numero;
     }
 
-    public Conhecimento numeroConhecimento(String numeroConhecimento) {
-        this.numeroConhecimento = numeroConhecimento;
+    public Conhecimento numero(String numero) {
+        this.numero = numero;
         return this;
     }
 
     /**
-     * Data Emissão Conhecimento&lt;br&gt;Formato: AAAA-MM-DD.
+     * Data de emissão do conhecimento de carga&lt;br&gt;Formato: AAAA-MM-DD
      *
      * @return dataEmissao
      **/
     @JsonProperty("dataEmissao")
     @NotNull
-    public OffsetDateTime getDataEmissao() {
+    public String getDataEmissao() {
         return dataEmissao;
     }
 
-    public void setDataEmissao(OffsetDateTime dataEmissao) {
+    public void setDataEmissao(String dataEmissao) {
         this.dataEmissao = dataEmissao;
     }
 
-    public Conhecimento dataEmissao(OffsetDateTime dataEmissao) {
+    public Conhecimento dataEmissao(String dataEmissao) {
         this.dataEmissao = dataEmissao;
         return this;
     }
 
     /**
-     * Código da moeda do Frete&lt;br&gt;Tamanho: 3&lt;br&gt;Formato: AAA&lt;br&gt;Domínio: Tabela Tipo de Moeda.
+     * Get frete
      *
-     * @return codigoMoedaSwift
+     * @return frete
      **/
-    @JsonProperty("codigoMoedaSwift")
+    @JsonProperty("frete")
     @NotNull
-    public String getCodigoMoedaSwift() {
-        return codigoMoedaSwift;
+    public Frete getFrete() {
+        return frete;
     }
 
-    public void setCodigoMoedaSwift(String codigoMoedaSwift) {
-        this.codigoMoedaSwift = codigoMoedaSwift;
+    public void setFrete(Frete frete) {
+        this.frete = frete;
     }
 
-    public Conhecimento codigoMoedaSwift(String codigoMoedaSwift) {
-        this.codigoMoedaSwift = codigoMoedaSwift;
+    public Conhecimento frete(Frete frete) {
+        this.frete = frete;
         return this;
     }
 
     /**
-     * Forma de pagamento do Frete&lt;br&gt;Domínio: 1 (prepaid), 2 (collect).
+     * Get carga
      *
-     * @return formaPagamentoFrete
+     * @return carga
      **/
-    @JsonProperty("formaPagamentoFrete")
+    @JsonProperty("carga")
     @NotNull
-    public Integer getFormaPagamentoFrete() {
-        return formaPagamentoFrete;
+    public Carga getCarga() {
+        return carga;
     }
 
-    public void setFormaPagamentoFrete(Integer formaPagamentoFrete) {
-        this.formaPagamentoFrete = formaPagamentoFrete;
+    public void setCarga(Carga carga) {
+        this.carga = carga;
     }
 
-    public Conhecimento formaPagamentoFrete(Integer formaPagamentoFrete) {
-        this.formaPagamentoFrete = formaPagamentoFrete;
+    public Conhecimento carga(Carga carga) {
+        this.carga = carga;
         return this;
     }
 
     /**
-     * Valor do frete&lt;br&gt;Tamanho: 15.2&lt;br&gt;Formato: Decimal, com duas casas decimais separadas por ponto
+     * Get documentosAnexo
      *
-     * @return valorFrete
+     * @return documentosAnexo
      **/
-    @JsonProperty("valorFrete")
-    @NotNull
-    public Double getValorFrete() {
-        return valorFrete;
+    @JsonProperty("documentosAnexo")
+    public DocumentosAnexo getDocumentosAnexo() {
+        return documentosAnexo;
     }
 
-    public void setValorFrete(Double valorFrete) {
-        this.valorFrete = valorFrete;
+    public void setDocumentosAnexo(DocumentosAnexo documentosAnexo) {
+        this.documentosAnexo = documentosAnexo;
     }
 
-    public Conhecimento valorFrete(Double valorFrete) {
-        this.valorFrete = valorFrete;
-        return this;
-    }
-
-    /**
-     * Código do país de destino da carga&lt;br&gt;Tamanho: 2&lt;br&gt;Formato: AA&lt;br&gt;Domínio: Tabela de Países - código ISO/ALFA2.
-     *
-     * @return paisDestinoSiglaIso2
-     **/
-    @JsonProperty("paisDestinoSiglaIso2")
-    @NotNull
-    public String getPaisDestinoSiglaIso2() {
-        return paisDestinoSiglaIso2;
-    }
-
-    public void setPaisDestinoSiglaIso2(String paisDestinoSiglaIso2) {
-        this.paisDestinoSiglaIso2 = paisDestinoSiglaIso2;
-    }
-
-    public Conhecimento paisDestinoSiglaIso2(String paisDestinoSiglaIso2) {
-        this.paisDestinoSiglaIso2 = paisDestinoSiglaIso2;
-        return this;
-    }
-
-    /**
-     * Indicador de consignação à ordem&lt;br&gt;Domínio: Domínio: S (Sim), N(Não).
-     *
-     * @return toOrder
-     **/
-    @JsonProperty("toOrder")
-    @NotNull
-    public Boolean isisToOrder() {
-        return toOrder;
-    }
-
-    public void setToOrder(Boolean toOrder) {
-        this.toOrder = toOrder;
-    }
-
-    public Conhecimento toOrder(Boolean toOrder) {
-        this.toOrder = toOrder;
-        return this;
-    }
-
-    /**
-     * Nome do consignatário&lt;br&gt;Tamanho: 60&lt;br&gt;Informado e obrigatório apenas se indicador de consignação à ordem igual a Não.
-     *
-     * @return nomeConsignatario
-     **/
-    @JsonProperty("nomeConsignatario")
-    public String getNomeConsignatario() {
-        return nomeConsignatario;
-    }
-
-    public void setNomeConsignatario(String nomeConsignatario) {
-        this.nomeConsignatario = nomeConsignatario;
-    }
-
-    public Conhecimento nomeConsignatario(String nomeConsignatario) {
-        this.nomeConsignatario = nomeConsignatario;
-        return this;
-    }
-
-    /**
-     * Endereço do consignatário&lt;br&gt;Tamanho: 260&lt;br&gt;Informado apenas se indicador de consignação à ordem igual a Não.
-     *
-     * @return enderecoConsignatario
-     **/
-    @JsonProperty("enderecoConsignatario")
-    public String getEnderecoConsignatario() {
-        return enderecoConsignatario;
-    }
-
-    public void setEnderecoConsignatario(String enderecoConsignatario) {
-        this.enderecoConsignatario = enderecoConsignatario;
-    }
-
-    public Conhecimento enderecoConsignatario(String enderecoConsignatario) {
-        this.enderecoConsignatario = enderecoConsignatario;
+    public Conhecimento documentosAnexo(DocumentosAnexo documentosAnexo) {
+        this.documentosAnexo = documentosAnexo;
         return this;
     }
 
@@ -270,15 +157,11 @@ public class Conhecimento {
     public String toString() {
 
         String sb = "class Conhecimento {\n" +
-                "    numeroConhecimento: " + toIndentedString(numeroConhecimento) + "\n" +
+                "    numero: " + toIndentedString(numero) + "\n" +
                 "    dataEmissao: " + toIndentedString(dataEmissao) + "\n" +
-                "    codigoMoedaSwift: " + toIndentedString(codigoMoedaSwift) + "\n" +
-                "    formaPagamentoFrete: " + toIndentedString(formaPagamentoFrete) + "\n" +
-                "    valorFrete: " + toIndentedString(valorFrete) + "\n" +
-                "    paisDestinoSiglaIso2: " + toIndentedString(paisDestinoSiglaIso2) + "\n" +
-                "    toOrder: " + toIndentedString(toOrder) + "\n" +
-                "    nomeConsignatario: " + toIndentedString(nomeConsignatario) + "\n" +
-                "    enderecoConsignatario: " + toIndentedString(enderecoConsignatario) + "\n" +
+                "    frete: " + toIndentedString(frete) + "\n" +
+                "    carga: " + toIndentedString(carga) + "\n" +
+                "    documentosAnexo: " + toIndentedString(documentosAnexo) + "\n" +
                 "}";
         return sb;
     }

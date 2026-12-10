@@ -276,6 +276,7 @@ public class CargaRodoviariaDetalhadaInfoGerais {
 
     /**
      * Get seguro
+     *
      * @return seguro
      **/
     @JsonProperty("seguro")
@@ -332,6 +333,7 @@ public class CargaRodoviariaDetalhadaInfoGerais {
 
     /**
      * Get valorReembolso
+     *
      * @return valorReembolso
      **/
     @JsonProperty("valorReembolso")

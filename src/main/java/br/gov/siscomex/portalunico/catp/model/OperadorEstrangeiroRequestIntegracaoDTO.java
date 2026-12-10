@@ -227,6 +227,7 @@ public class OperadorEstrangeiroRequestIntegracaoDTO {
 
     /**
      * E-mail do Operador Estrangeiro&lt;br&gt;Tamanho: 70
+     *
      * @return email
      **/
     @JsonProperty("email")

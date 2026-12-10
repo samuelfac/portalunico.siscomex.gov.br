@@ -261,6 +261,7 @@ public class ItemCargaViagem {
 
     /**
      * Sequencial de item de carga da viagem&lt;br/&gt; Tamanho Máximo: 20
+     *
      * @return sequencial
      **/
     @JsonProperty("sequencial")
@@ -280,6 +281,7 @@ public class ItemCargaViagem {
 
     /**
      * Tipo de embalagem da carga solta transportada na viagem.para tipocarga &#x3D; 3 preenchimento obrigatório (utilizar tabela de embalagem (Tabx?)&lt;br/&gt; Tamanho Máximo: 2
+     *
      * @return tipoEmbalagem
      **/
     @JsonProperty("tipoEmbalagem")
@@ -298,6 +300,7 @@ public class ItemCargaViagem {
 
     /**
      * Tipo de granel do item de carga transportado na viagempara tipocarga &#x3D; 3 preenchimento obrigatório conforme Tabela de tipos de granel(TabX)&lt;br/&gt;Tamanho Máximo: 2
+     *
      * @return tipoGranel
      **/
     @JsonProperty("tipoGranel")

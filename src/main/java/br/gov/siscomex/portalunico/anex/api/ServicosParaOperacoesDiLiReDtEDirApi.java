@@ -35,7 +35,7 @@ public interface ServicosParaOperacoesDiLiReDtEDirApi {
 
     /**
      * Anexar documento ao dossiê.
-     *
+     * <p>
      * Esse serviço somente poderá ser utilizado para dossiês dos seguintes tipos de operações:&lt;ul&gt;&lt;li&gt;DI - Declaração de Importação&lt;br/&gt;&lt;/li&gt;&lt;li&gt;LI - Licença de Importação&lt;br/&gt;&lt;/li&gt;&lt;li&gt;RE - Registro de Exportação&lt;br/&gt;&lt;/li&gt;&lt;li&gt;DT - Declaração de Trânsito&lt;br/&gt;&lt;/li&gt;&lt;li&gt;DIR - Declaração de Importação de Remessa&lt;br/&gt;&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;strong&gt;Atenção!&lt;/strong&gt; A partir da primeira release de 2026, os documentos anexados não serão mais assinados digitalmente. O campo &#39;assinatura&#39; será removido da API e, caso enviado, será ignorado
      *
      */
@@ -56,7 +56,7 @@ public interface ServicosParaOperacoesDiLiReDtEDirApi {
 
     /**
      * Consultar documentos do dossiê.
-     *
+     * <p>
      * Esse serviço somente poderá ser utilizado para dossiês dos seguintes tipos de operações:&lt;ul&gt;&lt;li&gt;DI - Declaração de Importação&lt;br/&gt;&lt;/li&gt;&lt;li&gt;LI - Licença de Importação&lt;br/&gt;&lt;/li&gt;&lt;li&gt;RE - Registro de Exportação&lt;br/&gt;&lt;/li&gt;&lt;li&gt;DT - Declaração de Trânsito&lt;br/&gt;&lt;/li&gt;&lt;li&gt;DIR - Declaração de Importação de Remessa&lt;br/&gt;&lt;/li&gt;&lt;/ul&gt;
      *
      */
@@ -77,7 +77,7 @@ public interface ServicosParaOperacoesDiLiReDtEDirApi {
 
     /**
      * Consultar tipos de documentos que podem ser utilizados no dossiê.
-     *
+     * <p>
      * Consultar tipos de documentos que podem ser utilizados no dossiê.
      *
      */
@@ -118,7 +118,7 @@ public interface ServicosParaOperacoesDiLiReDtEDirApi {
 
     /**
      * Vincular dossiê à operação.
-     *
+     * <p>
      * Esse serviço esta disponível apenas para os seguintes tipos de operações:&lt;ul&gt;&lt;li&gt;DI - Declaraçãoo de Importação&lt;/li&gt;&lt;li&gt;LI - Licença de Importação&lt;/li&gt;&lt;li&gt;RE - Registro de Exportação&lt;/li&gt;&lt;li&gt;DT - Declaração de Trânsito&lt;/li&gt;&lt;/ul&gt;
      *
      */

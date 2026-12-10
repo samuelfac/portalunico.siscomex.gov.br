@@ -221,6 +221,7 @@ public class RetornoConsultaProtocoloVO {
 
     /**
      * Lista com as falhas encontradas durante o processamento
+     *
      * @return extrato
      **/
     @JsonProperty("extrato")

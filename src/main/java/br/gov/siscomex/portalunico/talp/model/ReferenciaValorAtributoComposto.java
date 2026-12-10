@@ -96,5 +96,5 @@ public class ReferenciaValorAtributoComposto {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

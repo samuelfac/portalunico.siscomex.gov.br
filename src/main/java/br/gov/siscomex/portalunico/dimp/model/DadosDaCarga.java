@@ -17,7 +17,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DadosDaCarga", propOrder =
-        {"tipoIdentificacaoCarga", "identificacaoCarga", "uaDeclarada", "ufDeclarada", "recintosLocalizacaoCarga", "uaDestinoFinal", "uaEntradaCarga", "ufEntradaCarga", "viaTransporte", "dataChegada", "paisProcedencia", "pesoLiquido", "moedaFreteTotal", "valorFreteTotalMoedaUtiliza", "valorFreteTotalEmReal", "valorFreteTotalDolar", "valorFreteTotalDestinoEmReal", "valorFreteTotalDestinoDolar", "moedaSeguro", "valorSeguroMoedaUtilizada", "valorSeguroEmReal", "valorSeguroDolar", "dadosCargaAquaviaria", "dadosCargaAerea", "dadosCargaRodoviaria"
+        {"tipoIdentificacaoCarga", "identificacaoCarga", "uaDeclarada", "ufDeclarada", "recintosLocalizacaoCarga", "uaDestinoFinal", "uaEntradaCarga", "ufEntradaCarga", "viaTransporte", "dataChegada", "paisProcedencia", "pesoLiquido", "moedaFreteTotal", "valorFreteTotalMoedaUtilizada", "valorFreteTotalEmReal", "valorFreteTotalDolar", "valorFreteTotalDestinoEmReal", "valorFreteTotalDestinoDolar", "moedaSeguro", "valorSeguroMoedaUtilizada", "valorSeguroEmReal", "valorSeguroDolar", "dadosCargaAquaviaria", "dadosCargaAerea", "dadosCargaRodoviaria"
         })
 
 @XmlRootElement(name = "DadosDaCarga")
@@ -189,33 +189,33 @@ public class DadosDaCarga {
     private BigDecimal pesoLiquido = null;
 
     @XmlElement(name = "moedaFreteTotal")
-    @ApiModelProperty(example = "220", value = "Código da moeda do Valor total do Frete<br> Domínio: Tabela de Moedas do Siscomex.<br>Tamanho: 3<br>Formato: 'NNN'")
+    @ApiModelProperty(example = "220", value = "Código da moeda do Valor total do Frete. No caso de Duimp com múltiplos conhecimentos, o atributo corresponde à moeda da carga principal.<br> Domínio: Tabela de Moedas do TABX.<br>Tamanho: 3<br>Formato: 'NNN'")
     /**
-     * Código da moeda do Valor total do Frete<br> Domínio: Tabela de Moedas do Siscomex.<br>Tamanho: 3<br>Formato: 'NNN'
+     * Código da moeda do Valor total do Frete. No caso de Duimp com múltiplos conhecimentos, o atributo corresponde à moeda da carga principal.<br> Domínio: Tabela de Moedas do TABX.<br>Tamanho: 3<br>Formato: 'NNN'
      **/
     private Integer moedaFreteTotal = null;
 
-    @XmlElement(name = "valorFreteTotalMoedaUtiliza")
-    @ApiModelProperty(example = "10.12", value = "Valor total do frete na moeda utilizada<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.<br>Observação:<br>Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte")
+    @XmlElement(name = "valorFreteTotalMoedaUtilizada")
+    @ApiModelProperty(example = "10.12", value = "Valor total do frete na moeda utilizada.<br>Somatório do valor dos componentes do frete (Prepaid e Collect) na moeda utilizada, considerando a taxa de câmbio adequada, excluindo o valor do componente do frete \"capatazia no destino\", quando se aplicar (carga CE Mercante).<br>No caso de Duimp com múltiplos conhecimentos: somatório do valor do frete da carga principal com o valor do frete das cargas referenciadas.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.<br>Observação:<br>Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte")
     @Valid
     /**
-     * Valor total do frete na moeda utilizada<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.<br>Observação:<br>Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte
+     * Valor total do frete na moeda utilizada.<br>Somatório do valor dos componentes do frete (Prepaid e Collect) na moeda utilizada, considerando a taxa de câmbio adequada, excluindo o valor do componente do frete \"capatazia no destino\", quando se aplicar (carga CE Mercante).<br>No caso de Duimp com múltiplos conhecimentos: somatório do valor do frete da carga principal com o valor do frete das cargas referenciadas.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.<br>Observação:<br>Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte
      **/
-    private BigDecimal valorFreteTotalMoedaUtiliza = null;
+    private BigDecimal valorFreteTotalMoedaUtilizada = null;
 
     @XmlElement(name = "valorFreteTotalEmReal")
-    @ApiModelProperty(example = "40.48", value = "Valor total do frete em R$ (Reais)<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.<br>Observação:<br>Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte")
+    @ApiModelProperty(example = "40.48", value = "Valor total do frete em R$ (Reais). <br>Somatório do valor dos componentes do frete (Prepaid e Collect), convertido para Real, considerando a taxa de câmbio adequada, excluindo o valor do componente do frete \"capatazia no destino\", quando se aplicar (carga CE Mercante).<br>No caso de Duimp com múltiplos conhecimentos: somatório do valor do frete da carga principal com o valor do frete das cargas referenciadas, convertidos em Real.  <br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.<br>Observação:<br>Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte")
     @Valid
     /**
-     * Valor total do frete em R$ (Reais)<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.<br>Observação:<br>Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte
+     * Valor total do frete em R$ (Reais). <br>Somatório do valor dos componentes do frete (Prepaid e Collect), convertido para Real, considerando a taxa de câmbio adequada, excluindo o valor do componente do frete \"capatazia no destino\", quando se aplicar (carga CE Mercante).<br>No caso de Duimp com múltiplos conhecimentos: somatório do valor do frete da carga principal com o valor do frete das cargas referenciadas, convertidos em Real.  <br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.<br>Observação:<br>Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte
      **/
     private BigDecimal valorFreteTotalEmReal = null;
 
     @XmlElement(name = "valorFreteTotalDolar")
-    @ApiModelProperty(example = "40.48", value = "Valor total do frete em Dólares<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.<br>Observação:<br>Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte")
+    @ApiModelProperty(example = "40.48", value = "Valor total do frete em Dólares.<br>Somatório do valor dos componentes do frete (Prepaid e Collect), convertido para Dólar, considerando a taxa de câmbio adequada, excluindo o valor do componente do frete \"capatazia no destino\", quando se aplicar (carga CE Mercante).<br>No caso de Duimp com múltiplos conhecimentos: somatório do valor do frete da carga principal com o valor do frete das cargas referenciadas, convertidos em Dólar.  <br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.<br>Observação:<br>Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte")
     @Valid
     /**
-     * Valor total do frete em Dólares<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.<br>Observação:<br>Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte
+     * Valor total do frete em Dólares.<br>Somatório do valor dos componentes do frete (Prepaid e Collect), convertido para Dólar, considerando a taxa de câmbio adequada, excluindo o valor do componente do frete \"capatazia no destino\", quando se aplicar (carga CE Mercante).<br>No caso de Duimp com múltiplos conhecimentos: somatório do valor do frete da carga principal com o valor do frete das cargas referenciadas, convertidos em Dólar.  <br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.<br>Observação:<br>Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte
      **/
     private BigDecimal valorFreteTotalDolar = null;
 
@@ -465,6 +465,7 @@ public class DadosDaCarga {
 
     /**
      * Data de Chegada da Carga na URF de Localização da Carga.&lt;br&gt;Formato: &#39;yyyy-MM-dd&#39;
+     *
      * @return dataChegada
      **/
     @JsonProperty("dataChegada")
@@ -502,6 +503,7 @@ public class DadosDaCarga {
 
     /**
      * Peso líquido em quilogramas correspondente ao quantitativo total das mercadorias do item.&lt;br&gt;Tamanho: 16,5&lt;br&gt;Formato: Decimal, com até 5 casas decimais separadas por ponto.
+     *
      * @return pesoLiquido
      **/
     @JsonProperty("pesoLiquido")
@@ -519,7 +521,8 @@ public class DadosDaCarga {
     }
 
     /**
-     * Código da moeda do Valor total do Frete&lt;br&gt; Domínio: Tabela de Moedas do Siscomex.&lt;br&gt;Tamanho: 3&lt;br&gt;Formato: &#39;NNN&#39;
+     * Código da moeda do Valor total do Frete. No caso de Duimp com múltiplos conhecimentos, o atributo corresponde à moeda da carga principal.&lt;br&gt; Domínio: Tabela de Moedas do TABX.&lt;br&gt;Tamanho: 3&lt;br&gt;Formato: &#39;NNN&#39;
+     *
      * @return moedaFreteTotal
      **/
     @JsonProperty("moedaFreteTotal")
@@ -537,26 +540,27 @@ public class DadosDaCarga {
     }
 
     /**
-     * Valor total do frete na moeda utilizada&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.&lt;br&gt;Observação:&lt;br&gt;Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte
+     * Valor total do frete na moeda utilizada.&lt;br&gt;Somatório do valor dos componentes do frete (Prepaid e Collect) na moeda utilizada, considerando a taxa de câmbio adequada, excluindo o valor do componente do frete \&quot;capatazia no destino\&quot;, quando se aplicar (carga CE Mercante).&lt;br&gt;No caso de Duimp com múltiplos conhecimentos: somatório do valor do frete da carga principal com o valor do frete das cargas referenciadas.&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.&lt;br&gt;Observação:&lt;br&gt;Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte
      *
-     * @return valorFreteTotalMoedaUtiliza
+     * @return valorFreteTotalMoedaUtilizada
      **/
-    @JsonProperty("valorFreteTotalMoedaUtiliza")
-    public BigDecimal getValorFreteTotalMoedaUtiliza() {
-        return valorFreteTotalMoedaUtiliza;
+    @JsonProperty("valorFreteTotalMoedaUtilizada")
+    public BigDecimal getValorFreteTotalMoedaUtilizada() {
+        return valorFreteTotalMoedaUtilizada;
     }
 
-    public void setValorFreteTotalMoedaUtiliza(BigDecimal valorFreteTotalMoedaUtiliza) {
-        this.valorFreteTotalMoedaUtiliza = valorFreteTotalMoedaUtiliza;
+    public void setValorFreteTotalMoedaUtilizada(BigDecimal valorFreteTotalMoedaUtilizada) {
+        this.valorFreteTotalMoedaUtilizada = valorFreteTotalMoedaUtilizada;
     }
 
-    public DadosDaCarga valorFreteTotalMoedaUtiliza(BigDecimal valorFreteTotalMoedaUtiliza) {
-        this.valorFreteTotalMoedaUtiliza = valorFreteTotalMoedaUtiliza;
+    public DadosDaCarga valorFreteTotalMoedaUtilizada(BigDecimal valorFreteTotalMoedaUtilizada) {
+        this.valorFreteTotalMoedaUtilizada = valorFreteTotalMoedaUtilizada;
         return this;
     }
 
     /**
-     * Valor total do frete em R$ (Reais)&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.&lt;br&gt;Observação:&lt;br&gt;Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte
+     * Valor total do frete em R$ (Reais). &lt;br&gt;Somatório do valor dos componentes do frete (Prepaid e Collect), convertido para Real, considerando a taxa de câmbio adequada, excluindo o valor do componente do frete \&quot;capatazia no destino\&quot;, quando se aplicar (carga CE Mercante).&lt;br&gt;No caso de Duimp com múltiplos conhecimentos: somatório do valor do frete da carga principal com o valor do frete das cargas referenciadas, convertidos em Real.  &lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.&lt;br&gt;Observação:&lt;br&gt;Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte
+     *
      * @return valorFreteTotalEmReal
      **/
     @JsonProperty("valorFreteTotalEmReal")
@@ -574,7 +578,8 @@ public class DadosDaCarga {
     }
 
     /**
-     * Valor total do frete em Dólares&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.&lt;br&gt;Observação:&lt;br&gt;Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte
+     * Valor total do frete em Dólares.&lt;br&gt;Somatório do valor dos componentes do frete (Prepaid e Collect), convertido para Dólar, considerando a taxa de câmbio adequada, excluindo o valor do componente do frete \&quot;capatazia no destino\&quot;, quando se aplicar (carga CE Mercante).&lt;br&gt;No caso de Duimp com múltiplos conhecimentos: somatório do valor do frete da carga principal com o valor do frete das cargas referenciadas, convertidos em Dólar.  &lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.&lt;br&gt;Observação:&lt;br&gt;Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte
+     *
      * @return valorFreteTotalDolar
      **/
     @JsonProperty("valorFreteTotalDolar")
@@ -593,6 +598,7 @@ public class DadosDaCarga {
 
     /**
      * Valor total do frete não utilizado no cálculo do valor aduaneiro da Duimp, em R$ (Reais)&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.&lt;br&gt;Observação:&lt;br&gt;Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte&lt;br&gt;Valor indisponível quando for uma carga do tipo &#39;ROVIARIA&#39; devido a ausência dos componentes do frete
+     *
      * @return valorFreteTotalDestinoEmReal
      **/
     @JsonProperty("valorFreteTotalDestinoEmReal")
@@ -611,6 +617,7 @@ public class DadosDaCarga {
 
     /**
      * Valor total do frete não utilizado no cálculo do valor aduaneiro da Duimp, em Dólares&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.&lt;br&gt;Observação:&lt;br&gt;Para as Duimp registradas a partir de 08/06/2022, o valor do frete utilizado no cálculo do valor aduaneiro não inclui os gastos relativos à carga, à descarga e ao manuseio incorridos no território nacional e destacados do custo de transporte&lt;br&gt;Valor indisponível quando for uma carga do tipo &#39;ROVIARIA&#39; devido a ausência dos componentes do frete
+     *
      * @return valorFreteTotalDestinoDolar
      **/
     @JsonProperty("valorFreteTotalDestinoDolar")
@@ -629,6 +636,7 @@ public class DadosDaCarga {
 
     /**
      * Código da moeda negociada do seguro&lt;br&gt; Domínio: Tabela de Moedas do Siscomex.&lt;br&gt;Tamanho: 3&lt;br&gt;Formato: &#39;NNN&#39;
+     *
      * @return moedaSeguro
      **/
     @JsonProperty("moedaSeguro")
@@ -647,6 +655,7 @@ public class DadosDaCarga {
 
     /**
      * Valor do seguro na moeda negociada&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     *
      * @return valorSeguroMoedaUtilizada
      **/
     @JsonProperty("valorSeguroMoedaUtilizada")
@@ -665,6 +674,7 @@ public class DadosDaCarga {
 
     /**
      * Valor do seguro em R$ (Reais)&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     *
      * @return valorSeguroEmReal
      **/
     @JsonProperty("valorSeguroEmReal")
@@ -683,6 +693,7 @@ public class DadosDaCarga {
 
     /**
      * Valor do seguro em Dólares&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     *
      * @return valorSeguroDolar
      **/
     @JsonProperty("valorSeguroDolar")
@@ -720,6 +731,7 @@ public class DadosDaCarga {
 
     /**
      * Get dadosCargaAerea
+     *
      * @return dadosCargaAerea
      **/
     @JsonProperty("dadosCargaAerea")
@@ -773,7 +785,7 @@ public class DadosDaCarga {
                 "    paisProcedencia: " + toIndentedString(paisProcedencia) + "\n" +
                 "    pesoLiquido: " + toIndentedString(pesoLiquido) + "\n" +
                 "    moedaFreteTotal: " + toIndentedString(moedaFreteTotal) + "\n" +
-                "    valorFreteTotalMoedaUtiliza: " + toIndentedString(valorFreteTotalMoedaUtiliza) + "\n" +
+                "    valorFreteTotalMoedaUtilizada: " + toIndentedString(valorFreteTotalMoedaUtilizada) + "\n" +
                 "    valorFreteTotalEmReal: " + toIndentedString(valorFreteTotalEmReal) + "\n" +
                 "    valorFreteTotalDolar: " + toIndentedString(valorFreteTotalDolar) + "\n" +
                 "    valorFreteTotalDestinoEmReal: " + toIndentedString(valorFreteTotalDestinoEmReal) + "\n" +
@@ -798,5 +810,5 @@ public class DadosDaCarga {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

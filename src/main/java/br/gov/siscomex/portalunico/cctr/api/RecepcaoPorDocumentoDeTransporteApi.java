@@ -25,14 +25,14 @@ public interface RecepcaoPorDocumentoDeTransporteApi {
 
     /**
      * Recepcionar Documento de Transporte
-     *
-     * &lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; target&#x3D;\&quot;_blank\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/recepcao-documento-transporte/\&quot;&gt;Exemplos de Recepções de Documentos de Transporte&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;a href&#x3D;\&quot;../../pages/exemplos/cctr/xsd-cct-exp.zip\&quot;&gt;XSD para download&lt;/a&gt;&lt;/p&gt;
+     * <p>
+     * &lt;p&gt;O documento de transporte pode ser identificado pela identificação, pelo tipo e pela data de emissão do documento ou, no caso do MIC/DTA, pelo número do RUT (&lt;code&gt;numeroRUT&lt;/code&gt;), que não é um novo tipo de documento de transporte.&lt;/p&gt;&lt;p&gt;&lt;a rel&#x3D;\&quot;noopener noreferrer\&quot; href&#x3D;\&quot;../../pages/exemplos/cctr/recepcao-documento-transporte/\&quot;&gt;Exemplos de Recepções de Documentos de Transporte&lt;/a&gt;&lt;br&gt;&lt;br&gt;&lt;a href&#x3D;\&quot;../../pages/exemplos/cctr/xsd-cct-exp.zip\&quot;&gt;XSD para download&lt;/a&gt;&lt;/p&gt;
      *
      */
     @POST
     @Path("/api/ext/documento-transporte/v2/recepcao-documento-transporte")
     @Consumes({"application/xml"})
-    @ApiOperation(value = "Recepcionar Documento de Transporte", notes = "<p><a rel=\"noopener noreferrer\" target=\"_blank\" href=\"../../pages/exemplos/cctr/recepcao-documento-transporte/\">Exemplos de Recepções de Documentos de Transporte</a><br><br><a href=\"../../pages/exemplos/cctr/xsd-cct-exp.zip\">XSD para download</a></p>", tags = {"Recepcao por Documento de Transporte"})
+    @ApiOperation(value = "Recepcionar Documento de Transporte", notes = "<p>O documento de transporte pode ser identificado pela identificação, pelo tipo e pela data de emissão do documento ou, no caso do MIC/DTA, pelo número do RUT (<code>numeroRUT</code>), que não é um novo tipo de documento de transporte.</p><p><a rel=\"noopener noreferrer\" href=\"../../pages/exemplos/cctr/recepcao-documento-transporte/\">Exemplos de Recepções de Documentos de Transporte</a><br><br><a href=\"../../pages/exemplos/cctr/xsd-cct-exp.zip\">XSD para download</a></p>", tags = {"Recepcao por Documento de Transporte"})
     @ApiResponses(value = {
             @ApiResponse(code = 201, message = "Operação realizada com sucesso"),
             @ApiResponse(code = 400, message = "XML não atende as especificações definidas no XSD (requisições com envio de arquivos xml)"),

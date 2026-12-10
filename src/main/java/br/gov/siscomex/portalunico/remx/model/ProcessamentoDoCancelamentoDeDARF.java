@@ -15,47 +15,11 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ProcessamentoDoCancelamentoDeDARF", propOrder =
-        {"cnpj", "codigoBarrasDarf", "dataHoraProcessamento", "dataHorarioEnvio", "erros", "numeroProtocolo", "situacao"
+        {"numeroProtocolo", "situacao", "cnpj", "dataHorarioEnvio", "dataHoraProcessamento", "codigoBarrasDarf", "erros"
         })
 
 @XmlRootElement(name = "ProcessamentoDoCancelamentoDeDARF")
 public class ProcessamentoDoCancelamentoDeDARF {
-
-    @XmlElement(name = "cnpj", required = true)
-    @ApiModelProperty(required = true, value = "CNPJ da empresa responsável composto por 14 caracteres numéricos. Não deve conter caracteres como '.', '-' e '/'.")
-    /**
-     * CNPJ da empresa responsável composto por 14 caracteres numéricos. Não deve conter caracteres como '.', '-' e '/'.
-     **/
-    private String cnpj = null;
-
-    @XmlElement(name = "codigoBarrasDarf", required = true)
-    @ApiModelProperty(required = true, value = "O número do código de barras completo é composto por 44 caracteres numéricos, ou seja, sem os DV dos quatro campos da barra.")
-    /**
-     * O número do código de barras completo é composto por 44 caracteres numéricos, ou seja, sem os DV dos quatro campos da barra.
-     **/
-    private String codigoBarrasDarf = null;
-
-    @XmlElement(name = "dataHoraProcessamento")
-    @ApiModelProperty(value = "Data e horário do processamento da consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
-    /**
-     * Data e horário do processamento da consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
-     **/
-    private OffsetDateTime dataHoraProcessamento = null;
-
-    @XmlElement(name = "dataHorarioEnvio", required = true)
-    @ApiModelProperty(required = true, value = "Data e horário do envio do Json de consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
-    /**
-     * Data e horário do envio do Json de consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
-     **/
-    private OffsetDateTime dataHorarioEnvio = null;
-
-    @XmlElement(name = "erros")
-    @ApiModelProperty(value = "Lista de erros.")
-    @Valid
-    /**
-     * Lista de erros.
-     **/
-    private List<ErroNoProcessamento> erros = null;
 
     @XmlElement(name = "numeroProtocolo", required = true)
     @ApiModelProperty(required = true, value = "Número do protocolo composto por 36 caracteres alfanuméricos. Este campo é criado pelo sistema e deve ser usado para consulta do resultado.")
@@ -71,108 +35,41 @@ public class ProcessamentoDoCancelamentoDeDARF {
      **/
     private Integer situacao = null;
 
+    @XmlElement(name = "cnpj", required = true)
+    @ApiModelProperty(required = true, value = "CNPJ da empresa responsável composto por 14 caracteres alfanuméricos. Não deve conter caracteres como '.', '-' e '/'.")
     /**
-     * CNPJ da empresa responsável composto por 14 caracteres numéricos. Não deve conter caracteres como &#39;.&#39;, &#39;-&#39; e &#39;/&#39;.
-     *
-     * @return cnpj
+     * CNPJ da empresa responsável composto por 14 caracteres alfanuméricos. Não deve conter caracteres como '.', '-' e '/'.
      **/
-    @JsonProperty("cnpj")
-    @NotNull
-    public String getCnpj() {
-        return cnpj;
-    }
+    private String cnpj = null;
 
-    public void setCnpj(String cnpj) {
-        this.cnpj = cnpj;
-    }
+    @XmlElement(name = "dataHorarioEnvio", required = true)
+    @ApiModelProperty(required = true, value = "Data e horário do envio do Json de consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
+    /**
+     * Data e horário do envio do Json de consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
+     **/
+    private OffsetDateTime dataHorarioEnvio = null;
 
-    public ProcessamentoDoCancelamentoDeDARF cnpj(String cnpj) {
-        this.cnpj = cnpj;
-        return this;
-    }
+    @XmlElement(name = "dataHoraProcessamento")
+    @ApiModelProperty(value = "Data e horário do processamento da consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS")
+    /**
+     * Data e horário do processamento da consulta.<br/>Formato: yyyy-MM-dd'T'HH:mm:ss.SSS
+     **/
+    private OffsetDateTime dataHoraProcessamento = null;
 
+    @XmlElement(name = "codigoBarrasDarf", required = true)
+    @ApiModelProperty(required = true, value = "O número do código de barras completo é composto por 44 caracteres numéricos, ou seja, sem os DV dos quatro campos da barra.")
     /**
      * O número do código de barras completo é composto por 44 caracteres numéricos, ou seja, sem os DV dos quatro campos da barra.
-     *
-     * @return codigoBarrasDarf
      **/
-    @JsonProperty("codigoBarrasDarf")
-    @NotNull
-    public String getCodigoBarrasDarf() {
-        return codigoBarrasDarf;
-    }
+    private String codigoBarrasDarf = null;
 
-    public void setCodigoBarrasDarf(String codigoBarrasDarf) {
-        this.codigoBarrasDarf = codigoBarrasDarf;
-    }
-
-    public ProcessamentoDoCancelamentoDeDARF codigoBarrasDarf(String codigoBarrasDarf) {
-        this.codigoBarrasDarf = codigoBarrasDarf;
-        return this;
-    }
-
-    /**
-     * Data e horário do processamento da consulta.&lt;br/&gt;Formato: yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSS
-     *
-     * @return dataHoraProcessamento
-     **/
-    @JsonProperty("dataHoraProcessamento")
-    public OffsetDateTime getDataHoraProcessamento() {
-        return dataHoraProcessamento;
-    }
-
-    public void setDataHoraProcessamento(OffsetDateTime dataHoraProcessamento) {
-        this.dataHoraProcessamento = dataHoraProcessamento;
-    }
-
-    public ProcessamentoDoCancelamentoDeDARF dataHoraProcessamento(OffsetDateTime dataHoraProcessamento) {
-        this.dataHoraProcessamento = dataHoraProcessamento;
-        return this;
-    }
-
-    /**
-     * Data e horário do envio do Json de consulta.&lt;br/&gt;Formato: yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSS
-     *
-     * @return dataHorarioEnvio
-     **/
-    @JsonProperty("dataHorarioEnvio")
-    @NotNull
-    public OffsetDateTime getDataHorarioEnvio() {
-        return dataHorarioEnvio;
-    }
-
-    public void setDataHorarioEnvio(OffsetDateTime dataHorarioEnvio) {
-        this.dataHorarioEnvio = dataHorarioEnvio;
-    }
-
-    public ProcessamentoDoCancelamentoDeDARF dataHorarioEnvio(OffsetDateTime dataHorarioEnvio) {
-        this.dataHorarioEnvio = dataHorarioEnvio;
-        return this;
-    }
-
+    @XmlElement(name = "erros")
+    @ApiModelProperty(value = "Lista de erros.")
+    @Valid
     /**
      * Lista de erros.
-     *
-     * @return erros
      **/
-    @JsonProperty("erros")
-    public List<ErroNoProcessamento> getErros() {
-        return erros;
-    }
-
-    public void setErros(List<ErroNoProcessamento> erros) {
-        this.erros = erros;
-    }
-
-    public ProcessamentoDoCancelamentoDeDARF erros(List<ErroNoProcessamento> erros) {
-        this.erros = erros;
-        return this;
-    }
-
-    public ProcessamentoDoCancelamentoDeDARF addErrosItem(ErroNoProcessamento errosItem) {
-        this.erros.add(errosItem);
-        return this;
-    }
+    private List<ResultadoErroDTO> erros = null;
 
     /**
      * Número do protocolo composto por 36 caracteres alfanuméricos. Este campo é criado pelo sistema e deve ser usado para consulta do resultado.
@@ -214,18 +111,121 @@ public class ProcessamentoDoCancelamentoDeDARF {
         return this;
     }
 
+    /**
+     * CNPJ da empresa responsável composto por 14 caracteres alfanuméricos. Não deve conter caracteres como &#39;.&#39;, &#39;-&#39; e &#39;/&#39;.
+     *
+     * @return cnpj
+     **/
+    @JsonProperty("cnpj")
+    @NotNull
+    public String getCnpj() {
+        return cnpj;
+    }
+
+    public void setCnpj(String cnpj) {
+        this.cnpj = cnpj;
+    }
+
+    public ProcessamentoDoCancelamentoDeDARF cnpj(String cnpj) {
+        this.cnpj = cnpj;
+        return this;
+    }
+
+    /**
+     * Data e horário do envio do Json de consulta.&lt;br/&gt;Formato: yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSS
+     *
+     * @return dataHorarioEnvio
+     **/
+    @JsonProperty("dataHorarioEnvio")
+    @NotNull
+    public OffsetDateTime getDataHorarioEnvio() {
+        return dataHorarioEnvio;
+    }
+
+    public void setDataHorarioEnvio(OffsetDateTime dataHorarioEnvio) {
+        this.dataHorarioEnvio = dataHorarioEnvio;
+    }
+
+    public ProcessamentoDoCancelamentoDeDARF dataHorarioEnvio(OffsetDateTime dataHorarioEnvio) {
+        this.dataHorarioEnvio = dataHorarioEnvio;
+        return this;
+    }
+
+    /**
+     * Data e horário do processamento da consulta.&lt;br/&gt;Formato: yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSS
+     *
+     * @return dataHoraProcessamento
+     **/
+    @JsonProperty("dataHoraProcessamento")
+    public OffsetDateTime getDataHoraProcessamento() {
+        return dataHoraProcessamento;
+    }
+
+    public void setDataHoraProcessamento(OffsetDateTime dataHoraProcessamento) {
+        this.dataHoraProcessamento = dataHoraProcessamento;
+    }
+
+    public ProcessamentoDoCancelamentoDeDARF dataHoraProcessamento(OffsetDateTime dataHoraProcessamento) {
+        this.dataHoraProcessamento = dataHoraProcessamento;
+        return this;
+    }
+
+    /**
+     * O número do código de barras completo é composto por 44 caracteres numéricos, ou seja, sem os DV dos quatro campos da barra.
+     *
+     * @return codigoBarrasDarf
+     **/
+    @JsonProperty("codigoBarrasDarf")
+    @NotNull
+    public String getCodigoBarrasDarf() {
+        return codigoBarrasDarf;
+    }
+
+    public void setCodigoBarrasDarf(String codigoBarrasDarf) {
+        this.codigoBarrasDarf = codigoBarrasDarf;
+    }
+
+    public ProcessamentoDoCancelamentoDeDARF codigoBarrasDarf(String codigoBarrasDarf) {
+        this.codigoBarrasDarf = codigoBarrasDarf;
+        return this;
+    }
+
+    /**
+     * Lista de erros.
+     *
+     * @return erros
+     **/
+    @JsonProperty("erros")
+    public List<ResultadoErroDTO> getErros() {
+        return erros;
+    }
+
+    public void setErros(List<ResultadoErroDTO> erros) {
+        this.erros = erros;
+    }
+
+    public ProcessamentoDoCancelamentoDeDARF erros(List<ResultadoErroDTO> erros) {
+        this.erros = erros;
+        return this;
+    }
+
+    public ProcessamentoDoCancelamentoDeDARF addErrosItem(ResultadoErroDTO errosItem) {
+        this.erros.add(errosItem);
+        return this;
+    }
+
 
     @Override
     public String toString() {
 
         String sb = "class ProcessamentoDoCancelamentoDeDARF {\n" +
-                "    cnpj: " + toIndentedString(cnpj) + "\n" +
-                "    codigoBarrasDarf: " + toIndentedString(codigoBarrasDarf) + "\n" +
-                "    dataHoraProcessamento: " + toIndentedString(dataHoraProcessamento) + "\n" +
-                "    dataHorarioEnvio: " + toIndentedString(dataHorarioEnvio) + "\n" +
-                "    erros: " + toIndentedString(erros) + "\n" +
                 "    numeroProtocolo: " + toIndentedString(numeroProtocolo) + "\n" +
                 "    situacao: " + toIndentedString(situacao) + "\n" +
+                "    cnpj: " + toIndentedString(cnpj) + "\n" +
+                "    dataHorarioEnvio: " + toIndentedString(dataHorarioEnvio) + "\n" +
+                "    dataHoraProcessamento: " + toIndentedString(dataHoraProcessamento) + "\n" +
+                "    codigoBarrasDarf: " + toIndentedString(codigoBarrasDarf) + "\n" +
+                "    erros: " + toIndentedString(erros) + "\n" +
                 "}";
         return sb;
     }
@@ -236,8 +236,8 @@ public class ProcessamentoDoCancelamentoDeDARF {
      */
     private static String toIndentedString(java.lang.Object o) {
         if (o == null) {
-      return "null";
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

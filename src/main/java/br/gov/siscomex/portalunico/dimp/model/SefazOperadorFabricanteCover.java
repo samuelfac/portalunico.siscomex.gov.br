@@ -43,9 +43,9 @@ public class SefazOperadorFabricanteCover {
     private PasDoFabricanteObjetoCompostoPelosAtributosCdigoEDescrio paisOperadorFabricante = null;
 
     @XmlElement(name = "niOperadorFabricante")
-    @ApiModelProperty(value = "Identificação de quem cadastrou o fabricante no sistema Catalogo de Produtos (CPF ou CNPJ Raiz)<br>Caso seja CNPJ (Raiz): <br>Tamanho: 8<br>Formato: 'NNNNNNNN'<br>Caso seja CPF: <br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'<br>Observação:<br>Quando o fabricante for desconhecido, este atributo será NULO")
+    @ApiModelProperty(value = "Identificação de quem cadastrou o fabricante no sistema Catalogo de Produtos (CPF ou CNPJ Raiz)<br>Caso seja CNPJ (Raiz): <br>Tamanho: 8<br>Formato: 'AAAAAAAA'<br>Caso seja CPF: <br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'<br>Observação:<br>Quando o fabricante for desconhecido, este atributo será NULO")
     /**
-     * Identificação de quem cadastrou o fabricante no sistema Catalogo de Produtos (CPF ou CNPJ Raiz)<br>Caso seja CNPJ (Raiz): <br>Tamanho: 8<br>Formato: 'NNNNNNNN'<br>Caso seja CPF: <br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'<br>Observação:<br>Quando o fabricante for desconhecido, este atributo será NULO
+     * Identificação de quem cadastrou o fabricante no sistema Catalogo de Produtos (CPF ou CNPJ Raiz)<br>Caso seja CNPJ (Raiz): <br>Tamanho: 8<br>Formato: 'AAAAAAAA'<br>Caso seja CPF: <br>Tamanho: 11<br>Formato: 'NNNNNNNNNNN'<br>Observação:<br>Quando o fabricante for desconhecido, este atributo será NULO
      **/
     private String niOperadorFabricante = null;
 
@@ -107,7 +107,7 @@ public class SefazOperadorFabricanteCover {
     }
 
     /**
-     * Identificação de quem cadastrou o fabricante no sistema Catalogo de Produtos (CPF ou CNPJ Raiz)&lt;br&gt;Caso seja CNPJ (Raiz): &lt;br&gt;Tamanho: 8&lt;br&gt;Formato: &#39;NNNNNNNN&#39;&lt;br&gt;Caso seja CPF: &lt;br&gt;Tamanho: 11&lt;br&gt;Formato: &#39;NNNNNNNNNNN&#39;&lt;br&gt;Observação:&lt;br&gt;Quando o fabricante for desconhecido, este atributo será NULO
+     * Identificação de quem cadastrou o fabricante no sistema Catalogo de Produtos (CPF ou CNPJ Raiz)&lt;br&gt;Caso seja CNPJ (Raiz): &lt;br&gt;Tamanho: 8&lt;br&gt;Formato: &#39;AAAAAAAA&#39;&lt;br&gt;Caso seja CPF: &lt;br&gt;Tamanho: 11&lt;br&gt;Formato: &#39;NNNNNNNNNNN&#39;&lt;br&gt;Observação:&lt;br&gt;Quando o fabricante for desconhecido, este atributo será NULO
      *
      * @return niOperadorFabricante
      **/

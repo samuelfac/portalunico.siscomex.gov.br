@@ -28,7 +28,7 @@ public interface RecepcaoDeCargaApi {
 
     /**
      * Recepcionar Carga por Duimp
-     *
+     * <p>
      * Recepção de carga através do número de uma Duimp puxando a responsabilidade pelo estoque da carga
      *
      */

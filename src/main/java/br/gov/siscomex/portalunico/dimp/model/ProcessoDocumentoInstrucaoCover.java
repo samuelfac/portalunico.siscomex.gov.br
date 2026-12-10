@@ -39,7 +39,11 @@ public class ProcessoDocumentoInstrucaoCover {
 
         @XmlEnumValue("ADMINISTRATIVO")
         @JsonProperty("ADMINISTRATIVO")
-        ADMINISTRATIVO("ADMINISTRATIVO");
+        ADMINISTRATIVO("ADMINISTRATIVO"),
+
+        @XmlEnumValue("JUDICIAL")
+        @JsonProperty("JUDICIAL")
+        JUDICIAL("JUDICIAL");
 
 
         private final String value;
@@ -68,9 +72,9 @@ public class ProcessoDocumentoInstrucaoCover {
     }
 
     @XmlElement(name = "tipo", required = true)
-    @ApiModelProperty(example = "ADMINISTRATIVO", required = true, value = "Tipo de Processo Administrativo.<br>Domínio:")
+    @ApiModelProperty(example = "ADMINISTRATIVO", required = true, value = "Tipo de Processo.<br>Domínio:")
     /**
-     * Tipo de Processo Administrativo.<br>Domínio:
+     * Tipo de Processo.<br>Domínio:
      **/
     private TipoEnum tipo = null;
 
@@ -95,7 +99,7 @@ public class ProcessoDocumentoInstrucaoCover {
     }
 
     /**
-     * Tipo de Processo Administrativo.&lt;br&gt;Domínio:
+     * Tipo de Processo.&lt;br&gt;Domínio:
      *
      * @return tipo
      **/

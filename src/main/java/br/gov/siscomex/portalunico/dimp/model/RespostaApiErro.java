@@ -13,11 +13,18 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "RespostaApiErro", propOrder =
-        {"message", "identificacao", "errors", "links"
+        {"internalCode", "message", "identificacao", "errors", "links"
         })
 
 @XmlRootElement(name = "RespostaApiErro")
 public class RespostaApiErro {
+
+    @XmlElement(name = "internal-code")
+    @ApiModelProperty(example = "DIMP-ER0001", value = "Código Interno da resposta. Não precisa ser manipulado pelo client. Utilize-o apenas para fornecer informações ao Portal em caso de problemas")
+    /**
+     * Código Interno da resposta. Não precisa ser manipulado pelo client. Utilize-o apenas para fornecer informações ao Portal em caso de problemas
+     **/
+    private String internalCode = null;
 
     @XmlElement(name = "message")
     @ApiModelProperty(example = "Mensagem de exemplo.", value = "Mensagem de resposta do resultado da operação.")
@@ -46,6 +53,25 @@ public class RespostaApiErro {
      * Operações disponíveis sobre o recurso.<br>Lista devolvida apenas quando a operação realizada sobre um recurso permite a realização de operações relacionadas.
      **/
     private List<LinkCover> links = null;
+
+    /**
+     * Código Interno da resposta. Não precisa ser manipulado pelo client. Utilize-o apenas para fornecer informações ao Portal em caso de problemas
+     *
+     * @return internalCode
+     **/
+    @JsonProperty("internal-code")
+    public String getInternalCode() {
+        return internalCode;
+    }
+
+    public void setInternalCode(String internalCode) {
+        this.internalCode = internalCode;
+    }
+
+    public RespostaApiErro internalCode(String internalCode) {
+        this.internalCode = internalCode;
+        return this;
+    }
 
     /**
      * Mensagem de resposta do resultado da operação.
@@ -138,6 +164,7 @@ public class RespostaApiErro {
     public String toString() {
 
         String sb = "class RespostaApiErro {\n" +
+                "    internalCode: " + toIndentedString(internalCode) + "\n" +
                 "    message: " + toIndentedString(message) + "\n" +
                 "    identificacao: " + toIndentedString(identificacao) + "\n" +
                 "    errors: " + toIndentedString(errors) + "\n" +

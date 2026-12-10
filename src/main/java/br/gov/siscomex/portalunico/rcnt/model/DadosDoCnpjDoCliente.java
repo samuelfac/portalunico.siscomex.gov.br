@@ -26,9 +26,9 @@ public class DadosDoCnpjDoCliente {
     private String idElemento = null;
 
     @XmlElement(name = "cnpjCliente")
-    @ApiModelProperty(example = "44444444444444", value = "CNPJ do importador ou do exportador<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'")
+    @ApiModelProperty(example = "A1B2C3D456EF90", value = "CNPJ do importador ou do exportador<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'")
     /**
-     * CNPJ do importador ou do exportador<br/>Tamanho: 14<br/>Formato: 'NNNNNNNNNNNNNN'
+     * CNPJ do importador ou do exportador<br/>Tamanho: 14<br/>Formato: 'AAAAAAAAAAAANN'
      **/
     private String cnpjCliente = null;
 
@@ -53,7 +53,7 @@ public class DadosDoCnpjDoCliente {
     }
 
     /**
-     * CNPJ do importador ou do exportador&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;NNNNNNNNNNNNNN&#39;
+     * CNPJ do importador ou do exportador&lt;br/&gt;Tamanho: 14&lt;br/&gt;Formato: &#39;AAAAAAAAAAAANN&#39;
      *
      * @return cnpjCliente
      **/
@@ -91,5 +91,5 @@ public class DadosDoCnpjDoCliente {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

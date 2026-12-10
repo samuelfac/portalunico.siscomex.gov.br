@@ -32,7 +32,7 @@ public class RotaPassagem {
     private String codigoPais = null;
 
     @XmlElement(name = "codigoCidadeEntrada")
-    @ApiModelProperty(example = "30", value = "Cidade de entrada (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA")
+    @ApiModelProperty(example = "ARARG", value = "Cidade de entrada (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA")
     /**
      * Cidade de entrada (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA
      **/
@@ -53,7 +53,7 @@ public class RotaPassagem {
     private String codigoLugarOperativoEntrada = null;
 
     @XmlElement(name = "codigoCidadeSaida")
-    @ApiModelProperty(example = "10", value = "Cidade de saída (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA")
+    @ApiModelProperty(example = "ARAOL", value = "Cidade de saída (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA")
     /**
      * Cidade de saída (UNLOCODE).<br>Tamanho: 5<br>Formato: AAAAA
      **/

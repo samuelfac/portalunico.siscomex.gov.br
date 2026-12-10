@@ -66,11 +66,9 @@ public class ViagemRodoviariaDetalhadaItemCarga {
     private String marca = null;
 
     @XmlElement(name = "medidaConteiner")
-    @ApiModelProperty(example = "20", value = "Medida do conteiner<br/>para \"tipoItemCRT\" = 1 <br/>preenchimento obrigatório 20 (20 pés) ou 40 (40 pés)<br/>Tamanho Máximo: 2")
-    /**
-     * Medida do conteiner<br/>para \"tipoItemCRT\" = 1 <br/>preenchimento obrigatório 20 (20 pés) ou 40 (40 pés)<br/>Tamanho Máximo: 2
-     **/
-    private String medidaConteiner = null;
+    @ApiModelProperty(value = "")
+    @Valid
+    private ChaveValorDTOstring medidaConteiner = null;
 
     @XmlElement(name = "numeroConteiner")
     @ApiModelProperty(example = "AG48569701", value = "Número de identificação do conteiner<br/>para \"tipoItemCRT\" = 1 preenchimento obrigatório<br/> Se o número do conteiner preenchido com 11 posições, o DV deverá estar válido<br/> Tamanho Máximo: 11")
@@ -237,6 +235,7 @@ public class ViagemRodoviariaDetalhadaItemCarga {
 
     /**
      * Nome da marca do item de carga&lt;br/&gt;para \&quot;tipoItemCRT\&quot; &#x3D; 4 preenchimento obrigatório&lt;br/&gt; Tamanho Máximo: 55
+     *
      * @return marca
      **/
     @JsonProperty("marca")
@@ -254,20 +253,20 @@ public class ViagemRodoviariaDetalhadaItemCarga {
     }
 
     /**
-     * Medida do conteiner&lt;br/&gt;para \&quot;tipoItemCRT\&quot; &#x3D; 1 &lt;br/&gt;preenchimento obrigatório 20 (20 pés) ou 40 (40 pés)&lt;br/&gt;Tamanho Máximo: 2
+     * Get medidaConteiner
      *
      * @return medidaConteiner
      **/
     @JsonProperty("medidaConteiner")
-    public String getMedidaConteiner() {
+    public ChaveValorDTOstring getMedidaConteiner() {
         return medidaConteiner;
     }
 
-    public void setMedidaConteiner(String medidaConteiner) {
+    public void setMedidaConteiner(ChaveValorDTOstring medidaConteiner) {
         this.medidaConteiner = medidaConteiner;
     }
 
-    public ViagemRodoviariaDetalhadaItemCarga medidaConteiner(String medidaConteiner) {
+    public ViagemRodoviariaDetalhadaItemCarga medidaConteiner(ChaveValorDTOstring medidaConteiner) {
         this.medidaConteiner = medidaConteiner;
         return this;
     }
@@ -293,6 +292,7 @@ public class ViagemRodoviariaDetalhadaItemCarga {
 
     /**
      * Peso bruto do item de carga em Kg&lt;br/&gt;Formato: Número Racional com 9 casas inteiras e 3 casas decimais
+     *
      * @return pesoBruto
      **/
     @JsonProperty("pesoBruto")
@@ -330,6 +330,7 @@ public class ViagemRodoviariaDetalhadaItemCarga {
 
     /**
      * Número sequencial do item de carga&lt;br/&gt; Tamanho Máximo: 4
+     *
      * @return sequencial
      **/
     @JsonProperty("sequencial")
@@ -348,6 +349,7 @@ public class ViagemRodoviariaDetalhadaItemCarga {
 
     /**
      * Tara do conteiner em Kg&lt;br/&gt;para \&quot;tipoItemCRT\&quot; &#x3D; 1 preenchimento obrigatório&lt;br/&gt;Formato: Número Racional com 6 casas inteiras e 3 casas decimais
+     *
      * @return taraConteiner
      **/
     @JsonProperty("taraConteiner")
@@ -366,6 +368,7 @@ public class ViagemRodoviariaDetalhadaItemCarga {
 
     /**
      * Get tipoEmbalagem
+     *
      * @return tipoEmbalagem
      **/
     @JsonProperty("tipoEmbalagem")
@@ -384,6 +387,7 @@ public class ViagemRodoviariaDetalhadaItemCarga {
 
     /**
      * Get tipoGranel
+     *
      * @return tipoGranel
      **/
     @JsonProperty("tipoGranel")

@@ -317,6 +317,7 @@ public class ViagemRodoviariaCargaDetalhada {
 
     /**
      * Get mercadorias
+     *
      * @return mercadorias
      **/
     @JsonProperty("mercadorias")
@@ -340,6 +341,7 @@ public class ViagemRodoviariaCargaDetalhada {
 
     /**
      * Nome do consignatario
+     *
      * @return nomeConsignatario
      **/
     @JsonProperty("nomeConsignatario")
@@ -358,6 +360,7 @@ public class ViagemRodoviariaCargaDetalhada {
 
     /**
      * Número do CRT&lt;br/&gt; Tamanho Máximo: 15
+     *
      * @return numeroCarga
      **/
     @JsonProperty("numeroCarga")
@@ -376,6 +379,7 @@ public class ViagemRodoviariaCargaDetalhada {
 
     /**
      * Get paisEntrega
+     *
      * @return paisEntrega
      **/
     @JsonProperty("paisEntrega")
@@ -451,6 +455,7 @@ public class ViagemRodoviariaCargaDetalhada {
 
     /**
      * Get tipoIdentificacaoConsignatario
+     *
      * @return tipoIdentificacaoConsignatario
      **/
     @JsonProperty("tipoIdentificacaoConsignatario")
@@ -469,6 +474,7 @@ public class ViagemRodoviariaCargaDetalhada {
 
     /**
      * Get unidadeAlfandegaDestinoFinal
+     *
      * @return unidadeAlfandegaDestinoFinal
      **/
     @JsonProperty("unidadeAlfandegaDestinoFinal")

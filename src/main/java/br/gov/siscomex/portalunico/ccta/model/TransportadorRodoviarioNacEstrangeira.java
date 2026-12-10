@@ -24,16 +24,16 @@ public class TransportadorRodoviarioNacEstrangeira {
     private Endereco endereco = null;
 
     @XmlElement(name = "identificacaoFiscal")
-    @ApiModelProperty(example = "00000000000191", value = "Número de identificação do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho: 14")
+    @ApiModelProperty(example = "00000000000191", value = "Número de identificação do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho: 14")
     /**
-     * Número de identificação do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho: 14
+     * Número de identificação do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho: 14
      **/
     private String identificacaoFiscal = null;
 
     @XmlElement(name = "nome")
-    @ApiModelProperty(example = "Nome e Sobrenome", value = "Nome do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 150")
+    @ApiModelProperty(example = "Nome e Sobrenome", value = "Nome do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 150")
     /**
-     * Nome do transportador estrangeiro</br>Obrigatorio se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 150
+     * Nome do transportador estrangeiro</br>Obrigatório se transportador for estrangeiro (\"transportadorNacBrasileira\" = false)<br/> Tamanho Máximo: 150
      **/
     private String nome = null;
 
@@ -74,7 +74,7 @@ public class TransportadorRodoviarioNacEstrangeira {
     }
 
     /**
-     * Número de identificação do transportador estrangeiro&lt;/br&gt;Obrigatorio se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho: 14
+     * Número de identificação do transportador estrangeiro&lt;/br&gt;Obrigatório se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho: 14
      *
      * @return identificacaoFiscal
      **/
@@ -93,7 +93,7 @@ public class TransportadorRodoviarioNacEstrangeira {
     }
 
     /**
-     * Nome do transportador estrangeiro&lt;/br&gt;Obrigatorio se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 150
+     * Nome do transportador estrangeiro&lt;/br&gt;Obrigatório se transportador for estrangeiro (\&quot;transportadorNacBrasileira\&quot; &#x3D; false)&lt;br/&gt; Tamanho Máximo: 150
      *
      * @return nome
      **/

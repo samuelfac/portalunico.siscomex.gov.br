@@ -227,6 +227,7 @@ public class IExceptionCover {
 
     /**
      * Get path
+     *
      * @return path
      **/
     @JsonProperty("path")
@@ -267,6 +268,7 @@ public class IExceptionCover {
 
     /**
      * Get status
+     *
      * @return status
      **/
     @JsonProperty("status")
@@ -285,6 +287,7 @@ public class IExceptionCover {
 
     /**
      * Get tag
+     *
      * @return tag
      **/
     @JsonProperty("tag")

@@ -288,6 +288,7 @@ public class CabealhoEnvioEventoAduaneiro {
 
     /**
      * Código do Recinto Aduaneiro&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -328,9 +329,9 @@ public class CabealhoEnvioEventoAduaneiro {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

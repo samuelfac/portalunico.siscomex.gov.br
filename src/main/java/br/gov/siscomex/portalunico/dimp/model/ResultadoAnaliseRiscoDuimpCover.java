@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
+import javax.validation.Valid;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
@@ -11,10 +12,11 @@ import javax.xml.bind.annotation.XmlEnum;
 import javax.xml.bind.annotation.XmlEnumValue;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ResultadoAnaliseRiscoDuimpCover", propOrder =
-        {"canalConsolidado"
+        {"canalConsolidado", "resultadoRFB", "resultadoAnuente"
         })
 
 @XmlRootElement(name = "ResultadoAnaliseRiscoDuimpCover")
@@ -78,6 +80,22 @@ public class ResultadoAnaliseRiscoDuimpCover {
      **/
     private CanalConsolidadoEnum canalConsolidado = null;
 
+    @XmlElement(name = "resultadoRFB")
+    @ApiModelProperty(value = "Resultados gerados pela RFB.")
+    @Valid
+    /**
+     * Resultados gerados pela RFB.
+     **/
+    private List<ResultadoAnaliseRiscoItemCover> resultadoRFB = null;
+
+    @XmlElement(name = "resultadoAnuente")
+    @ApiModelProperty(value = "Resultados gerados por órgãos anuentes.")
+    @Valid
+    /**
+     * Resultados gerados por órgãos anuentes.
+     **/
+    private List<ResultadoAnaliseRiscoItemCover> resultadoAnuente = null;
+
     /**
      * Canais da análise de risco.&lt;br&gt;Domínio:
      *
@@ -100,12 +118,62 @@ public class ResultadoAnaliseRiscoDuimpCover {
         return this;
     }
 
+    /**
+     * Resultados gerados pela RFB.
+     *
+     * @return resultadoRFB
+     **/
+    @JsonProperty("resultadoRFB")
+    public List<ResultadoAnaliseRiscoItemCover> getResultadoRFB() {
+        return resultadoRFB;
+    }
+
+    public void setResultadoRFB(List<ResultadoAnaliseRiscoItemCover> resultadoRFB) {
+        this.resultadoRFB = resultadoRFB;
+    }
+
+    public ResultadoAnaliseRiscoDuimpCover resultadoRFB(List<ResultadoAnaliseRiscoItemCover> resultadoRFB) {
+        this.resultadoRFB = resultadoRFB;
+        return this;
+    }
+
+    public ResultadoAnaliseRiscoDuimpCover addResultadoRFBItem(ResultadoAnaliseRiscoItemCover resultadoRFBItem) {
+        this.resultadoRFB.add(resultadoRFBItem);
+        return this;
+    }
+
+    /**
+     * Resultados gerados por órgãos anuentes.
+     *
+     * @return resultadoAnuente
+     **/
+    @JsonProperty("resultadoAnuente")
+    public List<ResultadoAnaliseRiscoItemCover> getResultadoAnuente() {
+        return resultadoAnuente;
+    }
+
+    public void setResultadoAnuente(List<ResultadoAnaliseRiscoItemCover> resultadoAnuente) {
+        this.resultadoAnuente = resultadoAnuente;
+    }
+
+    public ResultadoAnaliseRiscoDuimpCover resultadoAnuente(List<ResultadoAnaliseRiscoItemCover> resultadoAnuente) {
+        this.resultadoAnuente = resultadoAnuente;
+        return this;
+    }
+
+    public ResultadoAnaliseRiscoDuimpCover addResultadoAnuenteItem(ResultadoAnaliseRiscoItemCover resultadoAnuenteItem) {
+        this.resultadoAnuente.add(resultadoAnuenteItem);
+        return this;
+    }
+
 
     @Override
     public String toString() {
 
         String sb = "class ResultadoAnaliseRiscoDuimpCover {\n" +
                 "    canalConsolidado: " + toIndentedString(canalConsolidado) + "\n" +
+                "    resultadoRFB: " + toIndentedString(resultadoRFB) + "\n" +
+                "    resultadoAnuente: " + toIndentedString(resultadoAnuente) + "\n" +
                 "}";
         return sb;
     }

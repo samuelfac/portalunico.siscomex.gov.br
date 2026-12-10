@@ -14,7 +14,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "VeiculoTransporteRodoviario", propOrder =
-        {"anoFabricacao", "capacidadeTracao", "chassi", "complementos", "marca", "transportadorProprietarioVeiculo"
+        {"anoFabricacao", "capacidadeTracao", "chassi", "complementos", "marca", "observacoesVeiculo", "transportadorProprietarioVeiculo"
         })
 
 @XmlRootElement(name = "VeiculoTransporteRodoviario")
@@ -53,6 +53,10 @@ public class VeiculoTransporteRodoviario {
      * Marca do veículo da viagem<br/> Tamanho Máximo: 20
      **/
     private String marca = null;
+
+    @XmlElement(name = "observacoesVeiculo")
+    @ApiModelProperty(value = "")
+    private String observacoesVeiculo = null;
 
     @XmlElement(name = "transportadorProprietarioVeiculo")
     @ApiModelProperty(value = "Indicador que informa se o transportador é o proprietário do veículo")
@@ -162,6 +166,25 @@ public class VeiculoTransporteRodoviario {
     }
 
     /**
+     * Get observacoesVeiculo
+     *
+     * @return observacoesVeiculo
+     **/
+    @JsonProperty("observacoesVeiculo")
+    public String getObservacoesVeiculo() {
+        return observacoesVeiculo;
+    }
+
+    public void setObservacoesVeiculo(String observacoesVeiculo) {
+        this.observacoesVeiculo = observacoesVeiculo;
+    }
+
+    public VeiculoTransporteRodoviario observacoesVeiculo(String observacoesVeiculo) {
+        this.observacoesVeiculo = observacoesVeiculo;
+        return this;
+    }
+
+    /**
      * Indicador que informa se o transportador é o proprietário do veículo
      *
      * @return transportadorProprietarioVeiculo
@@ -190,6 +213,7 @@ public class VeiculoTransporteRodoviario {
                 "    chassi: " + toIndentedString(chassi) + "\n" +
                 "    complementos: " + toIndentedString(complementos) + "\n" +
                 "    marca: " + toIndentedString(marca) + "\n" +
+                "    observacoesVeiculo: " + toIndentedString(observacoesVeiculo) + "\n" +
                 "    transportadorProprietarioVeiculo: " + toIndentedString(transportadorProprietarioVeiculo) + "\n" +
                 "}";
         return sb;

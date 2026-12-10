@@ -181,7 +181,7 @@ public class ConhecimentoViagemConsultaDetalhada {
 
         public String value() {
             return value;
-    }
+        }
 
         @Override
         public String toString() {

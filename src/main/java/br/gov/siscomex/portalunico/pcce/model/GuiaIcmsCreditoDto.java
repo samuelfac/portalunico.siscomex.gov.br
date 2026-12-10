@@ -340,6 +340,7 @@ public class GuiaIcmsCreditoDto {
 
     /**
      * Número de Controle da Sefaz (Nosso Número)&lt;br&gt;Tamanho mínimo: 1&lt;br&gt;Tamanho máximo: 20
+     *
      * @return numeroControle
      **/
     @JsonProperty("numeroControle")
@@ -377,6 +378,7 @@ public class GuiaIcmsCreditoDto {
 
     /**
      * Valor calculado sem benefícios/onerações para o código de receita &lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
      * @return valorCalculado
      **/
     @JsonProperty("valorCalculado")
@@ -396,6 +398,7 @@ public class GuiaIcmsCreditoDto {
 
     /**
      * Valor devido efetivamente &lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
      * @return valorDevido
      **/
     @JsonProperty("valorDevido")
@@ -415,6 +418,7 @@ public class GuiaIcmsCreditoDto {
 
     /**
      * Valor dos juros &lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
      * @return valorJuros
      **/
     @JsonProperty("valorJuros")
@@ -433,6 +437,7 @@ public class GuiaIcmsCreditoDto {
 
     /**
      * Valor da multa &lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
      * @return valorMulta
      **/
     @JsonProperty("valorMulta")
@@ -451,6 +456,7 @@ public class GuiaIcmsCreditoDto {
 
     /**
      * Somatório dos valores devidos + juros + multa + atualização monetária &lt;br&gt;Formato: Decimal, com 2 casas decimais separadas por ponto.&lt;br&gt;Tamanho: 15,2
+     *
      * @return valorTotal
      **/
     @JsonProperty("valorTotal")

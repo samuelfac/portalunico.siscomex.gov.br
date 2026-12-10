@@ -246,6 +246,7 @@ public class ModeloLpcoCompleto {
 
     /**
      * Forma de preenchimento do modelo, sem pelo importador/exportador, de ofício, ou ambos.
+     *
      * @return preenchimento
      **/
     @JsonProperty("preenchimento")
@@ -286,9 +287,9 @@ public class ModeloLpcoCompleto {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

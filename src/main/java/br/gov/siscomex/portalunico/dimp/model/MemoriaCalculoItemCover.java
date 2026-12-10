@@ -42,18 +42,18 @@ public class MemoriaCalculoItemCover {
     private BigDecimal baseCalculoBRL = null;
 
     @XmlElement(name = "baseCalculoEspecificaBRL")
-    @ApiModelProperty(example = "4567.8", value = "Valor da base de cálculo específica em R$ (Reais).<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.")
+    @ApiModelProperty(example = "4567.8", value = "Valor da base de cálculo específica.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.")
     @Valid
     /**
-     * Valor da base de cálculo específica em R$ (Reais).<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     * Valor da base de cálculo específica.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.
      **/
     private BigDecimal baseCalculoEspecificaBRL = null;
 
     @XmlElement(name = "baseCalculoReduzidaBRL")
-    @ApiModelProperty(example = "4567.8", value = "Valor da base de cálculo reduzida em R$ (Reais).<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.")
+    @ApiModelProperty(example = "4567.8", value = "Valor da base de cálculo reduzida.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.")
     @Valid
     /**
-     * Valor da base de cálculo reduzida em R$ (Reais).<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     * Valor da base de cálculo reduzida.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.
      **/
     private BigDecimal baseCalculoReduzidaBRL = null;
 
@@ -128,10 +128,10 @@ public class MemoriaCalculoItemCover {
     private BigDecimal valorAliquota = null;
 
     @XmlElement(name = "valorAliquotaEspecifica")
-    @ApiModelProperty(example = "4227.8", value = "Valor da alíquota específica (%).<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.")
+    @ApiModelProperty(example = "4227.8", value = "Valor da alíquota específica.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.")
     @Valid
     /**
-     * Valor da alíquota específica (%).<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     * Valor da alíquota específica.<br>Tamanho: 16,7<br>Formato: Decimal, com até 7 casas decimais separadas por ponto.
      **/
     private BigDecimal valorAliquotaEspecifica = null;
 
@@ -205,7 +205,7 @@ public class MemoriaCalculoItemCover {
     }
 
     /**
-     * Valor da base de cálculo específica em R$ (Reais).&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     * Valor da base de cálculo específica.&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
      *
      * @return baseCalculoEspecificaBRL
      **/
@@ -224,7 +224,7 @@ public class MemoriaCalculoItemCover {
     }
 
     /**
-     * Valor da base de cálculo reduzida em R$ (Reais).&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     * Valor da base de cálculo reduzida.&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
      *
      * @return baseCalculoReduzidaBRL
      **/
@@ -322,7 +322,7 @@ public class MemoriaCalculoItemCover {
     }
 
     /**
-     * Valor da alíquota específica (%).&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     * Valor da alíquota específica.&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
      *
      * @return valorAliquotaEspecifica
      **/
@@ -361,6 +361,7 @@ public class MemoriaCalculoItemCover {
 
     /**
      * Valor normal em R$ (Reais).&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     *
      * @return normal
      **/
     @JsonProperty("normal")
@@ -379,6 +380,7 @@ public class MemoriaCalculoItemCover {
 
     /**
      * Indicador de tributação.
+     *
      * @return tributado
      **/
     @JsonProperty("tributado")
@@ -397,6 +399,7 @@ public class MemoriaCalculoItemCover {
 
     /**
      * Percentual de pagamento, preenchido no caso de item com fundamento legal correspondente à admissão temporária com pagamento proporcional (ATUE). Para as demais Duimp será retornado nulo.&lt;br&gt;Tamanho: 16,7&lt;br&gt;Formato: Decimal, com até 7 casas decimais separadas por ponto.
+     *
      * @return percentualPagamento
      **/
     @JsonProperty("percentualPagamento")

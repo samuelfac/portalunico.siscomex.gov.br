@@ -122,5 +122,5 @@ public class Error {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

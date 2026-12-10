@@ -304,6 +304,7 @@ public class CampoApiRepresentation {
 
     /**
      * Formato do campo.&lt;br&gt;Tamanho mínimo: 1&lt;br&gt;Tamanho máximo: 30
+     *
      * @return formato
      **/
     @JsonProperty("formato")
@@ -362,6 +363,7 @@ public class CampoApiRepresentation {
 
     /**
      * Indicador de chave de negócio.
+     *
      * @return chaveNegocio
      **/
     @JsonProperty("chaveNegocio")
@@ -421,6 +423,7 @@ public class CampoApiRepresentation {
 
     /**
      * Indicador de existência de domínio.
+     *
      * @return possuiDominio
      **/
     @JsonProperty("possuiDominio")
@@ -440,6 +443,7 @@ public class CampoApiRepresentation {
 
     /**
      * Nome da tabela estrangeira.&lt;br&gt;Tamanho mínimo: 1&lt;br&gt;Tamanho máximo: 50
+     *
      * @return nomeTabelaEstrangeira
      **/
     @JsonProperty("nomeTabelaEstrangeira")
@@ -458,6 +462,7 @@ public class CampoApiRepresentation {
 
     /**
      * Domínios do campo.
+     *
      * @return dominios
      **/
     @JsonProperty("dominios")
@@ -508,9 +513,9 @@ public class CampoApiRepresentation {
      * (except the first line).
      */
     private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

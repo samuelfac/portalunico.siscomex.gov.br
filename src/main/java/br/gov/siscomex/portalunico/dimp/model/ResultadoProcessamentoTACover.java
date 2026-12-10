@@ -11,6 +11,7 @@ import javax.xml.bind.annotation.XmlEnum;
 import javax.xml.bind.annotation.XmlEnumValue;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.time.OffsetDateTime;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ResultadoProcessamentoTACover", propOrder =
@@ -25,11 +26,11 @@ import javax.xml.bind.annotation.XmlType;
 public class ResultadoProcessamentoTACover {
 
     @XmlElement(name = "dataProcessamento")
-    @ApiModelProperty(example = "2021-05-25T15:53:18-0300", value = "Data do diagnóstico que gerou o resultado.<br>Formato: 'yyyy-MM-dd'T'HH:mm:ssZ'")
+    @ApiModelProperty(value = "Data do diagnóstico que gerou o resultado.<br>Formato: 'yyyy-MM-dd'T'HH:mm:ssZ'")
     /**
      * Data do diagnóstico que gerou o resultado.<br>Formato: 'yyyy-MM-dd'T'HH:mm:ssZ'
      **/
-    private String dataProcessamento = null;
+    private OffsetDateTime dataProcessamento = null;
 
 
     @XmlType(name = "ResultadoConsolidadoTAEnum")
@@ -95,15 +96,15 @@ public class ResultadoProcessamentoTACover {
      * @return dataProcessamento
      **/
     @JsonProperty("dataProcessamento")
-    public String getDataProcessamento() {
+    public OffsetDateTime getDataProcessamento() {
         return dataProcessamento;
     }
 
-    public void setDataProcessamento(String dataProcessamento) {
+    public void setDataProcessamento(OffsetDateTime dataProcessamento) {
         this.dataProcessamento = dataProcessamento;
     }
 
-    public ResultadoProcessamentoTACover dataProcessamento(String dataProcessamento) {
+    public ResultadoProcessamentoTACover dataProcessamento(OffsetDateTime dataProcessamento) {
         this.dataProcessamento = dataProcessamento;
         return this;
     }

@@ -51,9 +51,9 @@ public class EntregaIntermediaria {
     private String cpfRecebedor = null;
 
     @XmlElement(name = "dataEmissao")
-    @ApiModelProperty(example = "2020-08-07", value = "Data da emissão do conhecimento.<br/>Obrigatório para tipos de conhecimento AWB, MAWB, HAWB (conhecimentos do aéreo) e CRT (Conhecimento Rodoviário de Trânsito).<br/>Para o tipo DSIC não deve ser informado.<br/>Formato: yyyy-MM-dd<br/>Formato: yyyy-MM-dd")
+    @ApiModelProperty(example = "2020-08-07", value = "Data da emissão do conhecimento.<br/>Obrigatório para tipos de conhecimento AWB, MAWB, HAWB (conhecimentos do aéreo) e CRT (Conhecimento Internacional de Transporte Rodoviário).<br/>Para o tipo DSIC não deve ser informado.<br/>Formato: yyyy-MM-dd<br/>Formato: yyyy-MM-dd")
     /**
-     * Data da emissão do conhecimento.<br/>Obrigatório para tipos de conhecimento AWB, MAWB, HAWB (conhecimentos do aéreo) e CRT (Conhecimento Rodoviário de Trânsito).<br/>Para o tipo DSIC não deve ser informado.<br/>Formato: yyyy-MM-dd<br/>Formato: yyyy-MM-dd
+     * Data da emissão do conhecimento.<br/>Obrigatório para tipos de conhecimento AWB, MAWB, HAWB (conhecimentos do aéreo) e CRT (Conhecimento Internacional de Transporte Rodoviário).<br/>Para o tipo DSIC não deve ser informado.<br/>Formato: yyyy-MM-dd<br/>Formato: yyyy-MM-dd
      **/
     private String dataEmissao = null;
 
@@ -204,15 +204,15 @@ public class EntregaIntermediaria {
                 if (String.valueOf(b.value).equals(v)) {
                     return b;
                 }
-        }
+            }
             throw new IllegalArgumentException("Unexpected value '" + v + "' to TipoCargaEnum");
         }
     }
 
     @XmlElement(name = "tipoCarga", required = true)
-    @ApiModelProperty(example = "740", required = true, value = "Tipo de carga. <p>Os tipos podem ser:</p><ul><li><em>740</em> – Air Waybill.</li><li><em>741</em> – Master Air Waybill.</li><li><em>703</em> – House Air Waybill.</li><li><em>14</em> – DSIC - Documento Subsidiário de Identificação de Carga.</li><li><em>13</em> – CRT - Conhecimento Rodoviário de Trânsito.</li></ul>")
+    @ApiModelProperty(example = "740", required = true, value = "Tipo de carga. <p>Os tipos podem ser:</p><ul><li><em>740</em> – Air Waybill.</li><li><em>741</em> – Master Air Waybill.</li><li><em>703</em> – House Air Waybill.</li><li><em>14</em> – DSIC - Documento Subsidiário de Identificação de Carga.</li><li><em>13</em> – CRT - Conhecimento Internacional de Transporte Rodoviário.</li></ul>")
     /**
-     * Tipo de carga. <p>Os tipos podem ser:</p><ul><li><em>740</em> – Air Waybill.</li><li><em>741</em> – Master Air Waybill.</li><li><em>703</em> – House Air Waybill.</li><li><em>14</em> – DSIC - Documento Subsidiário de Identificação de Carga.</li><li><em>13</em> – CRT - Conhecimento Rodoviário de Trânsito.</li></ul>
+     * Tipo de carga. <p>Os tipos podem ser:</p><ul><li><em>740</em> – Air Waybill.</li><li><em>741</em> – Master Air Waybill.</li><li><em>703</em> – House Air Waybill.</li><li><em>14</em> – DSIC - Documento Subsidiário de Identificação de Carga.</li><li><em>13</em> – CRT - Conhecimento Internacional de Transporte Rodoviário.</li></ul>
      **/
     private TipoCargaEnum tipoCarga = null;
 
@@ -447,7 +447,7 @@ public class EntregaIntermediaria {
     }
 
     /**
-     * Data da emissão do conhecimento.&lt;br/&gt;Obrigatório para tipos de conhecimento AWB, MAWB, HAWB (conhecimentos do aéreo) e CRT (Conhecimento Rodoviário de Trânsito).&lt;br/&gt;Para o tipo DSIC não deve ser informado.&lt;br/&gt;Formato: yyyy-MM-dd&lt;br/&gt;Formato: yyyy-MM-dd
+     * Data da emissão do conhecimento.&lt;br/&gt;Obrigatório para tipos de conhecimento AWB, MAWB, HAWB (conhecimentos do aéreo) e CRT (Conhecimento Internacional de Transporte Rodoviário).&lt;br/&gt;Para o tipo DSIC não deve ser informado.&lt;br/&gt;Formato: yyyy-MM-dd&lt;br/&gt;Formato: yyyy-MM-dd
      *
      * @return dataEmissao
      **/
@@ -529,6 +529,7 @@ public class EntregaIntermediaria {
 
     /**
      * Número do DTA&lt;br/&gt;Este campo é obrigatório na entrega intermediária entre depositário e transportador terrestre e opcional para as demais entregas intermediárias que escolham os motivos TRANSITO_INTERNACIONAL ou TRANSITO_NACIONAL.&lt;/br&gt;Para os demais motivos não deve ser informado.&lt;br/&gt;&lt;br/&gt;Tamanho mínimo: 8&lt;br/&gt;Tamanho máximo: 15&lt;br/&gt; Formato: AAAAAAAAAAAAAAA&lt;br/&gt;&lt;br/&gt;
+     *
      * @return numeroDTA
      **/
     @JsonProperty("numeroDTA")
@@ -547,6 +548,7 @@ public class EntregaIntermediaria {
 
     /**
      * Observações sobre a entrega intermediária&lt;br/&gt;Tamanho máximo: 1000
+     *
      * @return observacoes
      **/
     @JsonProperty("observacoes")
@@ -565,6 +567,7 @@ public class EntregaIntermediaria {
 
     /**
      * Peso em Kg&lt;br/&gt;Tamanho: 7,3&lt;br/&gt;Formato: Decimal, com até 3 casas decimais separadas por ponto.
+     *
      * @return pesoEntrega
      **/
     @JsonProperty("pesoEntrega")
@@ -584,6 +587,7 @@ public class EntregaIntermediaria {
 
     /**
      * Recinto Aduaneiro do Depositário responsável pela entrega intermediária.&lt;br/&gt;Este campo é obrigatório para o Depositário e não deve ser informado pelos demais intervenientes.
+     *
      * @return recintoAduaneiro
      **/
     @JsonProperty("recintoAduaneiro")
@@ -601,7 +605,7 @@ public class EntregaIntermediaria {
     }
 
     /**
-     * Tipo de carga. &lt;p&gt;Os tipos podem ser:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;em&gt;740&lt;/em&gt; – Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;741&lt;/em&gt; – Master Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;703&lt;/em&gt; – House Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;14&lt;/em&gt; – DSIC - Documento Subsidiário de Identificação de Carga.&lt;/li&gt;&lt;li&gt;&lt;em&gt;13&lt;/em&gt; – CRT - Conhecimento Rodoviário de Trânsito.&lt;/li&gt;&lt;/ul&gt;
+     * Tipo de carga. &lt;p&gt;Os tipos podem ser:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;em&gt;740&lt;/em&gt; – Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;741&lt;/em&gt; – Master Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;703&lt;/em&gt; – House Air Waybill.&lt;/li&gt;&lt;li&gt;&lt;em&gt;14&lt;/em&gt; – DSIC - Documento Subsidiário de Identificação de Carga.&lt;/li&gt;&lt;li&gt;&lt;em&gt;13&lt;/em&gt; – CRT - Conhecimento Internacional de Transporte Rodoviário.&lt;/li&gt;&lt;/ul&gt;
      *
      * @return tipoCarga
      **/
@@ -670,6 +674,7 @@ public class EntregaIntermediaria {
 
     /**
      * Unidade da RFB da Cia. Aérea ou Depositário responsável pela entrega intermediária&lt;br/&gt;
+     *
      * @return unidadeRFB
      **/
     @JsonProperty("unidadeRFB")
@@ -742,5 +747,5 @@ public class EntregaIntermediaria {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

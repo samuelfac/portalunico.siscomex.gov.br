@@ -117,5 +117,5 @@ public class CampoConsultaApiRepresentantion {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

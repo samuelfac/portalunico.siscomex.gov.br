@@ -27,7 +27,7 @@ public interface OperacoesDeEstoqueApi {
 
     /**
      * Consultar Estoque
-     *
+     * <p>
      * Consultar o estoque por número de Duimp e/ou por número de CE Mercante
      *
      */

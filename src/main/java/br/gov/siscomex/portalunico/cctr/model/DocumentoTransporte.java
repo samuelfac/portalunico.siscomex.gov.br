@@ -514,6 +514,7 @@ public class DocumentoTransporte {
 
     /**
      * Get localOrigem
+     *
      * @return localOrigem
      **/
     @JsonProperty("localOrigem")
@@ -532,6 +533,7 @@ public class DocumentoTransporte {
 
     /**
      * Get localDestinoPrevisto
+     *
      * @return localDestinoPrevisto
      **/
     @JsonProperty("localDestinoPrevisto")
@@ -550,6 +552,7 @@ public class DocumentoTransporte {
 
     /**
      * Get localDestinoRealizado
+     *
      * @return localDestinoRealizado
      **/
     @JsonProperty("localDestinoRealizado")
@@ -568,6 +571,7 @@ public class DocumentoTransporte {
 
     /**
      * Get localManifestacao
+     *
      * @return localManifestacao
      **/
     @JsonProperty("localManifestacao")
@@ -586,6 +590,7 @@ public class DocumentoTransporte {
 
     /**
      * Get localEstoque
+     *
      * @return localEstoque
      **/
     @JsonProperty("localEstoque")
@@ -604,6 +609,7 @@ public class DocumentoTransporte {
 
     /**
      * Get veiculoFerroviario
+     *
      * @return veiculoFerroviario
      **/
     @JsonProperty("veiculoFerroviario")
@@ -622,6 +628,7 @@ public class DocumentoTransporte {
 
     /**
      * Get veiculoRodoviario
+     *
      * @return veiculoRodoviario
      **/
     @JsonProperty("veiculoRodoviario")
@@ -640,6 +647,7 @@ public class DocumentoTransporte {
 
     /**
      * Lista de Contêineres vinculados ao documento de transporte
+     *
      * @return conteineres
      **/
     @JsonProperty("conteineres")
@@ -663,6 +671,7 @@ public class DocumentoTransporte {
 
     /**
      * Lista de DUE’s e/ou RUC’s vinculados ao documento de transporte
+     *
      * @return cargas
      **/
     @JsonProperty("cargas")
@@ -686,6 +695,7 @@ public class DocumentoTransporte {
 
     /**
      * Peso aferido na balança do recinto em Kg&lt;br&gt;Deve ser informado somente quando há informação de pesagem. Neste caso, é obrigatório.&lt;br&gt;Tamanho: 4.2&lt;br&gt;Formato: NNNN.NN
+     *
      * @return pesoBrutoTransportado
      **/
     @JsonProperty("pesoBrutoTransportado")
@@ -704,6 +714,7 @@ public class DocumentoTransporte {
 
     /**
      * Observações adicionais
+     *
      * @return observacao
      **/
     @JsonProperty("observacao")
@@ -722,6 +733,7 @@ public class DocumentoTransporte {
 
     /**
      * Indicador de conferência dos dados do veículo com os dados recepcionados&lt;br&gt;Domínio: S &#x3D; Sim, N &#x3D; Não e NA &#x3D; Não se aplica
+     *
      * @return dadosVeiculoConferem
      **/
     @JsonProperty("dadosVeiculoConferem")
@@ -759,6 +771,7 @@ public class DocumentoTransporte {
 
     /**
      * Indicador de conferência dos dados do contêiner com os dados recepcionados&lt;br&gt;Domínio: S &#x3D; Sim, N &#x3D; Não e NA &#x3D; Não se aplica
+     *
      * @return dadosConteinerConferem
      **/
     @JsonProperty("dadosConteinerConferem")
@@ -777,6 +790,7 @@ public class DocumentoTransporte {
 
     /**
      * Indicador de conferência dos dados das embalagens com os dados informados na entrega&lt;br&gt;Domínio: S &#x3D; Sim, N &#x3D; Não e NA &#x3D; Não se aplica
+     *
      * @return dadosEmbalagemConferem
      **/
     @JsonProperty("dadosEmbalagemConferem")
@@ -795,6 +809,7 @@ public class DocumentoTransporte {
 
     /**
      * Indicador de avarias&lt;br&gt;Domínio: S &#x3D; Sim, N &#x3D; Não e NA &#x3D; Não se aplica
+     *
      * @return cargaComAvaria
      **/
     @JsonProperty("cargaComAvaria")
@@ -813,6 +828,7 @@ public class DocumentoTransporte {
 
     /**
      * Avarias identificadas
+     *
      * @return descricaoAvaria
      **/
     @JsonProperty("descricaoAvaria")
@@ -831,6 +847,7 @@ public class DocumentoTransporte {
 
     /**
      * Indicador de divergências&lt;br&gt;Domínio: S &#x3D; Sim, N &#x3D; Não e NA &#x3D; Não se aplica
+     *
      * @return cargaComDivergencia
      **/
     @JsonProperty("cargaComDivergencia")
@@ -849,6 +866,7 @@ public class DocumentoTransporte {
 
     /**
      * Divergências identificadas
+     *
      * @return descricaoDivergencia
      **/
     @JsonProperty("descricaoDivergencia")
@@ -932,5 +950,5 @@ public class DocumentoTransporte {
             return "null";
         }
         return o.toString().replace("\n", "\n    ");
-  }
+    }
 }

@@ -17,7 +17,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DadosPesagemVeculo", propOrder =
-        {"tipoOperacao", "idEvento", "dataHoraOcorrencia", "dataHoraRegistro", "cpfOperadorOcorrencia", "cpfOperadorRegistro", "protocoloEventoRetificadoOuExcluido", "contingencia", "codigoRecinto", "listaManifestos", "listaNfe", "pesoBrutoManifesto", "placa", "ocrPlaca", "tara", "listaSemirreboque", "taraConjunto", "listaConteineresUld", "pesoBrutoBalanca", "capturaAutoPeso", "vazio", "dutos", "correiasTransportadoras", "ncm", "volume", "balanca", "listaCameras"
+        {"tipoOperacao", "idEvento", "dataHoraOcorrencia", "dataHoraRegistro", "cpfOperadorOcorrencia", "cpfOperadorRegistro", "protocoloEventoRetificadoOuExcluido", "contingencia", "codigoRecinto", "listaManifestos", "listaNfe", "pesoBrutoManifesto", "placa", "ocrPlaca", "tipoPesagem", "tara", "listaSemirreboque", "taraConjunto", "listaConteineresUld", "pesoBrutoBalanca", "capturaAutoPeso", "vazio", "dutos", "correiasTransportadoras", "ncm", "volume", "balanca", "listaCameras"
         })
 
 @XmlRootElement(name = "DadosPesagemVeculo")
@@ -167,11 +167,69 @@ public class DadosPesagemVeculo {
      **/
     private Boolean ocrPlaca = null;
 
+
+    @XmlType(name = "TipoPesagemEnum")
+    @XmlEnum(String.class)
+    public enum TipoPesagemEnum {
+
+        @XmlEnumValue("'C'")
+        @JsonProperty("'C'")
+        C_("'C'"),
+
+        @XmlEnumValue("'CS'")
+        @JsonProperty("'CS'")
+        CS_("'CS'"),
+
+        @XmlEnumValue("'CST'")
+        @JsonProperty("'CST'")
+        CST_("'CST'"),
+
+        @XmlEnumValue("'E'")
+        @JsonProperty("'E'")
+        E_("'E'"),
+
+        @XmlEnumValue("'O'")
+        @JsonProperty("'O'")
+        O_("'O'");
+
+
+        private final String value;
+
+        TipoPesagemEnum(String v) {
+            value = v;
+        }
+
+        public String value() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static TipoPesagemEnum fromValue(String v) {
+            for (TipoPesagemEnum b : TipoPesagemEnum.values()) {
+                if (String.valueOf(b.value).equals(v)) {
+                    return b;
+                }
+            }
+            throw new IllegalArgumentException("Unexpected value '" + v + "' to TipoPesagemEnum");
+        }
+    }
+
+    @XmlElement(name = "tipoPesagem")
+    @ApiModelProperty(example = "C", value = "Tipo de pesagem.<br/>Domínio:<br/>C - Cavalo Mecânico ou Semirreboque (pesagem individual)<br/>CS - Cavalo + Semirreboque (pesagem conjunta)<br/>CST - Cavalo + Semirreboque + Contêiner (pesagem conjunta)<br/>E - Veículo de Carga Especial (Ex: caminhão baú, caminhão tanque, cegonhas)<br/>O - Outros (Ex: RTG, Dutos/Correias)")
+    /**
+     * Tipo de pesagem.<br/>Domínio:<br/>C - Cavalo Mecânico ou Semirreboque (pesagem individual)<br/>CS - Cavalo + Semirreboque (pesagem conjunta)<br/>CST - Cavalo + Semirreboque + Contêiner (pesagem conjunta)<br/>E - Veículo de Carga Especial (Ex: caminhão baú, caminhão tanque, cegonhas)<br/>O - Outros (Ex: RTG, Dutos/Correias)
+     **/
+    private TipoPesagemEnum tipoPesagem = null;
+
     @XmlElement(name = "tara")
-    @ApiModelProperty(example = "15.5", value = "Tara do veículo. Para os casos em que a tara é aferida separadamente (cavalo/semireboque). Cadastro de taras comum no modal rodoviário.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'tara', 'taraConjunto' quando o atributo 'placa' estiver informado.<br/>tara, até 4 casas decimais.")
+    @ApiModelProperty(example = "15.5", value = "Tara do veículo. Para os casos em que a tara é aferida separadamente (cavalo/semireboque). Cadastro de taras comum no modal rodoviário.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar o atributo 'tara' quando o atributo 'tipoPesagem' for informado com valor 'C'.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'tara', 'taraConjunto' quando o atributo 'placa' estiver informado.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'tara', ou 'taraConjunto' quando o atributo 'tipoPesagem' for informado com valor 'CST' ou 'E'.<br/>tara, até 4 casas decimais.")
     @Valid
     /**
-     * Tara do veículo. Para os casos em que a tara é aferida separadamente (cavalo/semireboque). Cadastro de taras comum no modal rodoviário.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'tara', 'taraConjunto' quando o atributo 'placa' estiver informado.<br/>tara, até 4 casas decimais.
+     * Tara do veículo. Para os casos em que a tara é aferida separadamente (cavalo/semireboque). Cadastro de taras comum no modal rodoviário.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar o atributo 'tara' quando o atributo 'tipoPesagem' for informado com valor 'C'.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'tara', 'taraConjunto' quando o atributo 'placa' estiver informado.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'tara', ou 'taraConjunto' quando o atributo 'tipoPesagem' for informado com valor 'CST' ou 'E'.<br/>tara, até 4 casas decimais.
      **/
     private BigDecimal tara = null;
 
@@ -184,10 +242,10 @@ public class DadosPesagemVeculo {
     private List<DadosSemirreboquePesagem> listaSemirreboque = null;
 
     @XmlElement(name = "taraConjunto")
-    @ApiModelProperty(example = "15.5", value = "Tara do conjunto. Para os casos em que a tara NÃO é aferida separadamente (cavalo/semirreboque). Comum no modal aquaviário e aéreo.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'tara', 'taraConjunto' quando o atributo 'placa' estiver informado.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'taraConjunto', 'listaSemirreboque.tara', quando o atributo 'listaSemirreboque.placa' estiver informado.<br/>taraConjunto, até 4 casas decimais.")
+    @ApiModelProperty(example = "15.5", value = "Tara do conjunto. Para os casos em que a tara NÃO é aferida separadamente (cavalo/semirreboque). Comum no modal aquaviário e aéreo.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar o atributo 'taraConjunto' quando o atributo 'tipoPesagem' for informado com valor 'CS'.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'tara', 'taraConjunto' quando o atributo 'placa' estiver informado.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'tara', ou 'taraConjunto' quando o atributo 'tipoPesagem' for informado com valor 'CST' ou 'E'.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'taraConjunto', 'listaSemirreboque.tara', quando o atributo 'listaSemirreboque.placa' estiver informado.<br/>taraConjunto, até 4 casas decimais.")
     @Valid
     /**
-     * Tara do conjunto. Para os casos em que a tara NÃO é aferida separadamente (cavalo/semirreboque). Comum no modal aquaviário e aéreo.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'tara', 'taraConjunto' quando o atributo 'placa' estiver informado.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'taraConjunto', 'listaSemirreboque.tara', quando o atributo 'listaSemirreboque.placa' estiver informado.<br/>taraConjunto, até 4 casas decimais.
+     * Tara do conjunto. Para os casos em que a tara NÃO é aferida separadamente (cavalo/semirreboque). Comum no modal aquaviário e aéreo.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar o atributo 'taraConjunto' quando o atributo 'tipoPesagem' for informado com valor 'CS'.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'tara', 'taraConjunto' quando o atributo 'placa' estiver informado.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'tara', ou 'taraConjunto' quando o atributo 'tipoPesagem' for informado com valor 'CST' ou 'E'.<font color=\"red\"><strong><br/>(!)</strong></font>É obrigatório informar pelo menos um dos seguintes atributos: 'taraConjunto', 'listaSemirreboque.tara', quando o atributo 'listaSemirreboque.placa' estiver informado.<br/>taraConjunto, até 4 casas decimais.
      **/
     private BigDecimal taraConjunto = null;
 
@@ -215,9 +273,9 @@ public class DadosPesagemVeculo {
     private Boolean capturaAutoPeso = null;
 
     @XmlElement(name = "vazio", required = true)
-    @ApiModelProperty(example = "false", required = true, value = "Indicar se é uma pesagem de veículo vazio. Pode ser nulo quando o evento for de exclusão.<br/>Domínio:<br/>true - Sim<br/>false - Não")
+    @ApiModelProperty(example = "false", required = true, value = "Indica a presença de mercadorias na pesagem realizada. Pode ser nulo quando o evento for de exclusão.<br/>Domínio:<br/>true - Sim (sem mercadorias)<br/>false - Não (com mercadorias)")
     /**
-     * Indicar se é uma pesagem de veículo vazio. Pode ser nulo quando o evento for de exclusão.<br/>Domínio:<br/>true - Sim<br/>false - Não
+     * Indica a presença de mercadorias na pesagem realizada. Pode ser nulo quando o evento for de exclusão.<br/>Domínio:<br/>true - Sim (sem mercadorias)<br/>false - Não (com mercadorias)
      **/
     private Boolean vazio = null;
 
@@ -294,7 +352,7 @@ public class DadosPesagemVeculo {
         @Override
         public String toString() {
             return String.valueOf(value);
-    }
+        }
 
         public static CorreiasTransportadorasEnum fromValue(String v) {
             for (CorreiasTransportadorasEnum b : CorreiasTransportadorasEnum.values()) {
@@ -505,6 +563,7 @@ public class DadosPesagemVeculo {
 
     /**
      * Código Siscomex do recinto onde ocorreu o evento a ser transmitido.&lt;br/&gt;Tamanho: 15
+     *
      * @return codigoRecinto
      **/
     @JsonProperty("codigoRecinto")
@@ -548,6 +607,7 @@ public class DadosPesagemVeculo {
 
     /**
      * Lista de chaves das NFE que amparam o transporte.
+     *
      * @return listaNfe
      **/
     @JsonProperty("listaNfe")
@@ -571,6 +631,7 @@ public class DadosPesagemVeculo {
 
     /**
      * Peso bruto no manifesto (Kg). Informar o peso bruto manifestado para a carga ou unidade de carga pesada&lt;br/&gt;pesoBrutoManifesto, até 4 casas decimais.
+     *
      * @return pesoBrutoManifesto
      **/
     @JsonProperty("pesoBrutoManifesto")
@@ -589,6 +650,7 @@ public class DadosPesagemVeculo {
 
     /**
      * Placa do veículo (Cavalo-trator/truck/automóvel/locomotiva).&lt;br/&gt;Tamanho: 50
+     *
      * @return placa
      **/
     @JsonProperty("placa")
@@ -607,6 +669,7 @@ public class DadosPesagemVeculo {
 
     /**
      * Captura automática da placa. Indica se a placa foi obtida via OCR (Optical Character Recognition).&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;ocrPlaca&#39; quando o atributo &#39;placa&#39; for informado.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return ocrPlaca
      **/
     @JsonProperty("ocrPlaca")
@@ -624,7 +687,30 @@ public class DadosPesagemVeculo {
     }
 
     /**
-     * Tara do veículo. Para os casos em que a tara é aferida separadamente (cavalo/semireboque). Cadastro de taras comum no modal rodoviário.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar pelo menos um dos seguintes atributos: &#39;tara&#39;, &#39;taraConjunto&#39; quando o atributo &#39;placa&#39; estiver informado.&lt;br/&gt;tara, até 4 casas decimais.
+     * Tipo de pesagem.&lt;br/&gt;Domínio:&lt;br/&gt;C - Cavalo Mecânico ou Semirreboque (pesagem individual)&lt;br/&gt;CS - Cavalo + Semirreboque (pesagem conjunta)&lt;br/&gt;CST - Cavalo + Semirreboque + Contêiner (pesagem conjunta)&lt;br/&gt;E - Veículo de Carga Especial (Ex: caminhão baú, caminhão tanque, cegonhas)&lt;br/&gt;O - Outros (Ex: RTG, Dutos/Correias)
+     *
+     * @return tipoPesagem
+     **/
+    @JsonProperty("tipoPesagem")
+    public String getTipoPesagem() {
+        if (tipoPesagem == null) {
+            return null;
+        }
+        return tipoPesagem.value();
+    }
+
+    public void setTipoPesagem(TipoPesagemEnum tipoPesagem) {
+        this.tipoPesagem = tipoPesagem;
+    }
+
+    public DadosPesagemVeculo tipoPesagem(TipoPesagemEnum tipoPesagem) {
+        this.tipoPesagem = tipoPesagem;
+        return this;
+    }
+
+    /**
+     * Tara do veículo. Para os casos em que a tara é aferida separadamente (cavalo/semireboque). Cadastro de taras comum no modal rodoviário.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;tara&#39; quando o atributo &#39;tipoPesagem&#39; for informado com valor &#39;C&#39;.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar pelo menos um dos seguintes atributos: &#39;tara&#39;, &#39;taraConjunto&#39; quando o atributo &#39;placa&#39; estiver informado.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar pelo menos um dos seguintes atributos: &#39;tara&#39;, ou &#39;taraConjunto&#39; quando o atributo &#39;tipoPesagem&#39; for informado com valor &#39;CST&#39; ou &#39;E&#39;.&lt;br/&gt;tara, até 4 casas decimais.
+     *
      * @return tara
      **/
     @JsonProperty("tara")
@@ -666,7 +752,8 @@ public class DadosPesagemVeculo {
     }
 
     /**
-     * Tara do conjunto. Para os casos em que a tara NÃO é aferida separadamente (cavalo/semirreboque). Comum no modal aquaviário e aéreo.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar pelo menos um dos seguintes atributos: &#39;tara&#39;, &#39;taraConjunto&#39; quando o atributo &#39;placa&#39; estiver informado.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar pelo menos um dos seguintes atributos: &#39;taraConjunto&#39;, &#39;listaSemirreboque.tara&#39;, quando o atributo &#39;listaSemirreboque.placa&#39; estiver informado.&lt;br/&gt;taraConjunto, até 4 casas decimais.
+     * Tara do conjunto. Para os casos em que a tara NÃO é aferida separadamente (cavalo/semirreboque). Comum no modal aquaviário e aéreo.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;taraConjunto&#39; quando o atributo &#39;tipoPesagem&#39; for informado com valor &#39;CS&#39;.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar pelo menos um dos seguintes atributos: &#39;tara&#39;, &#39;taraConjunto&#39; quando o atributo &#39;placa&#39; estiver informado.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar pelo menos um dos seguintes atributos: &#39;tara&#39;, ou &#39;taraConjunto&#39; quando o atributo &#39;tipoPesagem&#39; for informado com valor &#39;CST&#39; ou &#39;E&#39;.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar pelo menos um dos seguintes atributos: &#39;taraConjunto&#39;, &#39;listaSemirreboque.tara&#39;, quando o atributo &#39;listaSemirreboque.placa&#39; estiver informado.&lt;br/&gt;taraConjunto, até 4 casas decimais.
+     *
      * @return taraConjunto
      **/
     @JsonProperty("taraConjunto")
@@ -709,6 +796,7 @@ public class DadosPesagemVeculo {
 
     /**
      * Peso bruto da pesagem na balança (Kg).&lt;br/&gt;Especificamente no caso de dutos, transmitir o atributo com a soma das bateladas da balança de fluxo ao final da operação.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;pesoBrutoBalanca&#39; quando o atributo &#39;volume&#39; não for informado.&lt;br/&gt;pesoBrutoBalanca, até 4 casas decimais.
+     *
      * @return pesoBrutoBalanca
      **/
     @JsonProperty("pesoBrutoBalanca")
@@ -727,6 +815,7 @@ public class DadosPesagemVeculo {
 
     /**
      * Captura automática de peso. Indica se o peso foi obtido automaticamente, sem intervenção humana. Pode ser nulo quando o evento for de exclusão.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     *
      * @return capturaAutoPeso
      **/
     @JsonProperty("capturaAutoPeso")
@@ -745,7 +834,8 @@ public class DadosPesagemVeculo {
     }
 
     /**
-     * Indicar se é uma pesagem de veículo vazio. Pode ser nulo quando o evento for de exclusão.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim&lt;br/&gt;false - Não
+     * Indica a presença de mercadorias na pesagem realizada. Pode ser nulo quando o evento for de exclusão.&lt;br/&gt;Domínio:&lt;br/&gt;true - Sim (sem mercadorias)&lt;br/&gt;false - Não (com mercadorias)
+     *
      * @return vazio
      **/
     @JsonProperty("vazio")
@@ -765,6 +855,7 @@ public class DadosPesagemVeculo {
 
     /**
      * Dutos. Informar tal atributo para toda a chegada e a saída do recinto de mercadoria via dutos.&lt;br/&gt;Domínio:&lt;br/&gt;E - Entrada via dutos&lt;br/&gt;S - Saída via dutos
+     *
      * @return dutos
      **/
     @JsonProperty("dutos")
@@ -808,6 +899,7 @@ public class DadosPesagemVeculo {
 
     /**
      * Informar a NCM da mercadoria que chegou ou saiu via dutos ou correia transportadora.&lt;br/&gt;Esta informação será prestada no caso de dutos ou correia transportadora pois há situações em que inexiste NFe ou conhecimento de carga ao final da operação de pesagem.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo &#39;ncm&#39; quando pelo menos um dos seguintes atributos for informado: &#39;dutos&#39;, &#39;correiasTransportadoras&#39;.&lt;br/&gt;Tamanho: 8
+     *
      * @return ncm
      **/
     @JsonProperty("ncm")
@@ -826,6 +918,7 @@ public class DadosPesagemVeculo {
 
     /**
      * Volume (metros cúbicos). Informar nos casos de granel líquido ou gasoso em que haja essa medição. Especificamente no caso de dutos transmitir o atributo com volume do fluxo ao final da operação.&lt;font color&#x3D;\&quot;red\&quot;&gt;&lt;strong&gt;&lt;br/&gt;(!)&lt;/strong&gt;&lt;/font&gt;É obrigatório informar o atributo ‘volume’ quando o atributo ‘pesoBrutoBalanca’ não for informado.até 4 casas decimais.
+     *
      * @return volume
      **/
     @JsonProperty("volume")
@@ -844,6 +937,7 @@ public class DadosPesagemVeculo {
 
     /**
      * Identificação balança, medidor ou outro equipamento utilizado para quantificação. Usar o protocolo do evento de georreferenciamento relativo à localização do equipamento. Pode ser nulo quando o evento for de exclusão.&lt;br/&gt;Tamanho: 36
+     *
      * @return balanca
      **/
     @JsonProperty("balanca")
@@ -863,6 +957,7 @@ public class DadosPesagemVeculo {
 
     /**
      * Lista de identificação das câmeras. Usar o protocolo do evento de georreferenciamento para indicar, nesta lista, todas as câmeras que cobrem a área onde ocorreu a pesagem. Transmitir este atributo em caso de dutos.
+     *
      * @return listaCameras
      **/
     @JsonProperty("listaCameras")
@@ -903,6 +998,7 @@ public class DadosPesagemVeculo {
                 "    pesoBrutoManifesto: " + toIndentedString(pesoBrutoManifesto) + "\n" +
                 "    placa: " + toIndentedString(placa) + "\n" +
                 "    ocrPlaca: " + toIndentedString(ocrPlaca) + "\n" +
+                "    tipoPesagem: " + toIndentedString(tipoPesagem) + "\n" +
                 "    tara: " + toIndentedString(tara) + "\n" +
                 "    listaSemirreboque: " + toIndentedString(listaSemirreboque) + "\n" +
                 "    taraConjunto: " + toIndentedString(taraConjunto) + "\n" +
@@ -924,10 +1020,10 @@ public class DadosPesagemVeculo {
      * Convert the given object to string with each line indented by 4 spaces
      * (except the first line).
      */
-  private static String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+    private static String toIndentedString(java.lang.Object o) {
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 }

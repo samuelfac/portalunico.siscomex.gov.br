@@ -17,7 +17,7 @@ import java.util.List;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SefazItemCover", propOrder =
-        {"numeroItem", "caracterizacaoImportacao", "dadosProduto", "relacaoExportadorFabricante", "vinculacaoCompradorVendedor", "dadosOperadorExportador", "dadosOperadorFabricante", "informacoesComplementares", "declaracoesExportacaoEstrangeira", "declaracoesVinculadas", "condicaoVendaMercadoria", "dadosCambiais", "itemTributo", "lpcos", "dadosInsumoDrawbackIsencao", "informacoesAdicionais"
+        {"numeroItem", "caracterizacaoImportacao", "dadosProduto", "relacaoExportadorFabricante", "vinculacaoCompradorVendedor", "dadosOperadorExportador", "dadosOperadorFabricante", "informacoesComplementares", "declaracoesExportacaoEstrangeira", "declaracoesVinculadas", "condicaoVendaMercadoria", "dadosCambiais", "itemTributo", "lpcos", "dadosInsumoDrawbackIsencao", "informacoesAdicionais", "utilizacaoProcesso", "ativo", "localConsumo"
         })
 
 @XmlRootElement(name = "SefazItemCover")
@@ -203,6 +203,62 @@ public class SefazItemCover {
     @ApiModelProperty(required = true, value = "")
     @Valid
     private SefazItemInfoAdicinaisCover informacoesAdicionais = null;
+
+    @XmlElement(name = "utilizacaoProcesso", required = true)
+    @ApiModelProperty(required = true, value = "")
+    @Valid
+    private SefazUtilizacaoProcessoCover utilizacaoProcesso = null;
+
+
+    @XmlType(name = "AtivoEnum")
+    @XmlEnum(String.class)
+    public enum AtivoEnum {
+
+        @XmlEnumValue("S")
+        @JsonProperty("S")
+        S("S"),
+
+        @XmlEnumValue("N")
+        @JsonProperty("N")
+        N("N");
+
+
+        private final String value;
+
+        AtivoEnum(String v) {
+            value = v;
+        }
+
+        public String value() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static AtivoEnum fromValue(String v) {
+            for (AtivoEnum b : AtivoEnum.values()) {
+                if (String.valueOf(b.value).equals(v)) {
+                    return b;
+                }
+            }
+            throw new IllegalArgumentException("Unexpected value '" + v + "' to AtivoEnum");
+        }
+    }
+
+    @XmlElement(name = "ativo", required = true)
+    @ApiModelProperty(example = "S", required = true, value = "Indica se o item está ativo.<br>Dominio: <br>S - Sim, <br>N - Não<br>Tamanho: 1")
+    /**
+     * Indica se o item está ativo.<br>Dominio: <br>S - Sim, <br>N - Não<br>Tamanho: 1
+     **/
+    private AtivoEnum ativo = null;
+
+    @XmlElement(name = "localConsumo")
+    @ApiModelProperty(value = "")
+    @Valid
+    private SefazLocalConsumoCover localConsumo = null;
 
     /**
      * Número do item&lt;br&gt;Formato: Inteiro, com até 5 digitos&lt;br&gt;Valor mínimo: 1&lt;br&gt;Valor máximo: 99999
@@ -433,6 +489,7 @@ public class SefazItemCover {
 
     /**
      * Get dadosCambiais
+     *
      * @return dadosCambiais
      **/
     @JsonProperty("dadosCambiais")
@@ -452,6 +509,7 @@ public class SefazItemCover {
 
     /**
      * Get itemTributo
+     *
      * @return itemTributo
      **/
     @JsonProperty("itemTributo")
@@ -514,6 +572,7 @@ public class SefazItemCover {
 
     /**
      * Get informacoesAdicionais
+     *
      * @return informacoesAdicionais
      **/
     @JsonProperty("informacoesAdicionais")
@@ -528,6 +587,68 @@ public class SefazItemCover {
 
     public SefazItemCover informacoesAdicionais(SefazItemInfoAdicinaisCover informacoesAdicionais) {
         this.informacoesAdicionais = informacoesAdicionais;
+        return this;
+    }
+
+    /**
+     * Get utilizacaoProcesso
+     *
+     * @return utilizacaoProcesso
+     **/
+    @JsonProperty("utilizacaoProcesso")
+    @NotNull
+    public SefazUtilizacaoProcessoCover getUtilizacaoProcesso() {
+        return utilizacaoProcesso;
+    }
+
+    public void setUtilizacaoProcesso(SefazUtilizacaoProcessoCover utilizacaoProcesso) {
+        this.utilizacaoProcesso = utilizacaoProcesso;
+    }
+
+    public SefazItemCover utilizacaoProcesso(SefazUtilizacaoProcessoCover utilizacaoProcesso) {
+        this.utilizacaoProcesso = utilizacaoProcesso;
+        return this;
+    }
+
+    /**
+     * Indica se o item está ativo.&lt;br&gt;Dominio: &lt;br&gt;S - Sim, &lt;br&gt;N - Não&lt;br&gt;Tamanho: 1
+     *
+     * @return ativo
+     **/
+    @JsonProperty("ativo")
+    @NotNull
+    public String getAtivo() {
+        if (ativo == null) {
+            return null;
+        }
+        return ativo.value();
+    }
+
+    public void setAtivo(AtivoEnum ativo) {
+        this.ativo = ativo;
+    }
+
+    public SefazItemCover ativo(AtivoEnum ativo) {
+        this.ativo = ativo;
+        return this;
+    }
+
+    /**
+     * Get localConsumo
+     *
+     * @return localConsumo
+     **/
+    @JsonProperty("localConsumo")
+    public SefazLocalConsumoCover getLocalConsumo() {
+        return localConsumo;
+    }
+
+    public void setLocalConsumo(SefazLocalConsumoCover localConsumo) {
+        this.localConsumo = localConsumo;
+    }
+
+    public SefazItemCover localConsumo(SefazLocalConsumoCover localConsumo) {
+        this.localConsumo = localConsumo;
         return this;
     }
 
@@ -552,6 +673,9 @@ public class SefazItemCover {
                 "    lpcos: " + toIndentedString(lpcos) + "\n" +
                 "    dadosInsumoDrawbackIsencao: " + toIndentedString(dadosInsumoDrawbackIsencao) + "\n" +
                 "    informacoesAdicionais: " + toIndentedString(informacoesAdicionais) + "\n" +
+                "    utilizacaoProcesso: " + toIndentedString(utilizacaoProcesso) + "\n" +
+                "    ativo: " + toIndentedString(ativo) + "\n" +
+                "    localConsumo: " + toIndentedString(localConsumo) + "\n" +
                 "}";
         return sb;
     }

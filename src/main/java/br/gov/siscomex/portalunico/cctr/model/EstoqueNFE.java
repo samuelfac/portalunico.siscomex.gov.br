@@ -48,16 +48,16 @@ public class EstoqueNFE {
     private String recinto = null;
 
     @XmlElement(name = "latitude")
-    @ApiModelProperty(example = "-22.812222", value = "Latitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: NN.NNNNNNN ou -NN.NNNNNNN")
+    @ApiModelProperty(example = "-22.812222", value = "Latitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: NN.NNNNNN ou -NN.NNNNNN<br>Deve ter exatamente 6 decimais e estar entre 10.000000 e -38.000000, sem sinal positivo ou zeros à esquerda.")
     /**
-     * Latitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: NN.NNNNNNN ou -NN.NNNNNNN
+     * Latitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: NN.NNNNNN ou -NN.NNNNNN<br>Deve ter exatamente 6 decimais e estar entre 10.000000 e -38.000000, sem sinal positivo ou zeros à esquerda.
      **/
     private String latitude = null;
 
     @XmlElement(name = "longitude")
-    @ApiModelProperty(example = "-43.248333", value = "Longitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: NN.NNNNNNN ou -NN.NNNNNNN")
+    @ApiModelProperty(example = "-43.248333", value = "Longitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: -NN.NNNNNN<br>Deve ter exatamente 6 decimais e estar entre -30.000000 e -78.000000")
     /**
-     * Longitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: NN.NNNNNNN ou -NN.NNNNNNN
+     * Longitude do local<br>Coordenadas geográficas em graus decimais<br>Formato: -NN.NNNNNN<br>Deve ter exatamente 6 decimais e estar entre -30.000000 e -78.000000
      **/
     private String longitude = null;
 
@@ -156,7 +156,7 @@ public class EstoqueNFE {
     }
 
     /**
-     * Latitude do local&lt;br&gt;Coordenadas geográficas em graus decimais&lt;br&gt;Formato: NN.NNNNNNN ou -NN.NNNNNNN
+     * Latitude do local&lt;br&gt;Coordenadas geográficas em graus decimais&lt;br&gt;Formato: NN.NNNNNN ou -NN.NNNNNN&lt;br&gt;Deve ter exatamente 6 decimais e estar entre 10.000000 e -38.000000, sem sinal positivo ou zeros à esquerda.
      *
      * @return latitude
      **/
@@ -175,7 +175,7 @@ public class EstoqueNFE {
     }
 
     /**
-     * Longitude do local&lt;br&gt;Coordenadas geográficas em graus decimais&lt;br&gt;Formato: NN.NNNNNNN ou -NN.NNNNNNN
+     * Longitude do local&lt;br&gt;Coordenadas geográficas em graus decimais&lt;br&gt;Formato: -NN.NNNNNN&lt;br&gt;Deve ter exatamente 6 decimais e estar entre -30.000000 e -78.000000
      *
      * @return longitude
      **/
@@ -252,6 +252,7 @@ public class EstoqueNFE {
 
     /**
      * Motivo da não pesagem na recepção&lt;br&gt;Tamanho: 250
+     *
      * @return motivoNaoPesagem
      **/
     @JsonProperty("motivoNaoPesagem")
@@ -270,6 +271,7 @@ public class EstoqueNFE {
 
     /**
      * Itens da Nota Fiscal
+     *
      * @return itens
      **/
     @JsonProperty("itens")

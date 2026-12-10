@@ -1,6 +1,7 @@
 package br.gov.siscomex.portalunico.cctr.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
 import javax.xml.bind.annotation.XmlAccessType;
@@ -15,6 +16,10 @@ import javax.xml.bind.annotation.XmlType;
         })
 
 @XmlRootElement(name = "DiagnosticInfo")
+/**
+ * Informações de rastramento do erro
+ **/
+@ApiModel(description = "Informações de rastramento do erro")
 public class DiagnosticInfo {
 
     @XmlElement(name = "mnemonico")
@@ -165,6 +170,7 @@ public class DiagnosticInfo {
 
     /**
      * Get fluxo
+     *
      * @return fluxo
      **/
     @JsonProperty("fluxo")
